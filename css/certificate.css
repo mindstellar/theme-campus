@@ -1,0 +1,108 @@
+/* Campus certificate: the plugin's .lms-cert sheet as paper on a focus page, and its .lms-check card. Colours come from tokens.css. */
+
+@font-face {
+  font-family: "Libre Caslon Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/libre-caslon-display-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Mrs Saint Delafield";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/mrs-saint-delafield-latin.woff2") format("woff2");
+}
+
+.cert-body { background: var(--surface-3); }
+.cert-body .lms-cert, body .lms-check {
+  --lms-fg: var(--ink); --lms-muted: var(--ink-muted); --lms-line: var(--rule);
+  --lms-accent: var(--brand); --lms-on-accent: var(--on-brand); --lms-surface: var(--surface);
+  --lms-ok: var(--success); --lms-bad: var(--danger);
+}
+.cert-body .lms-cert {
+  --lms-cert-paper: var(--paper); --lms-cert-ink: var(--paper-ink); --lms-cert-muted: var(--paper-ink-muted);
+  --lms-cert-accent: var(--paper-brand); --lms-cert-line: var(--paper-rule); --lms-cert-hand: var(--paper-hand);
+  gap: 0; padding: 0;
+}
+
+/* Toolbar */
+.cert-body .lms-cert-tools { gap: 10px; max-inline-size: none; padding-block: 12px; padding-inline: var(--gutter); background: var(--surface); border-block-end: 1px solid var(--rule); }
+.cert-body .lms-cert-acts { gap: 8px; inline-size: auto; }
+.cert-body .lms-cert-acts .lms-btn { flex: none; }
+.cert-body .lms-cert-sample { color: var(--ink-muted); }
+.cert-body .lms-cert-tools .lms-btn {
+  gap: .5rem; min-block-size: 36px; padding-block: .4rem; padding-inline: .8rem; border: 1px solid var(--brand); border-radius: var(--radius-sm);
+  background: var(--brand); color: var(--on-brand); font-size: .9375rem; font-weight: 700; line-height: 1.2; transition: background-color .15s, border-color .15s;
+}
+.cert-body .lms-cert-tools .lms-btn-2 { border-color: var(--ink); background: transparent; color: var(--ink); }
+.cert-body .lms-cert-tools > .lms-btn-2 { border-color: transparent; }
+.cert-body .lms-cert-tools .lms-btn:focus-visible { filter: none; outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* The arrow, link and printer marks: each shape is a mask filled with the text colour. */
+.cert-body .lms-arw, .cert-body [data-lms-copy]::before, .cert-body [data-lms-print]::before {
+  display: inline-block; flex: none; inline-size: 1.1em; block-size: 1.1em; overflow: hidden; background: currentColor; text-indent: -99em;
+  -webkit-mask: var(--lms-shape) center / contain no-repeat; mask: var(--lms-shape) center / contain no-repeat;
+}
+.cert-body [data-lms-copy]::before, .cert-body [data-lms-print]::before { content: ""; }
+.cert-body .lms-arw { --lms-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E"); }
+.cert-body .lms-arw-prev { scale: -1 1; }
+[dir="rtl"] .cert-body .lms-arw-prev { scale: 1 1; }
+.cert-body [data-lms-copy]::before { --lms-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1'/%3E%3C/svg%3E"); }
+.cert-body [data-lms-print]::before { --lms-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z'/%3E%3C/svg%3E"); }
+
+/* Sheet */
+.cert-body .lms-cert-sheet { box-shadow: var(--paper-shadow); }
+.cert-body .lms-cert-inner { line-height: 1.55; }
+.cert-body .lms-cert-crest { color: var(--paper-band); font-family: var(--font-display); letter-spacing: -.02em; }
+.cert-body .lms-cert-kick { font-family: var(--font-body); }
+.cert-body .lms-cert-name { color: var(--paper-band); font-family: "Libre Caslon Display", Georgia, "Times New Roman", serif; letter-spacing: -.01em; }
+.cert-body .lms-cert-course { font-family: var(--font-display); letter-spacing: -.025em; }
+.cert-body .lms-cert-hand { padding-inline-end: .5cqw; font-family: "Mrs Saint Delafield", "Snell Roundhand", "Segoe Script", cursive; font-size: 4.6cqw; font-style: normal; line-height: 1.25; translate: 0 1.6cqw; }
+.cert-body .lms-cert-seal { direction: ltr; }
+.cert-body .lms-cert-seal-line { stroke: var(--paper-mark); }
+.cert-body .lms-cert-seal-text { font-family: var(--font-body); }
+.cert-body .lms-cert-help { color: var(--ink-muted); }
+
+@media screen {
+  .cert-body .lms-cert-sheet { inline-size: calc(100% - 2 * var(--gutter)); margin-block-start: 40px; }
+  .cert-body .lms-cert-help { margin-block: 18px 60px; padding-inline: var(--gutter); }
+}
+
+/* Check view */
+body .lms-check { padding-block: 48px 64px; padding-inline: var(--gutter); }
+body .lms-check-card { max-inline-size: 640px; border-color: var(--rule); border-radius: 16px; background: var(--surface); }
+body .lms-check-status { gap: 14px; padding-block: 22px; padding-inline: 26px; }
+body .lms-check-status.is-valid { background: var(--success-tint); }
+body .lms-check-status.is-revoked { background: var(--danger-tint); }
+body .lms-check-status h1 { font-size: 1.6rem; }
+body .lms-check-status p { margin-block-start: 2px; color: var(--ink-2); }
+body .lms-check-ico { inline-size: 52px; block-size: 52px; background: var(--success); }
+body .is-revoked .lms-check-ico { background: var(--danger); }
+body .lms-check-ico::after, body .is-revoked .lms-check-ico::after {
+  inset: 0; inline-size: 26px; block-size: 26px; margin: auto; border: 0; background: var(--bg); translate: none; rotate: none;
+  -webkit-mask: var(--lms-shape) center / contain no-repeat; mask: var(--lms-shape) center / contain no-repeat;
+}
+body .lms-check-ico::after { --lms-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath d='m8.5 12 2.5 2.5 4.5-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Cpath mask='url(%23m)' fill='black' d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z'/%3E%3C/svg%3E"); }
+body .is-revoked .lms-check-ico::after { --lms-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M5.6 18.4 18.4 5.6'/%3E%3C/svg%3E"); }
+body .lms-check-card dl { grid-template-columns: 150px minmax(0, 1fr); }
+body .lms-check-card dt, body .lms-check-card dd, body .lms-check-note { padding-block: 14px; padding-inline: 26px; border-block-start-color: var(--rule); }
+body .lms-check-card dt, body .lms-check-note { color: var(--ink-muted); }
+body .lms-check-card dd { padding-inline-start: 0; }
+body .lms-check-note.is-busy { padding-block: 22px; color: var(--ink); }
+
+@media (max-width: 720px) {
+  .cert-body .lms-cert-acts { flex-wrap: wrap; inline-size: 100%; }
+  .cert-body .lms-cert-acts .lms-btn { flex: 1 1 auto; white-space: nowrap; }
+  .cert-body .lms-cert-tools .lms-btn { min-block-size: 44px; }
+  .cert-body .lms-cert-sheet { inline-size: calc(100% - 24px); margin-block-start: 20px; }
+  .cert-body .lms-cert-help { margin-block-end: 40px; padding-inline: 12px; }
+  body .lms-check-card dl { grid-template-columns: minmax(0, 1fr); }
+  body .lms-check-card dd { padding-block-start: 0; padding-inline-start: 26px; border-block-start: 0; }
+}
+@media (hover: hover) {
+  .cert-body .lms-cert-tools .lms-btn:hover { border-color: var(--brand-hover); background: var(--brand-hover); color: var(--on-brand); filter: none; }
+  .cert-body .lms-cert-tools .lms-btn-2:hover { border-color: var(--ink); background: var(--surface-2); color: var(--ink); }
+  .cert-body .lms-cert-tools > .lms-btn-2:hover { border-color: transparent; }
+}

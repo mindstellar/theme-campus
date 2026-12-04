@@ -1,0 +1,48 @@
+/* Campus reviews: summary, list, form. Colours come from tokens.css only. */
+.reviews-sum { align-items: center; display: grid; gap: 32px; grid-template-columns: auto minmax(0, 1fr); margin-block-end: 26px; }
+.reviews-sum .score { text-align: center; }
+.reviews-sum .score b { color: var(--star); display: block; font-family: var(--font-display); font-size: 3.5rem; line-height: 1; }
+.reviews-sum .score .stars { display: flex; justify-content: center; margin-block-start: 8px; }
+.reviews-sum .score > span:last-child { color: var(--ink-muted); display: block; font-size: .875rem; margin-block-start: 4px; }
+.bars { display: grid; gap: 6px; }
+.bars > div { align-items: center; color: var(--ink-muted); display: grid; font-size: .875rem; gap: 12px; grid-template-columns: 74px minmax(0, 1fr) 40px; }
+.bars .progress > i { background: var(--star); }
+.rv-none { color: var(--ink-muted); font-size: .9375rem; }
+.review-list { display: grid; }
+.review-list:empty { display: none; }
+.review { border-block-start: 1px solid var(--rule); display: grid; gap: 8px; padding-block: 20px; }
+.review header { align-items: center; display: flex; gap: 12px; }
+.review header b { display: block; overflow-wrap: anywhere; }
+.review header small { align-items: center; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.review .stars { color: var(--star); }
+.review h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 800; letter-spacing: 0; overflow-wrap: anywhere; }
+.review p { color: var(--ink-2); max-inline-size: 70ch; overflow-wrap: anywhere; }
+.rv-more { margin-block-start: 12px; }
+.rv-more:disabled, .rvform .btn:disabled { cursor: progress; opacity: .55; }
+
+.rvform { margin-block-start: 28px; scroll-margin-top: 90px; }
+.rvform form { display: grid; gap: 4px; max-inline-size: 560px; }
+.rvform h3 { font-size: 1.25rem; margin-block-end: 8px; }
+.rv-signin { font-weight: 700; text-decoration: underline; }
+.rvform fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+.rvform legend { font-size: .9375rem; font-weight: 600; margin-block-end: 6px; padding: 0; }
+.rate { display: flex; flex-direction: row-reverse; gap: 2px; justify-content: flex-end; }
+.rate legend { float: none; inline-size: 100%; }
+.rate input { block-size: 1px; opacity: 0; position: absolute; inline-size: 1px; }
+.rate label { border-radius: var(--radius-sm); color: var(--rule-strong); cursor: pointer; display: inline-flex; padding: 2px; }
+.rate label .ico { block-size: 32px; inline-size: 32px; }
+.rate input:checked ~ label { color: var(--star); }
+@media (hover: hover) {
+  .rate label:hover, .rate label:hover ~ label { color: var(--star); }
+}
+.rate input:focus-visible + label { outline: 2px solid var(--brand); outline-offset: 2px; }
+.rvform-foot { align-items: center; display: flex; flex-wrap: wrap; gap: 14px; }
+.rv-msg { color: var(--ink-muted); font-size: .9375rem; }
+.rv-msg.ok { color: var(--success); }
+.rv-msg.bad { color: var(--danger); }
+
+@media (max-width: 720px) {
+  .reviews-sum { gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  .reviews-sum .score { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: flex-start; text-align: start; }
+  .reviews-sum .score .stars { margin-block-start: 0; }
+}

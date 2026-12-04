@@ -1,0 +1,95 @@
+/* Campus course page: band, buy box, description, phone buy bar. Colours come from tokens.css only. */
+.course-top { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr) 360px; }
+.course-head { padding-block: 36px 40px; }
+.band .crumbs { color: var(--band-muted); margin-block-end: 18px; padding-block: 0; }
+.band .crumbs a { color: var(--band-ink); font-weight: 600; opacity: .9; }
+.band .crumbs a:hover { color: var(--band-ink); opacity: 1; }
+.course-head h1 { font-size: clamp(1.9rem, 1.3rem + 1.9vw, 2.75rem); letter-spacing: -.03em; max-inline-size: 22ch; overflow-wrap: anywhere; }
+.course-head .sub { color: var(--band-ink); font-size: 1.1875rem; margin-block-start: 14px; max-inline-size: 60ch; opacity: .92; }
+.course-facts { align-items: center; color: var(--band-muted); display: flex; flex-wrap: wrap; font-size: .9375rem; gap: 8px 18px; margin-block-start: 18px; }
+.course-facts .rating { align-items: center; display: inline-flex; gap: .35rem; text-decoration: none; }
+.course-facts .rating b { color: var(--mark); }
+.course-facts .stars { color: var(--mark); }
+.course-facts .rating .n { color: var(--band-ink); text-decoration: underline; }
+.course-facts .by a, .course-facts .by b { color: var(--band-ink); font-weight: 700; }
+.course-facts .by a { text-decoration: underline; text-underline-offset: .15em; }
+
+/* Desktop: the band ends at the meta row and the buy box hangs below it. */
+.buybox-wrap { align-self: start; margin-block-end: -2000px; position: relative; z-index: 2; }
+.buybox { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow-pop); color: var(--ink); margin-block-start: 28px; overflow: hidden; }
+.buybox-media img { aspect-ratio: 16 / 9; background: var(--surface-3); display: block; object-fit: cover; inline-size: 100%; }
+.buybox-body { display: grid; gap: 12px; padding: 20px; }
+.price-line { align-items: baseline; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.buybox .big-price { font-family: var(--font-display); font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.buybox s { color: var(--ink-muted); }
+.buybox .small { color: var(--ink-muted); font-size: .8125rem; text-align: center; }
+.buybox .btn.done { --btn-bg: var(--success); --btn-edge: var(--success); --btn-ink: var(--on-brand); }
+.stock { color: var(--danger); font-weight: 700; }
+
+.opt { display: grid; gap: 10px; }
+.opt-h { display: flex; flex-wrap: wrap; font-size: .9375rem; gap: 12px; justify-content: space-between; }
+.opt-h b { font-weight: 700; }
+.sizes, .colors { display: flex; flex-wrap: wrap; gap: 8px; }
+.sizes button { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius-sm); color: var(--ink); cursor: pointer; font-weight: 600; max-inline-size: 100%; min-block-size: 44px; min-inline-size: 54px; overflow-wrap: anywhere; padding: 8px 14px; }
+.sizes button:hover { border-color: var(--ink); }
+.sizes button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.sizes button.sold { color: var(--ink-muted); opacity: .6; text-decoration: line-through; }
+.sizes button.sold[aria-pressed="true"] { color: var(--bg); opacity: 1; }
+.colors button { background: var(--surface-3); border: 3px solid var(--bg); border-radius: 50%; box-shadow: 0 0 0 1px var(--rule-strong); color: var(--ink); cursor: pointer; font-weight: 600; block-size: 44px; overflow: hidden; padding: 0; inline-size: 44px; }
+.colors button img { display: block; block-size: 100%; object-fit: cover; inline-size: 100%; }
+.colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+.colors button.sold img, .colors button.sold span { opacity: .55; }
+
+.course-body { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr) 360px; padding-block: 40px 24px; }
+.course-main { display: grid; gap: 44px; min-inline-size: 0; }
+.course-main h2 { font-size: 1.6rem; margin-block-end: 14px; }
+.prose { color: var(--ink-2); max-inline-size: 70ch; overflow-wrap: anywhere; }
+.prose p + p { margin-block-start: 1em; }
+.prose h2, .prose h3 { color: var(--ink); font-size: 1.25rem; margin: 1.6em 0 .5em; }
+.prose ul, .prose ol { padding-inline-start: 1.25rem; }
+.prose li + li { margin-block-start: .35em; }
+.prose a { text-decoration: underline; }
+.prose img { block-size: auto; max-inline-size: 100%; }
+.prose code { background: var(--surface-2); border: 1px solid var(--rule); border-radius: 4px; font-size: .9em; padding: .05em .35em; }
+.specs { display: grid; gap: 8px 24px; grid-template-columns: minmax(120px, 220px) minmax(0, 1fr); max-inline-size: 70ch; }
+.specs dt { color: var(--ink-muted); }
+.specs dd { margin: 0; overflow-wrap: anywhere; }
+.related .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.buy-bar { display: none; }
+
+@media (max-width: 960px) {
+  .course-top, .course-body { grid-template-columns: minmax(0, 1fr); }
+  .course-aside-col { display: none; }
+  .course-top { gap: 0; }
+  .course-head { padding-block-end: 28px; }
+  .buybox { box-shadow: none; margin-block-start: 0; }
+  .buybox-wrap { margin-block-end: 8px; }
+}
+@media (max-width: 720px) {
+  .related .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .specs { grid-template-columns: minmax(0, 1fr); }
+  .buy-bar {
+    align-items: center; background: var(--surface); border-block-start: 1px solid var(--rule); inset-block-end: 0; box-shadow: 0 -8px 24px -12px color-mix(in srgb, var(--ink) 25%, transparent);
+    display: flex; gap: 12px; justify-content: space-between; inset-inline-start: 0; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); position: fixed; inset-inline-end: 0; z-index: 30;
+    transform: translateY(110%); transition: transform .25s var(--ease-out); visibility: hidden;
+  }
+  .buy-bar.is-on { transform: none; visibility: visible; }
+  .buy-bar-price { display: grid; line-height: 1.15; }
+  .buy-bar-price b { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+  .buy-bar-price small { color: var(--ink-muted); font-size: .8125rem; }
+  .buy-bar .btn { flex: 0 1 auto; min-inline-size: 150px; }
+  body:has(.buy-bar) .site-footer { padding-block-end: 104px; }
+  body:has(.buy-bar.is-on) .toast { inset-block-end: calc(84px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buy-bar { transition: none; }
+}
+
+/* Enrolled and free-course states of the buy box. The box sits in the band, so its notes name the box to keep their own colour. */
+.buybox .stock { color: var(--danger); }
+.buybox .enrolled-note { align-items: center; background: var(--success-tint); border-radius: 8px; color: var(--success); display: flex; font-weight: 700; gap: .5rem; margin: 0; overflow-wrap: anywhere; padding: 10px 12px; }
+.buybox .enrolled-note .ico { stroke-width: 2.4; }
+.enrol-form { display: grid; margin: 0; }
+.buy-bar .enrol-form { display: block; }
+.buy-bar a.btn, .buy-bar .enrol-form .btn { min-inline-size: 150px; text-align: center; text-decoration: none; }

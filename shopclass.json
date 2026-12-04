@@ -1,0 +1,14 @@
+{
+    "modes": [
+        "shop"
+    ],
+    "order_url": "index.php?page=custom&route=campus-order&id={id}",
+    "order_url_friendly": "orders/{id}",
+    "plugins": {
+        "required": {},
+        "recommended": {
+            "lms": "^0.6.0",
+            "digital-goods": "^2.5.0"
+        }
+    }
+}

@@ -1,0 +1,175 @@
+/* Campus account pages: the orders list and one order. Colours come from tokens.css. */
+
+.acct { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; padding-block: 24px 48px; }
+.acct-nav { display: grid; gap: 2px; align-content: start; }
+.acct-nav a { text-decoration: none; padding: 10px 14px; border-radius: 8px; font-weight: 600; color: var(--ink-2); display: flex; gap: 10px; align-items: center; }
+.acct-nav a.on { background: var(--brand-tint); color: var(--brand-ink); font-weight: 600; }
+.acct h1 { font-size: 32px; margin-block-end: 18px; overflow-wrap: anywhere; }
+.acct-thanks { display: flex; gap: 10px; align-items: center; margin: 0 0 18px; padding: 12px 16px; border-radius: var(--radius); background: var(--success-tint); color: var(--success); font-weight: 600; }
+.acct-empty { color: var(--ink-muted); }
+.acct-empty a { color: var(--brand-ink); }
+.acct-gate { display: grid; gap: 14px; justify-items: start; padding-block: 48px; max-inline-size: 520px; }
+.acct-gate h1 { font-size: 34px; }
+.acct-gate p { margin: 0; }
+
+.order { border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; margin-block-end: 18px; background: var(--surface); }
+.order-h { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 20px; background: var(--surface-2); font-size: 14px; }
+.order-h dl { display: flex; gap: 28px; margin: 0; flex-wrap: wrap; }
+.order-h dt { color: var(--ink-muted); font-size: 12px; }
+.order-h dd { margin: 0; font-weight: 600; }
+.order-h dd a { text-decoration: none; }
+.order-h dd { overflow-wrap: anywhere; }
+.order-h dl > div { min-inline-size: 0; }
+.order-b { padding: 20px; display: grid; gap: 18px; }
+
+.status { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+.status.ship { background: var(--brand-tint); color: var(--brand-ink); }
+.status.done { background: var(--success-tint); color: var(--success); }
+.status.wait { background: var(--surface); color: var(--warn-ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.status.off { background: var(--surface); color: var(--ink-muted); box-shadow: inset 0 0 0 1px var(--rule); }
+.status.bad { background: var(--surface); color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+
+
+.olines { display: grid; gap: 12px; }
+.oline > :nth-child(2) { min-inline-size: 0; overflow-wrap: anywhere; }
+.oline { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; font-size: 14px; }
+.oline img, .oline .file { inline-size: 64px; block-size: 64px; border-radius: var(--radius); object-fit: cover; background: var(--surface-2); }
+.oline .file { background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.oline a { text-decoration: none; }
+
+.oline small { color: var(--ink-muted); display: block; }
+.oline .dl { display: grid; gap: 6px; justify-items: end; max-inline-size: 40vw; }
+.oline .dl .btn { max-inline-size: 100%; white-space: normal; text-align: center; }
+
+.osum { display: grid; gap: 6px; margin: 0; padding-block-start: 14px; border-block-start: 1px solid var(--rule); font-size: 14px; }
+.osum div { display: flex; justify-content: space-between; gap: 16px; }
+.osum dt { overflow-wrap: anywhere; min-inline-size: 0; }
+.osum dt { color: var(--ink-muted); }
+.osum dd { margin: 0; }
+.osum .osum-total { padding-block-start: 8px; margin-block-start: 2px; border-block-start: 1px solid var(--rule); font-weight: 600; }
+.osum .osum-total dt { color: var(--ink); }
+.otax { display: grid; gap: 2px; margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); }
+.oaddr { overflow-wrap: anywhere; display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 13px; color: var(--ink-muted); }
+.oaddr .ico { flex: none; margin-block-start: 2px; }
+
+.order-a { display: flex; gap: 8px; flex-wrap: wrap; }
+.order-a .btn { padding: 9px 16px; font-size: 14px; }
+.order-a .btn[data-armed] { border-color: var(--danger); color: var(--danger); }
+.order-howto { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--surface-2); font-size: 14px; }
+.order-howto p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; color: var(--ink-muted); }
+.order-pay { margin-block-start: 14px; padding-block-start: 14px; border-block-start: 1px solid var(--rule); }
+.order-a .btn:disabled { opacity: .55; cursor: progress; }
+.order-a .btn[data-armed]:focus-visible { outline-color: var(--danger); }
+.acct-empty, .acct-thanks { overflow-wrap: anywhere; }
+.acct-gate h1 { overflow-wrap: anywhere; }
+
+@media (hover: hover) {
+  .acct-nav a:hover { background: var(--surface-2); color: var(--ink); }
+  .acct-nav a.on:hover { background: var(--brand-tint); color: var(--brand-ink); }
+  .order-h dd a:hover { text-decoration: underline; }
+  .oline a:hover b { text-decoration: underline; }
+}
+
+@media (max-width: 960px) {
+  .acct { grid-template-columns: 1fr; gap: 16px; }
+  .acct-nav { display: flex; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-inline-end: 32px; mask-image: linear-gradient(to right, black calc(100% - 40px), transparent); }
+  [dir="rtl"] .acct-nav { mask-image: linear-gradient(to left, black calc(100% - 40px), transparent); }
+  .acct-nav a { white-space: nowrap; border: 1px solid var(--rule); border-radius: 8px; padding: 7px 14px; }
+  .acct h1 { font-size: 26px; }
+  .order-h dl { gap: 16px; }
+  }
+@media (max-width: 600px) {
+  .order-h, .order-b { padding: 14px 16px; }
+  .oline { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; }
+  .oline img, .oline .file { inline-size: 56px; block-size: 56px; }
+}
+
+/* LMS: My courses and the student's course page take the account-page look. The plugin's sheet loads in the body, so each rule starts at body. */
+body .lms-mine, body .lms-cards, body .lms-course { --lms-fg: var(--ink); --lms-muted: var(--ink-muted); --lms-line: var(--rule); --lms-accent: var(--brand); --lms-on-accent: var(--on-brand); --lms-surface: var(--surface); }
+.acct-main { min-inline-size: 0; }
+.acct .acct-main > h1 { margin-block-end: 0; }
+body .lms-mine { gap: 0; }
+body .lms-mine > .lms-empty { color: var(--ink-muted); font-size: 1rem; margin-block-start: 18px; overflow-wrap: anywhere; }
+body .lms-mine > .lms-empty a { color: var(--brand-ink); font-weight: 700; }
+body .lms-tabs { border-block-end: 1px solid var(--rule); gap: 4px; margin-block: 18px 24px; scrollbar-width: none; }
+body .lms-tabs a { border-block-end: 3px solid transparent; color: var(--ink-muted); font-weight: 700; gap: 0; padding: 10px 12px; }
+body .lms-tabs a[aria-current="page"] { border-block-end-color: var(--ink); color: var(--ink); }
+body .lms-tabs a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+body .lms-tabs small { background: none; border-radius: 0; color: inherit; font-size: .8125rem; font-weight: 600; margin-inline-start: .35rem; padding: 0; }
+
+body .lms-cards { gap: 14px; }
+body .lms-cards .lms-card { align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; gap: 18px; grid-template-columns: 168px minmax(0, 1fr) auto; padding: 14px; }
+body .lms-cards .lms-card-img img { aspect-ratio: 16 / 10; background: var(--surface-3); block-size: auto; border-radius: 8px; inline-size: 168px; }
+body .lms-cards .lms-card-body { align-items: baseline; display: flex; flex-wrap: wrap; gap: 6px 8px; grid-column: 2; }
+body .lms-cards .lms-card:not(:has(.lms-card-img)) .lms-card-body { grid-column: 1 / span 2; }
+body .lms-cards .lms-card h3 { flex: 0 0 100%; font-family: var(--font-body); font-size: 1.125rem; font-weight: 800; letter-spacing: 0; }
+body .lms-cards .lms-card h3 a { color: var(--ink); }
+/* The bar stops at 420px and the note ends there too, however wide the card is. */
+body .lms-cards .lms-progress { background: var(--surface-3); block-size: 6px; flex: 1 1 100%; margin-block-start: 6px; margin-inline-end: max(0px, calc(100% - 420px)); max-inline-size: none; }
+body .lms-cards .lms-progress i { background: var(--brand); }
+body .lms-cards .lms-progress-label { color: var(--ink-muted); font-size: .8125rem; }
+body .lms-cards .is-progress .lms-meta { color: var(--ink-muted); font-size: .8125rem; margin-inline: auto max(0px, calc(100% - 420px)); }
+body .lms-cards p.lms-meta { color: var(--ink-muted); flex: 0 0 100%; font-size: .875rem; }
+body .lms-cards .lms-done-badge, body .lms-cards .lms-ended-badge { font-size: .9375rem; gap: .4rem; margin-block-start: 2px; }
+body .lms-cards .lms-done-badge { color: var(--success); font-weight: 800; }
+body .lms-cards .lms-done-badge i { background: var(--success); border-color: var(--success); }
+body .lms-cards .lms-done-badge i::after { border-color: var(--surface); }
+body .lms-cards .lms-ended-badge { color: var(--ink-muted); font-weight: 700; }
+body .lms-cards .is-ended .lms-card-img img { filter: grayscale(1); opacity: .6; }
+body .lms-cards .lms-card-acts { display: grid; gap: 8px; justify-items: end; }
+
+/* The plugin's buttons, drawn as the theme's. */
+body .lms-cards .lms-btn, body .lms-course .lms-btn { background: var(--brand); border: 1px solid var(--brand); border-radius: var(--radius-sm); color: var(--on-brand); font-weight: 700; line-height: 1.2; min-block-size: 44px; padding: .65rem 1.15rem; transition: background-color .15s, border-color .15s; }
+body .lms-cards .lms-btn:focus-visible, body .lms-course .lms-btn:focus-visible { filter: none; outline: 2px solid var(--ink); outline-offset: 2px; }
+body .lms-cards .lms-btn-2, body .lms-course .lms-btn-2 { background: transparent; border-color: var(--ink); color: var(--ink); }
+/* The Certificate button carries the award mark; the action beside it on a card is drawn quiet. */
+body .lms-cards .lms-cert-link, body .lms-course .lms-cert-link { gap: .5rem; }
+body .lms-cert-link .lms-ico-award { block-size: 1.1em; inline-size: 1.1em; }
+body .lms-cards .lms-cert-link + .lms-btn-2 { border-color: transparent; }
+
+/* The student's course page. */
+body .lms-course { gap: 20px; max-inline-size: 760px; padding-block: 24px 48px; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); }
+body .lms-course-head h1 { font-size: 32px; overflow-wrap: anywhere; }
+body .lms-course-head > div { min-inline-size: 0; }
+body .lms-course .lms-meta { color: var(--ink-muted); }
+body .lms-course-progress { gap: 12px; }
+body .lms-course-progress .lms-progress { background: var(--surface-3); block-size: 6px; }
+body .lms-course-progress .lms-progress i { background: var(--brand); }
+body .lms-course-progress .lms-progress-label { color: var(--ink-muted); font-size: .875rem; }
+body .lms-course .lms-completed { background: var(--success-tint); border: 0; border-radius: 8px; color: var(--success); font-weight: 700; padding: 10px 12px; }
+body .lms-course .lms-preview-bar { background: var(--brand-tint); border-radius: 8px; color: var(--brand-ink); }
+body .lms-course-section h2 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 800; letter-spacing: 0; margin-block-end: 8px; }
+body .lms-course-section ol { background: var(--surface); border-color: var(--rule); border-radius: 12px; }
+body .lms-course-section li { font-size: .9375rem; gap: 12px; padding: 11px 16px; }
+body .lms-course-section li + li { border-color: var(--rule); }
+body .lms-course-section a.lms-t { color: var(--ink); font-weight: 600; }
+body .lms-course-section .lms-is-locked .lms-t, body .lms-course-section .lms-d { color: var(--ink-muted); }
+body .lms-course .lms-st { block-size: 17px; inline-size: 17px; }
+body .lms-course .lms-st.is-done { background: var(--success); border-color: var(--success); }
+body .lms-course .lms-st.is-done::after { border-color: var(--surface); }
+body .lms-course .lms-st.is-todo { border-color: var(--rule-strong); }
+body .lms-course .lms-st.is-locked { border: 0; border-radius: 0; opacity: 1; }
+body .lms-course .lms-st.is-locked::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: 4px; block-size: 9px; border: 2px solid var(--ink-muted); border-block-end: 0; border-start-start-radius: 5px; border-start-end-radius: 5px; }
+body .lms-course .lms-st.is-locked::after { content: ""; position: absolute; inset-block-end: 1px; inset-inline: 2px; block-size: 9px; border-radius: 2px; background: var(--ink-muted); }
+body .lms-course > p:last-child a { color: var(--brand-ink); font-weight: 700; }
+
+@media (hover: hover) {
+  body .lms-tabs a:hover { color: var(--ink); }
+  body .lms-cards .lms-card h3 a:hover, body .lms-course-section a.lms-t:hover { text-decoration: underline; }
+  body .lms-cards .lms-btn:hover, body .lms-course .lms-btn:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: var(--on-brand); filter: none; }
+  body .lms-cards .lms-btn-2:hover, body .lms-course .lms-btn-2:hover { background: var(--surface-2); border-color: var(--ink); color: var(--ink); }
+  body .lms-cards .lms-cert-link + .lms-btn-2:hover { border-color: transparent; }
+}
+@media (max-width: 720px) {
+  body .lms-tabs { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  body .lms-cards .lms-card { align-items: start; gap: 12px; grid-template-columns: 96px minmax(0, 1fr); }
+  body .lms-cards .lms-card-img img { inline-size: 96px; }
+  body .lms-cards .lms-card:not(:has(.lms-card-img)) .lms-card-body { grid-column: 1 / -1; }
+  body .lms-cards .lms-card h3 { font-size: 1rem; }
+  body .lms-cards .is-progress .lms-meta { flex: 0 0 100%; margin-inline: 0; }
+  body .lms-cards .lms-card-acts { grid-column: 1 / -1; justify-items: stretch; }
+  body .lms-cards .lms-card-acts:has(.lms-cert-link) { grid-template-columns: 1fr 1fr; }
+  body .lms-course-head h1 { font-size: 26px; }
+  body .lms-course-head .lms-btn { inline-size: 100%; }
+  body .lms-course > .lms-cert-link { justify-self: stretch; }
+}

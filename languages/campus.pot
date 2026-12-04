@@ -1,0 +1,1269 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Campus 1.0.0-beta1\n"
+"Report-Msgid-Bugs-To: https://github.com/mindstellar/theme-campus/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: \n"
+
+#: cart/module.php:115
+msgid "(%d)"
+msgstr ""
+
+#: inc/course.php:65
+msgid "%1$d h %2$d min"
+msgstr ""
+
+#: common/product/buy.php:177
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: search.php:97
+msgid "%d course"
+msgid_plural "%d courses"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/course.php:65
+msgid "%d h"
+msgstr ""
+
+#: inc/course.php:108
+#: inc/course.php:131
+msgid "%d lesson"
+msgid_plural "%d lessons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/course.php:61
+msgid "%d min"
+msgstr ""
+
+#: inc/course.php:139
+msgid "%d practice file"
+msgid_plural "%d practice files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: common/product/reviews.php:83
+msgid "%d rating"
+msgid_plural "%d ratings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/course.php:142
+msgid "%d short quiz"
+msgid_plural "%d short quizzes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: common/product/reviews.php:115
+#: common/product/reviews.php:91
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] ""
+msgstr[1] ""
+
+#: common/empty.php:23
+msgid "%s has not published a course yet. Check back soon."
+msgstr ""
+
+#: inc/course.php:135
+msgid "%s of video and reading"
+msgstr ""
+
+#: common/product/head.php:95
+msgid "%s student"
+msgid_plural "%s students"
+msgstr[0] ""
+msgstr[1] ""
+
+#: common/product/buy.php:114
+#: common/product/buy.php:23
+msgid "%s, sold out"
+msgstr ""
+
+#: cart/checkout.php:76
+msgid "+%s"
+msgstr ""
+
+#: sections.php:352
+msgid "A big heading, a short text, the course search and a photo."
+msgstr ""
+
+#: sections.php:368
+msgid "A grid of the courses you want seen first."
+msgstr ""
+
+#: functions.php:579
+msgid "A short line about the school, under the logo."
+msgstr ""
+
+#: common/product/reviews.php:34
+#: common/product/reviews.php:55
+msgid "A student"
+msgstr ""
+
+#: common/product/details.php:51
+msgid "About this course"
+msgstr ""
+
+#: common/product/buy.php:59
+msgid "Access starts as soon as your payment is confirmed."
+msgstr ""
+
+#: common/footer.php:41
+#: common/header.php:51
+#: inc/account.php:30
+msgid "Account"
+msgstr ""
+
+#: cart/module.php:114
+msgid "Add %s more for free delivery"
+msgstr ""
+
+#: common/product/buy.php:59
+msgid "Add it to your cart and check out. No payment needed."
+msgstr ""
+
+#: cart/module.php:105
+#: common/product/buy.php:150
+#: common/product/buy.php:195
+msgid "Add to cart"
+msgstr ""
+
+#: cart/module.php:104
+#: common/product/buy.php:25
+msgid "Added"
+msgstr ""
+
+#: cart/checkout.php:139
+msgid "Address"
+msgstr ""
+
+#: search.php:49
+msgid "All"
+msgstr ""
+
+#: common/footer.php:31
+#: search.php:42
+#: sections.php:382
+msgid "All courses"
+msgstr ""
+
+#: main.php:74
+msgid "All my courses"
+msgstr ""
+
+#: common/filters.php:17
+msgid "All prices"
+msgstr ""
+
+#: cart/order.php:61
+msgid "All your orders"
+msgstr ""
+
+#: functions.php:574
+msgid "Announcement bar"
+msgstr ""
+
+#: cart/checkout.php:144
+msgid "Apartment, suite, etc."
+msgstr ""
+
+#: cart/checkout.php:208
+msgid "Apply"
+msgstr ""
+
+#: cart/order-card.php:145
+msgid "Awaiting payment"
+msgstr ""
+
+#: maintenance.php:23
+msgid "back soon"
+msgstr ""
+
+#: 404.php:27
+#: 404.php:34
+#: error.php:23
+msgid "Back to all courses"
+msgstr ""
+
+#: cart/checkout.php:70
+msgid "Back to the shop"
+msgstr ""
+
+#: functions.php:534
+msgid "Below the footer links."
+msgstr ""
+
+#: common/product/head.php:80
+#: page.php:34
+#: search.php:84
+msgid "Breadcrumb"
+msgstr ""
+
+#: cart/module.php:132
+msgid "Browse courses"
+msgstr ""
+
+#: cart/order-card.php:285
+msgid "Buy again"
+msgstr ""
+
+#: common/product/buy.php:151
+msgid "Buy now"
+msgstr ""
+
+#: functions.php:554
+msgid "Campus"
+msgstr ""
+
+#: cart/order-card.php:291
+msgid "Cancel order"
+msgstr ""
+
+#: cart/order-card.php:136
+#: cart/order-card.php:322
+msgid "Cancelled"
+msgstr ""
+
+#: common/header.php:54
+msgid "Cart"
+msgstr ""
+
+#: inc/course.php:145
+msgid "Certificate when you finish"
+msgstr ""
+
+#: cart/checkout.php:109
+#: cart/checkout.php:25
+#: cart/module.php:116
+msgid "Checkout"
+msgstr ""
+
+#: cart/checkout.php:223
+msgid "Checkout needs JavaScript. Please turn it on to place your order."
+msgstr ""
+
+#: common/product/reviews.php:33
+msgid "Choose a star rating or write a review"
+msgstr ""
+
+#: cart/checkout.php:154
+msgid "City"
+msgstr ""
+
+#: common/empty-line.php:22
+msgid "Clear the price filter"
+msgstr ""
+
+#: cart/module.php:135
+msgid "Close cart"
+msgstr ""
+
+#: common/footer.php:70
+#: common/header.php:53
+#: common/menu.php:18
+#: functions.php:559
+msgid "Colour scheme"
+msgstr ""
+
+#: common/product/buy.php:132
+#: common/product/buy.php:173
+msgid "Completed"
+msgstr ""
+
+#: cart/checkout.php:115
+msgid "Contact"
+msgstr ""
+
+#: 404.php:35
+#: common/empty.php:28
+#: common/footer.php:54
+msgid "Contact us"
+msgstr ""
+
+#: common/product/buy.php:182
+msgid "Continue"
+msgstr ""
+
+#: common/product/buy.php:140
+msgid "Continue learning"
+msgstr ""
+
+#: common/product/reviews.php:29
+msgid "Could not send your review, try again"
+msgstr ""
+
+#: cart/module.php:106
+#: common/product/buy.php:26
+msgid "Could not update your cart"
+msgstr ""
+
+#: cart/checkout.php:168
+msgid "Country"
+msgstr ""
+
+#: cart/checkout.php:206
+#: cart/checkout.php:207
+msgid "Coupon code"
+msgstr ""
+
+#: sections.php:362
+msgid ""
+"Course whose first lessons show on the photo: its product number (needs the "
+"LMS plugin; empty for none)"
+msgstr ""
+
+#: common/menu.php:15
+#: common/product/head.php:81
+msgid "Courses"
+msgstr ""
+
+#: common/empty.php:22
+msgid "Courses are on their way"
+msgstr ""
+
+#: sections.php:335
+msgid "Courses I choose"
+msgstr ""
+
+#: sections.php:333
+msgid "Courses marked as premium on the Products list"
+msgstr ""
+
+#: cart/checkout.php:29
+msgid "Create an account"
+msgstr ""
+
+#: cart/order-card.php:300
+msgid "Credit note %1$s, %2$s"
+msgstr ""
+
+#: common/menu.php:21
+#: functions.php:563
+msgid "Dark"
+msgstr ""
+
+#: cart/checkout.php:184
+#: cart/checkout.php:92
+msgid "Delivery"
+msgstr ""
+
+#: cart/checkout.php:124
+msgid "Delivery address"
+msgstr ""
+
+#: common/product/details.php:57
+msgid "Details"
+msgstr ""
+
+#: cart/order-card.php:209
+msgid "Digital download"
+msgstr ""
+
+#: cart/checkout.php:93
+msgid "Discount"
+msgstr ""
+
+#: common/product/buy.php:178
+msgid "done"
+msgstr ""
+
+#: cart/order-card.php:231
+msgid "Download"
+msgstr ""
+
+#: cart/checkout.php:117
+msgid "Email"
+msgstr ""
+
+#: common/product/buy.php:170
+#: common/product/buy.php:63
+msgid "Enrol"
+msgstr ""
+
+#: common/product/buy.php:144
+#: common/product/buy.php:188
+msgid "Enrol for free"
+msgstr ""
+
+#: common/product/buy.php:180
+msgid "Enrolled"
+msgstr ""
+
+#: cart/checkout.php:98
+msgid "Enter a valid coupon code."
+msgstr ""
+
+#: common/header.php:36
+msgid "Explore"
+msgstr ""
+
+#: functions.php:45
+msgid "Explore menu"
+msgstr ""
+
+#: sections.php:367
+msgid "Featured courses"
+msgstr ""
+
+#: cart/checkout.php:95
+msgid "Fee"
+msgstr ""
+
+#: cart/order-card.php:214
+msgid "File"
+msgstr ""
+
+#: functions.php:561
+msgid "Follow the visitor's device"
+msgstr ""
+
+#: functions.php:533
+#: functions.php:578
+msgid "Footer"
+msgstr ""
+
+#: functions.php:579
+msgid "Footer note"
+msgstr ""
+
+#: cart/checkout.php:68
+#: common/card.php:67
+#: common/filters.php:18
+#: common/product/buy.php:184
+#: common/product/buy.php:194
+#: common/product/buy.php:24
+#: common/product/buy.php:71
+msgid "Free"
+msgstr ""
+
+#: cart/checkout.php:129
+msgid "Full name"
+msgstr ""
+
+#: functions.php:618
+msgid "Full width"
+msgstr ""
+
+#: cart/order-card.php:294
+msgid "Get help"
+msgstr ""
+
+#: sections.php:373
+#: sections.php:388
+#: sections.php:394
+msgid "Heading"
+msgstr ""
+
+#: sections.php:357
+msgid "Heading (put *stars* around the words to highlight)"
+msgstr ""
+
+#: common/footer.php:49
+msgid "Help"
+msgstr ""
+
+#: sections.php:351
+msgid "Hero"
+msgstr ""
+
+#: page.php:35
+#: search.php:85
+msgid "Home"
+msgstr ""
+
+#: sections.php:441
+msgid "Home page"
+msgstr ""
+
+#: functions.php:537
+msgid "Home page sections"
+msgstr ""
+
+#: sections.php:389
+msgid "How many (4 to 12)"
+msgstr ""
+
+#: sections.php:377
+msgid "How many (4 to 8)"
+msgstr ""
+
+#: cart/order-card.php:272
+msgid "How to pay"
+msgstr ""
+
+#: cart/checkout.php:100
+#: cart/order-card.php:254
+msgid "Includes %1$s %2$s"
+msgstr ""
+
+#: cart/order-card.php:282
+msgid "Invoice"
+msgstr ""
+
+#: cart/order-card.php:325
+msgid "Items added to your cart"
+msgstr ""
+
+#: cart/module.php:132
+#: user-billing-orders.php:60
+#: user-dashboard.php:47
+msgid "Keep browsing"
+msgstr ""
+
+#: common/footer.php:64
+msgid "Language"
+msgstr ""
+
+#: common/footer.php:29
+msgid "Learn"
+msgstr ""
+
+#: cart/module.php:110
+msgid "Less"
+msgstr ""
+
+#: common/menu.php:20
+#: functions.php:562
+msgid "Light"
+msgstr ""
+
+#: common/footer.php:41
+#: common/header.php:69
+msgid "Log in"
+msgstr ""
+
+#: functions.php:568
+msgid "Logo"
+msgstr ""
+
+#: functions.php:570
+msgid "Logo on dark"
+msgstr ""
+
+#: functions.php:556
+msgid "Look"
+msgstr ""
+
+#: common/empty.php:26
+msgid "Make an account"
+msgstr ""
+
+#: cart/module.php:111
+msgid "More"
+msgstr ""
+
+#: common/product/related.php:21
+msgid "More courses like this"
+msgstr ""
+
+#: cart/checkout.php:189
+msgid "More details"
+msgstr ""
+
+#: custom.php:51
+msgid "My courses"
+msgstr ""
+
+#: search.php:78
+msgid "Newest"
+msgstr ""
+
+#: common/pagination.php:32
+msgid "Next"
+msgstr ""
+
+#: common/empty-line.php:24
+msgid "No courses in %s yet."
+msgstr ""
+
+#: common/menu.php:17
+msgid "No courses match “%s”. Try a shorter word."
+msgstr ""
+
+#: common/empty-line.php:21
+#: common/empty-line.php:27
+msgid "No courses match."
+msgstr ""
+
+#: common/product/buy.php:184
+#: common/product/buy.php:194
+msgid "No payment"
+msgstr ""
+
+#: cart/checkout.php:75
+msgid "No payment method is available right now."
+msgstr ""
+
+#: common/product/reviews.php:96
+msgid "No reviews yet"
+msgstr ""
+
+#: cart/module.php:119
+msgid "OK"
+msgstr ""
+
+#: user-billing-orders.php:63
+msgid "Older orders"
+msgstr ""
+
+#: functions.php:575
+msgid "One short line above the header. Leave empty to hide the bar."
+msgstr ""
+
+#: cart/checkout.php:72
+#: cart/module.php:109
+#: common/product/buy.php:22
+msgid "Only %d left"
+msgstr ""
+
+#: common/empty.php:32
+msgid ""
+"Only you see this, as the site admin: add a course. It shows here once its "
+"product is published."
+msgstr ""
+
+#: common/empty.php:34
+msgid ""
+"Only you see this, as the site admin: add a product in the admin to show a "
+"course here."
+msgstr ""
+
+#: common/empty.php:34
+msgid "Open the admin"
+msgstr ""
+
+#: functions.php:570
+msgid "Optional. Used when the dark scheme is on."
+msgstr ""
+
+#: cart/order-card.php:182
+msgid "Order"
+msgstr ""
+
+#: cart/order.php:54
+msgid "Order %s"
+msgstr ""
+
+#: cart/order-card.php:323
+msgid "Order cancelled"
+msgstr ""
+
+#: cart/order.php:51
+msgid "Order not found"
+msgstr ""
+
+#: cart/checkout.php:200
+msgid "Order summary"
+msgstr ""
+
+#: common/product/buy.php:149
+#: common/product/buy.php:21
+msgid "Out of stock"
+msgstr ""
+
+#: common/head-seo.php:104
+#: common/head-seo.php:94
+msgid "Page not found - %s"
+msgstr ""
+
+#: common/pagination.php:22
+msgid "Pages"
+msgstr ""
+
+#: cart/order-card.php:133
+#: common/filters.php:19
+msgid "Paid"
+msgstr ""
+
+#: cart/checkout.php:90
+msgid "Pay for or cancel an unpaid bank transfer order first."
+msgstr ""
+
+#: cart/order-card.php:279
+msgid "Pay now"
+msgstr ""
+
+#: cart/order-card.php:145
+msgid "Pay on delivery"
+msgstr ""
+
+#: common/product/buy.php:194
+msgid "Pay once"
+msgstr ""
+
+#: cart/checkout.php:194
+msgid "Payment"
+msgstr ""
+
+#: cart/order-card.php:139
+msgid "Payment failed"
+msgstr ""
+
+#: cart/checkout.php:133
+msgid "Phone"
+msgstr ""
+
+#: sections.php:359
+msgid "Photo"
+msgstr ""
+
+#: main.php:71
+msgid "Pick up where you left off."
+msgstr ""
+
+#: cart/checkout.php:220
+#: cart/checkout.php:78
+msgid "Place order"
+msgstr ""
+
+#: cart/order-card.php:189
+msgid "Placed"
+msgstr ""
+
+#: cart/checkout.php:77
+msgid "Placing your order…"
+msgstr ""
+
+#: common/empty.php:32
+msgid "Plugins › LMS › Courses"
+msgstr ""
+
+#: cart/checkout.php:149
+msgid "Postcode"
+msgstr ""
+
+#: common/pagination.php:24
+msgid "Previous"
+msgstr ""
+
+#: common/filters.php:22
+msgid "Price"
+msgstr ""
+
+#: search.php:80
+msgid "Price: high to low"
+msgstr ""
+
+#: search.php:79
+msgid "Price: low to high"
+msgstr ""
+
+#: sections.php:376
+msgid ""
+"Product numbers, separated by commas (the number after id= in a product's "
+"edit address)"
+msgstr ""
+
+#: sections.php:413
+msgid "Promise row"
+msgstr ""
+
+#: cart/checkout.php:71
+#: cart/order-card.php:209
+msgid "Qty %d"
+msgstr ""
+
+#: common/product/reviews.php:35
+#: common/stars.php:21
+msgid "Rated %s out of 5"
+msgstr ""
+
+#: common/stars.php:44
+msgid "rating"
+msgid_plural "ratings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: cart/order-card.php:282
+msgid "Receipt"
+msgstr ""
+
+#: search.php:77
+msgid "Recommended"
+msgstr ""
+
+#: cart/order-card.php:142
+msgid "Refunded"
+msgstr ""
+
+#: cart/checkout.php:214
+#: cart/module.php:112
+msgid "Remove"
+msgstr ""
+
+#: search.php:42
+msgid "Results for “%s”"
+msgstr ""
+
+#: common/product/buy.php:182
+msgid "Review"
+msgstr ""
+
+#: common/product/buy.php:140
+msgid "Review lessons"
+msgstr ""
+
+#: common/header.php:47
+#: common/header.php:48
+#: common/header.php:52
+msgid "Search courses"
+msgstr ""
+
+#: common/empty-line.php:25
+#: common/empty-line.php:28
+msgid "See all courses"
+msgstr ""
+
+#: common/menu.php:16
+msgid "See all results for “%s”"
+msgstr ""
+
+#: cart/order.php:52
+#: user-dashboard.php:49
+msgid "See all your orders"
+msgstr ""
+
+#: cart/checkout.php:85
+msgid "See your orders"
+msgstr ""
+
+#: common/product/reviews.php:122
+msgid "Send review"
+msgstr ""
+
+#: sections.php:375
+msgid "Show"
+msgstr ""
+
+#: common/product/reviews.php:104
+#: common/product/reviews.php:28
+msgid "Show more"
+msgstr ""
+
+#: sections.php:361
+msgid "Show popular topics under the search"
+msgstr ""
+
+#: functions.php:568
+msgid "Shown in the header and footer. Without it the school name is used."
+msgstr ""
+
+#: cart/checkout.php:28
+#: cart/order.php:25
+msgid "Sign in"
+msgstr ""
+
+#: common/product/buy.php:147
+#: common/product/buy.php:191
+msgid "Sign in to enrol"
+msgstr ""
+
+#: cart/checkout.php:26
+msgid "Sign in to place your order. Your cart stays as it is."
+msgstr ""
+
+#: cart/order.php:24
+msgid "Sign in to see your order."
+msgstr ""
+
+#: common/product/buy.php:184
+msgid "Sign in to start"
+msgstr ""
+
+#: common/product/reviews.php:127
+msgid "Sign in to write a review"
+msgstr ""
+
+#: common/product/buy.php:52
+msgid "Sign in, then start straight away. No payment needed."
+msgstr ""
+
+#: common/header.php:71
+msgid "Sign up"
+msgstr ""
+
+#: common/header.php:26
+#: custom.php:32
+msgid "Skip to content"
+msgstr ""
+
+#: cart/checkout.php:73
+#: cart/module.php:107
+msgid "Sold out"
+msgstr ""
+
+#: cart/checkout.php:74
+msgid "Some items need your attention. Change them in your cart."
+msgstr ""
+
+#: error.php:21
+msgid "Something went wrong"
+msgstr ""
+
+#: error.php:15
+msgid "Something went wrong. Please try again in a moment."
+msgstr ""
+
+#: search.php:102
+msgid "Sort"
+msgstr ""
+
+#: common/product/buy.php:51
+msgid "Start straight away. No payment needed."
+msgstr ""
+
+#: cart/checkout.php:159
+msgid "State"
+msgstr ""
+
+#: common/product/reviews.php:77
+msgid "Student reviews"
+msgstr ""
+
+#: cart/checkout.php:91
+#: cart/module.php:132
+msgid "Subtotal"
+msgstr ""
+
+#: common/menu.php:19
+msgid "System"
+msgstr ""
+
+#: cart/checkout.php:97
+msgid "Taking you to payment…"
+msgstr ""
+
+#: common/product/head.php:98
+msgid "Taught by"
+msgstr ""
+
+#: cart/checkout.php:101
+msgid "tax"
+msgstr ""
+
+#: cart/checkout.php:94
+msgid "Tax"
+msgstr ""
+
+#: cart/module.php:132
+msgid "Tax is worked out at checkout."
+msgstr ""
+
+#: cart/checkout.php:102
+msgid "Tax is worked out once you enter your address."
+msgstr ""
+
+#: sections.php:400
+msgid "Teacher %d: about, shown on their course pages"
+msgstr ""
+
+#: sections.php:398
+msgid "Teacher %d: name"
+msgstr ""
+
+#: sections.php:401
+msgid "Teacher %d: photo"
+msgstr ""
+
+#: sections.php:399
+msgid "Teacher %d: what they teach"
+msgstr ""
+
+#: sections.php:404
+msgid "Teacher row"
+msgstr ""
+
+#: sections.php:358
+msgid "Text"
+msgstr ""
+
+#: main.php:58
+msgid "Text block"
+msgstr ""
+
+#: sections.php:374
+#: sections.php:395
+msgid "Text under the heading"
+msgstr ""
+
+#: cart/order-card.php:37
+msgid "Thank you, your order is placed."
+msgstr ""
+
+#: cart/order-card.php:43
+msgid "Thank you, your order is placed. We will start on it when payment arrives."
+msgstr ""
+
+#: cart/order-card.php:42
+msgid "Thank you, your order is placed. You pay when it arrives."
+msgstr ""
+
+#: common/product/reviews.php:31
+msgid "Thanks for your review"
+msgstr ""
+
+#: common/product/reviews.php:30
+msgid "Thanks, it shows once it is approved"
+msgstr ""
+
+#: cart/checkout.php:84
+msgid "That payment method is not available. Pick another."
+msgstr ""
+
+#: 404.php:32
+msgid ""
+"The course may have moved, or the link may be mistyped. Try a search or "
+"pick a topic."
+msgstr ""
+
+#: sections.php:334
+msgid "The newest courses"
+msgstr ""
+
+#: functions.php:619
+msgid "The page uses the whole width of the content area."
+msgstr ""
+
+#: cart/module.php:118
+msgid "The price of %1$s changed from %2$s to %3$s."
+msgstr ""
+
+#: functions.php:538
+msgid "The sections of the home page, top to bottom."
+msgstr ""
+
+#: maintenance.php:43
+msgid "The site is being updated. Please check again in a few minutes."
+msgstr ""
+
+#: 404.php:24
+msgid ""
+"The site is slow to answer. Nothing is lost and your cart is safe. Try "
+"again in a moment."
+msgstr ""
+
+#: common/product/buy.php:159
+msgid "This course includes"
+msgstr ""
+
+#: cart/checkout.php:67
+msgid "This field is required."
+msgstr ""
+
+#: cart/module.php:108
+msgid "This item cannot be bought right now and was removed from your cart."
+msgstr ""
+
+#: 404.php:31
+msgid "This page could not be found."
+msgstr ""
+
+#: 404.php:23
+msgid "This page is not loading right now."
+msgstr ""
+
+#: cart/order-card.php:326
+msgid "Those items are no longer available"
+msgstr ""
+
+#: sections.php:414
+msgid "Three short columns about how the courses work."
+msgstr ""
+
+#: common/product/reviews.php:119
+msgid "Title"
+msgstr ""
+
+#: cart/checkout.php:82
+msgid "Too many tries. Wait a minute and try again."
+msgstr ""
+
+#: sections.php:383
+msgid "Topic links and a grid of the newest courses, with a link to all of them."
+msgstr ""
+
+#: common/chips.php:18
+#: common/header.php:37
+msgid "Topics"
+msgstr ""
+
+#: cart/checkout.php:112
+#: cart/checkout.php:96
+#: cart/order-card.php:190
+#: cart/order-card.php:247
+msgid "Total"
+msgstr ""
+
+#: 404.php:26
+#: cart/checkout.php:83
+#: cart/module.php:132
+#: inc/api.php:81
+msgid "Try again"
+msgstr ""
+
+#: sections.php:405
+msgid "Up to six teachers with a round photo, a name and one line."
+msgstr ""
+
+#: common/product/head.php:101
+msgid "Updated %s"
+msgstr ""
+
+#: functions.php:565
+msgid "Visitors can still switch it with the button in the header."
+msgstr ""
+
+#: common/product/buy.php:155
+#: common/product/buy.php:65
+msgid "Watch a free lesson"
+msgstr ""
+
+#: cart/order-card.php:324
+msgid "We could not cancel this order. It may have been paid already."
+msgstr ""
+
+#: cart/order.php:52
+msgid "We could not find that order in your account."
+msgstr ""
+
+#: inc/api.php:81
+msgid "We could not load this just now."
+msgstr ""
+
+#: cart/checkout.php:79
+msgid "We could not place your order. Please try again."
+msgstr ""
+
+#: cart/checkout.php:80
+msgid "We could not price your cart. Please try again."
+msgstr ""
+
+#: cart/order-card.php:327
+msgid "We could not start the payment. Try again in a moment."
+msgstr ""
+
+#: maintenance.php:42
+msgid "We will be back soon"
+msgstr ""
+
+#: main.php:70
+msgid "Welcome back"
+msgstr ""
+
+#: main.php:70
+msgid "Welcome back, %s"
+msgstr ""
+
+#: sections.php:360
+msgid "What the photo shows, for screen readers"
+msgstr ""
+
+#: common/product/learn.php:27
+msgid "What you will learn"
+msgstr ""
+
+#: cart/order-card.php:288
+#: common/product/reviews.php:109
+msgid "Write a review"
+msgstr ""
+
+#: common/product/reviews.php:33
+msgid "Write your review first"
+msgstr ""
+
+#: cart/order-card.php:291
+msgid "Yes, cancel the order"
+msgstr ""
+
+#: common/product/reviews.php:32
+msgid "You already reviewed this"
+msgstr ""
+
+#: common/product/buy.php:137
+msgid "You are enrolled"
+msgstr ""
+
+#: common/product/buy.php:135
+msgid "You are enrolled · %1$d of %2$d done"
+msgstr ""
+
+#: cart/checkout.php:81
+msgid "You are offline. Check your connection and try again."
+msgstr ""
+
+#: cart/module.php:113
+msgid "You get free delivery"
+msgstr ""
+
+#: cart/checkout.php:87
+#: cart/checkout.php:89
+msgid "You have %1$d unpaid bank transfer order. You can hold %2$d at once."
+msgid_plural "You have %1$d unpaid bank transfer orders. You can hold %2$d at once."
+msgstr[0] ""
+msgstr[1] ""
+
+#: user-billing-orders.php:60
+#: user-dashboard.php:47
+msgid "You have no orders yet."
+msgstr ""
+
+#: common/footer.php:39
+#: common/header.php:58
+msgid "Your account"
+msgstr ""
+
+#: cart/module.php:134
+msgid "Your cart"
+msgstr ""
+
+#: cart/checkout.php:69
+#: cart/module.php:132
+msgid "Your cart is empty."
+msgstr ""
+
+#: common/product/buy.php:173
+#: common/product/buy.php:180
+msgid "Your lessons are open"
+msgstr ""
+
+#: common/product/buy.php:50
+msgid "Your lessons are open. Come back any time."
+msgstr ""
+
+#: cart/checkout.php:201
+#: cart/order.php:23
+#: cart/order.php:45
+msgid "Your order"
+msgstr ""
+
+#: cart/module.php:79
+#: common/footer.php:43
+#: user-billing-orders.php:48
+msgid "Your orders"
+msgstr ""
+
+#: cart/checkout.php:222
+msgid "Your payment details never touch our server."
+msgstr ""
+
+#: common/product/reviews.php:112
+msgid "Your rating"
+msgstr ""
+
+#: user-dashboard.php:36
+msgid "Your recent orders"
+msgstr ""
+
+#: common/product/reviews.php:120
+msgid "Your review"
+msgstr ""
+
+#: common/product/teacher.php:26
+msgid "Your teacher"
+msgstr ""

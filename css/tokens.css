@@ -1,0 +1,159 @@
+/*
+ * Campus design tokens: light on :root, dark under the system setting or [data-theme="dark"].
+ * Colours live here and nowhere else; components read var(--name).
+ */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/hanken-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 104.4%;
+  ascent-override: 89%;
+  descent-override: 25.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Hanken Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 102%;
+  ascent-override: 92%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3f6f4;
+  --surface-3: #e7ece9;
+  --ink: #15201b;
+  --ink-2: #364540;
+  --ink-muted: #56645d;
+  --rule: #dde4e0;
+  --rule-strong: #87958e;
+  --brand: #0d5c40;
+  --brand-hover: #0a4a33;
+  --brand-ink: #0d5c40;
+  --brand-tint: #e2f1e9;
+  --on-brand: #ffffff;
+  --band: #0c2a1f;
+  --band-ink: #f2f7f4;
+  --band-muted: #b9cbc2;
+  --mark: #f3e04a;
+  --mark-hover: #e6d32f;
+  --mark-soft: #fbf2a9;
+  --on-mark: #1b1d0c;
+  --star: #946000;
+  --success: #17703f;
+  --success-tint: #e1f3e8;
+  --danger: #b3261e;
+  --danger-tint: #fdeceb;
+  --warn-ink: #7a5a00;
+  --warn-tint: #fdf3cf;
+  --scrim: rgb(5 20 14 / .5);
+  --shadow-lift: 0 10px 30px -12px rgb(12 42 31 / .28), 0 2px 6px -2px rgb(12 42 31 / .12);
+  --shadow-pop: 0 18px 50px -18px rgb(12 42 31 / .45);
+
+  /* The certificate is paper: these stay the same in the dark scheme. */
+  --paper: #fffdf8;
+  --paper-ink: #16201b;
+  --paper-ink-muted: #42524a;
+  --paper-brand: #0d5c40;
+  --paper-band: #0c2a1f;
+  --paper-rule: #c7b86a;
+  --paper-mark: #f3e04a;
+  --paper-hand: #1b3a63;
+  --paper-shadow: 0 30px 60px -30px rgb(0 0 0 / .45), 0 2px 8px rgb(0 0 0 / .12);
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --wrap: 1240px;
+  --gutter: 24px;
+  --font-display: "Bricolage Grotesque", "Bricolage Fallback", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", "Hanken Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1512;
+    --surface: #141d19;
+    --surface-2: #19241f;
+    --surface-3: #22302a;
+    --ink: #e7eee9;
+    --ink-2: #c3cec8;
+    --ink-muted: #97a69e;
+    --rule: #26332d;
+    --rule-strong: #5e6d66;
+    --brand: #5cc596;
+    --brand-hover: #7fd5ae;
+    --brand-ink: #74d0a6;
+    --brand-tint: #17342a;
+    --on-brand: #04241a;
+    --band: #10261d;
+    --band-ink: #eef5f1;
+    --band-muted: #a9bdb3;
+    --mark: #e8d548;
+    --mark-hover: #f3e04a;
+    --mark-soft: #4a4516;
+    --on-mark: #1b1d0c;
+    --star: #f0b94a;
+    --success: #6cd39b;
+    --success-tint: #173527;
+    --danger: #ff8a80;
+    --danger-tint: #3a1a18;
+    --warn-ink: #f0cf62;
+    --warn-tint: #3a3214;
+    --scrim: rgb(0 0 0 / .62);
+    --shadow-lift: 0 12px 32px -12px rgb(0 0 0 / .7), 0 2px 6px -2px rgb(0 0 0 / .5);
+    --shadow-pop: 0 20px 50px -16px rgb(0 0 0 / .8);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1512;
+  --surface: #141d19;
+  --surface-2: #19241f;
+  --surface-3: #22302a;
+  --ink: #e7eee9;
+  --ink-2: #c3cec8;
+  --ink-muted: #97a69e;
+  --rule: #26332d;
+  --rule-strong: #5e6d66;
+  --brand: #5cc596;
+  --brand-hover: #7fd5ae;
+  --brand-ink: #74d0a6;
+  --brand-tint: #17342a;
+  --on-brand: #04241a;
+  --band: #10261d;
+  --band-ink: #eef5f1;
+  --band-muted: #a9bdb3;
+  --mark: #e8d548;
+  --mark-hover: #f3e04a;
+  --mark-soft: #4a4516;
+  --on-mark: #1b1d0c;
+  --star: #f0b94a;
+  --success: #6cd39b;
+  --success-tint: #173527;
+  --danger: #ff8a80;
+  --danger-tint: #3a1a18;
+  --warn-ink: #f0cf62;
+  --warn-tint: #3a3214;
+  --scrim: rgb(0 0 0 / .62);
+  --shadow-lift: 0 12px 32px -12px rgb(0 0 0 / .7), 0 2px 6px -2px rgb(0 0 0 / .5);
+  --shadow-pop: 0 20px 50px -16px rgb(0 0 0 / .8);
+}

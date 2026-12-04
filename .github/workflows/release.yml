@@ -1,0 +1,54 @@
+name: Release Theme
+on:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: PHP syntax
+        run: find . -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Tests
+        run: ./tests/run.sh
+
+      - name: Package theme
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist/campus
+          rsync -a \
+            --exclude '.git' --exclude '.github' --exclude 'dist' \
+            --exclude 'node_modules' --exclude 'package.json' \
+            --exclude 'package-lock.json' --exclude 'bin' \
+            --exclude 'docs' --exclude 'tests' --exclude 'DESIGN.md' --exclude 'PRODUCT.md' \
+            --exclude 'CLAUDE.md' --exclude '.claude' --exclude '.impeccable' \
+            ./ dist/campus/
+          ( cd dist && zip -qr "campus_${VERSION}.zip" campus )
+
+      - name: Release notes from the changelog
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '
+            $0 ~ "^## " v "$" { on = 1; next }
+            on && /^## / { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "See the changelog." > notes.md
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          body_path: notes.md
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: dist/campus_*.zip
+          name: Campus ${{ github.ref_name }}

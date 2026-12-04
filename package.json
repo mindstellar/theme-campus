@@ -1,0 +1,14 @@
+{
+  "name": "campus-theme",
+  "version": "1.0.0-beta1",
+  "private": true,
+  "description": "Translation tooling for the Campus Shopclass theme. Not shipped in the theme zip.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "i18n": "node bin/i18n.mjs extract"
+  },
+  "devDependencies": {
+    "gettext-parser": "^9.1.1"
+  }
+}
