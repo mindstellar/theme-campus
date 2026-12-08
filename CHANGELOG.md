@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- A free or owned course with options shows its enrol or Continue button only, without the option picker.
+- "What you will learn" shows HTML code as it was typed.
+
 ## 1.0.0-beta1
 
 First public beta. A course-shop theme for the LMS plugin: course catalogue, course page, lesson view, quizzes and certificates, with Customise sections, in light and dark.

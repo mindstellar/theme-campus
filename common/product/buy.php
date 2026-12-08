@@ -60,7 +60,12 @@ if ($campus_note === '') {
 }
 ?>
 <div class="buybox-wrap">
-    <aside class="buybox" aria-label="<?php echo osc_esc_html(__('Enrol', 'campus')); ?>" data-buybox data-listing="<?php echo (int) ($campus_listing['id'] ?? 0); ?>" data-checkout="<?php echo osc_esc_html($campus_checkout); ?>" data-i18n="<?php echo osc_esc_html((string) json_encode($campus_i18n, $campus_jsonf)); ?>"<?php echo $campus_state['rows'] !== [] ? ' data-variants="' . osc_esc_html((string) json_encode($campus_state['rows'], $campus_jsonf)) . '"' : ''; ?>>
+    <aside class="buybox" aria-label="<?php echo osc_esc_html(__('Enrol', 'campus')); ?>" data-buybox data-listing="<?php echo (int) ($campus_listing['id'] ?? 0); ?>"<?php
+    if ($campus_mode === 'cart') {
+        echo ' data-checkout="' . osc_esc_html($campus_checkout) . '" data-i18n="' . osc_esc_html((string) json_encode($campus_i18n, $campus_jsonf)) . '"';
+        echo $campus_state['rows'] !== [] ? ' data-variants="' . osc_esc_html((string) json_encode($campus_state['rows'], $campus_jsonf)) . '"' : '';
+    }
+    ?>>
         <?php if ($campus_image !== '') { ?>
             <div class="buybox-media"><img src="<?php echo osc_esc_html($campus_image); ?>" alt="" width="1200" height="675" decoding="async" fetchpriority="high"><?php if ($campus_preview !== '') { ?><a class="buybox-play" href="<?php echo osc_esc_html($campus_preview); ?>"><span class="play" aria-hidden="true"></span><?php echo osc_esc_html(__('Watch a free lesson', 'campus')); ?></a><?php } ?></div>
         <?php } ?>
@@ -77,7 +82,7 @@ if ($campus_note === '') {
                     <?php } ?>
                 </div>
             <?php } ?>
-            <?php foreach ($campus_state['options'] as $campus_oi => $campus_o) { ?>
+            <?php foreach ($campus_mode === 'cart' ? $campus_state['options'] : [] as $campus_oi => $campus_o) { ?>
                 <?php $campus_colour = campus_is_colour($campus_o['name']); ?>
                 <div class="opt" data-option="<?php echo osc_esc_html($campus_o['name']); ?>">
                     <div class="opt-h"><span><?php echo osc_esc_html($campus_o['name']); ?>: <b data-option-value><?php echo osc_esc_html((string) ($campus_row['options'][$campus_o['name']] ?? '')); ?></b></span></div>

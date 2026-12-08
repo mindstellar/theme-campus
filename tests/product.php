@@ -176,6 +176,27 @@ $none = $base;
 $none['product'] = ['variants' => []];
 $nonePage = campus_page($none);
 
+// A course at 0: with Sell online off there is no product member, with it on there are variants to pick.
+$atZero = static function (array $facts, ?array $product) use ($free): string {
+    $l = ['ext' => ['lms' => ['course' => ['is_course' => true, 'free' => true] + $facts]], 'product' => $product] + $free;
+    if ($product === null) {
+        unset($l['product']);
+    }
+
+    return campus_page($l);
+};
+$plans = ['options' => [['name' => 'Plan', 'values' => ['Alone', 'Group']]], 'variants' => [
+    ['id' => 71, 'options' => ['Plan' => 'Alone'], 'price' => '0', 'in_stock' => true],
+    ['id' => 72, 'options' => ['Plan' => 'Group'], 'price' => '0', 'in_stock' => false],
+]];
+$zeroPages = [];
+foreach (['off' => null, 'on' => $free['product'], 'options' => $plans] as $sell => $product) {
+    $zeroPages['Enrol for free ' . $sell]   = $atZero(['enrol_url' => '/learn/enrol'], $product);
+    $zeroPages['Sign in to enrol ' . $sell] = $atZero([], $product);
+}
+// What is about buying: the buttons, the stock line, the option picker and any word of cart or checkout.
+$shopTalk = static fn (string $html): bool => preg_match('/data-add|data-buy-now|data-stock|data-option|data-variants|of stock|sold out|cart|check ?out/i', substr($html, (int) strpos($html, '<div class="buybox-wrap">'), (int) strpos($html, 'course-body') - (int) strpos($html, '<div class="buybox-wrap">'))) === 1;
+
 $missing = campus_page([]);
 
 $course = static function (array $facts) use ($base): string {
@@ -201,7 +222,7 @@ $plainPage = campus_page($notCourse);
 
 $facts = [
     'free' => false, 'lessons' => 21, 'quizzes' => 3, 'seconds' => 13200, 'certificate' => true, 'files' => 6,
-    'teacher' => 'Priya <b>"R"</b>', 'students' => 1480, 'learn' => ['Tidy <i>data</i> & "tables"', '  ', 7, 'Write formulas'],
+    'teacher' => 'Priya <b>"R"</b>', 'students' => 1480, 'learn' => ['Tidy <i>data</i> & "tables"', '  ', 7, 'Write formulas', 'The <h1> tag and &lt;'],
     'preview_url' => 'http://shop.test/learn/lesson/3?a=1&b=2',
 ];
 $full    = $course($facts);
@@ -257,7 +278,8 @@ $checks = [
     'students: one student'                       => str_contains($thin, '1 student<'),
     'students: absent without a count'            => !str_contains($bare, 'class="students"') && !str_contains($paid, 'class="students"') && !str_contains($odd, 'class="students"'),
     'learn: each line, escaped'                   => $learnAt !== false && str_contains($full, 'What you will learn') && str_contains($full, 'Tidy &lt;i&gt;data&lt;/i&gt; &amp; &quot;tables&quot;') && str_contains($full, 'Write formulas') && !str_contains($full, '<i>data</i>'),
-    'learn: empty and odd lines are dropped'      => preg_match_all('/<li>/', substr($full, (int) $learnAt, (int) strpos($full, '</section>', (int) $learnAt) - (int) $learnAt)) === 2,
+    'learn: empty and odd lines are dropped'      => preg_match_all('/<li>/', substr($full, (int) $learnAt, (int) strpos($full, '</section>', (int) $learnAt) - (int) $learnAt)) === 3,
+    'learn: code shows as typed'                  => str_contains($full, '<span>The &lt;h1&gt; tag and &amp;lt;</span>'),
     'learn: absent without lines'                 => !str_contains($bare, 'learn-box') && !str_contains($thin, 'learn-box') && !str_contains($odd, 'learn-box') && !str_contains($paid, 'learn-box'),
     'a course: learn, then the outline, then about' => $learnAt !== false && $fullHook !== false && $fullDesc !== false && $learnAt < $fullHook && $fullHook < $fullDesc && $fullDesc < strpos($full, 'id="teacher"') && strpos($full, 'id="teacher"') < strpos($full, 'id="reviews"'),
     'markup in the title is escaped'              => !str_contains($paid, '<script>alert(1)</script>') && str_contains($paid, '&lt;script&gt;alert(1)'),
@@ -304,6 +326,9 @@ $checks = [
     'not a course: the box is today\'s'           => str_contains($plainPage, 'data-add') && !str_contains($plainPage, 'enrol-form') && !str_contains($plainPage, 'Continue learning'),
     'no plugin: the box is today\'s'              => !str_contains($paid, 'enrol-form') && str_contains($paid, 'data-buy-now'),
     'the phone bar follows the state'             => str_contains($lmsFree, 'buy-bar') && substr_count($lmsFree, 'enrol-form') === 2 && !preg_match('/class="buy-bar".*data-add/s', $lmsFree),
+    'a course at 0: one button in the box and one in the bar, Sell online on or off' => array_filter($zeroPages, static fn (string $html, string $label): bool => substr_count($html, trim((string) preg_replace('/ \w+$/', '', $label))) !== 2, ARRAY_FILTER_USE_BOTH) === [],
+    'a course at 0: nothing about stock, options or the cart' => array_keys(array_filter($zeroPages, $shopTalk)) === [],
+    'a paid course with options keeps its picker' => $shopTalk($multiPage) && str_contains($multiPage, 'data-option="Plan"'),
     'a missing course answers 404 page'           => !str_contains($missing, 'class="band"'),
 ];
 $failed = 0;

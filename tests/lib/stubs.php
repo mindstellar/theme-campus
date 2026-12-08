@@ -18,7 +18,8 @@ $GLOBALS['hookOut'] ??= [];
 
 function osc_esc_html($text = ''): string
 {
-    return htmlspecialchars((string) $text, ENT_QUOTES);
+    // As core's: an entity that is there already stays.
+    return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8', false);
 }
 function __(string $text, string $domain = ''): string
 {

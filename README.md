@@ -47,7 +47,7 @@ A course names its teacher in **Plugins → LMS → Courses**. When that name ma
 ## With the LMS plugin
 
 - **Course card**: the teacher and a "21 lessons · 3 h 40 min" line.
-- **Course page**: the band shows the rating, the student count and the teacher. The buy box shows Enrol for free, Sign in to enrol or Continue learning, a "Watch a free lesson" link when the course has a preview lesson, and what the course includes, practice files among them. Below: What you will learn, Course content, About, Your teacher and reviews.
+- **Course page**: the band shows the rating, the student count and the teacher. The buy box shows Enrol for free, Sign in to enrol or Continue learning. A course whose product price is 0 is free, and its page has no cart button, stock line or options. The box also has a "Watch a free lesson" link when the course has a preview lesson, and what the course includes, practice files among them. Below: What you will learn, Course content, About, Your teacher and reviews.
 - **Home**: a signed-in student sees a Continue strip with the next lesson of each course.
 - **My courses**: in the account menu, with tabs for In progress, Completed and Access ended.
 - **Lesson**: a focus layout without the site header and footer, with the course outline at the side. A quote in the lesson text is drawn as a tip box.
