@@ -85,7 +85,7 @@ msgstr[1] "%s students"
 msgid "%s, sold out"
 msgstr "%s, sold out"
 
-#: cart/checkout.php:76
+#: cart/checkout.php:77
 msgid "+%s"
 msgstr "+%s"
 
@@ -139,7 +139,7 @@ msgstr "Add to cart"
 msgid "Added"
 msgstr "Added"
 
-#: cart/checkout.php:139
+#: cart/checkout.php:140
 msgid "Address"
 msgstr "Address"
 
@@ -169,15 +169,15 @@ msgstr "All your orders"
 msgid "Announcement bar"
 msgstr "Announcement bar"
 
-#: cart/checkout.php:144
+#: cart/checkout.php:145
 msgid "Apartment, suite, etc."
 msgstr "Apartment, suite, etc."
 
-#: cart/checkout.php:208
+#: cart/checkout.php:212
 msgid "Apply"
 msgstr "Apply"
 
-#: cart/order-card.php:145
+#: cart/order-card.php:149
 msgid "Awaiting payment"
 msgstr "Awaiting payment"
 
@@ -209,7 +209,7 @@ msgstr "Breadcrumb"
 msgid "Browse courses"
 msgstr "Browse courses"
 
-#: cart/order-card.php:285
+#: cart/order-card.php:289
 msgid "Buy again"
 msgstr "Buy again"
 
@@ -221,12 +221,12 @@ msgstr "Buy now"
 msgid "Campus"
 msgstr "Campus"
 
-#: cart/order-card.php:291
+#: cart/order-card.php:295
 msgid "Cancel order"
 msgstr "Cancel order"
 
-#: cart/order-card.php:136
-#: cart/order-card.php:322
+#: cart/order-card.php:140
+#: cart/order-card.php:326
 msgid "Cancelled"
 msgstr "Cancelled"
 
@@ -238,13 +238,13 @@ msgstr "Cart"
 msgid "Certificate when you finish"
 msgstr "Certificate when you finish"
 
-#: cart/checkout.php:109
+#: cart/checkout.php:110
 #: cart/checkout.php:25
 #: cart/module.php:116
 msgid "Checkout"
 msgstr "Checkout"
 
-#: cart/checkout.php:223
+#: cart/checkout.php:227
 msgid "Checkout needs JavaScript. Please turn it on to place your order."
 msgstr "Checkout needs JavaScript. Please turn it on to place your order."
 
@@ -252,7 +252,7 @@ msgstr "Checkout needs JavaScript. Please turn it on to place your order."
 msgid "Choose a star rating or write a review"
 msgstr "Choose a star rating or write a review"
 
-#: cart/checkout.php:154
+#: cart/checkout.php:155
 msgid "City"
 msgstr "City"
 
@@ -276,7 +276,7 @@ msgstr "Colour scheme"
 msgid "Completed"
 msgstr "Completed"
 
-#: cart/checkout.php:115
+#: cart/checkout.php:116
 msgid "Contact"
 msgstr "Contact"
 
@@ -303,12 +303,12 @@ msgstr "Could not send your review, try again"
 msgid "Could not update your cart"
 msgstr "Could not update your cart"
 
-#: cart/checkout.php:168
+#: cart/checkout.php:169
 msgid "Country"
 msgstr "Country"
 
-#: cart/checkout.php:206
-#: cart/checkout.php:207
+#: cart/checkout.php:210
+#: cart/checkout.php:211
 msgid "Coupon code"
 msgstr "Coupon code"
 
@@ -341,7 +341,7 @@ msgstr "Courses marked as premium on the Products list"
 msgid "Create an account"
 msgstr "Create an account"
 
-#: cart/order-card.php:300
+#: cart/order-card.php:304
 msgid "Credit note %1$s, %2$s"
 msgstr "Credit note %1$s, %2$s"
 
@@ -350,12 +350,12 @@ msgstr "Credit note %1$s, %2$s"
 msgid "Dark"
 msgstr "Dark"
 
-#: cart/checkout.php:184
-#: cart/checkout.php:92
+#: cart/checkout.php:185
+#: cart/checkout.php:93
 msgid "Delivery"
 msgstr "Delivery"
 
-#: cart/checkout.php:124
+#: cart/checkout.php:125
 msgid "Delivery address"
 msgstr "Delivery address"
 
@@ -363,11 +363,11 @@ msgstr "Delivery address"
 msgid "Details"
 msgstr "Details"
 
-#: cart/order-card.php:209
+#: cart/order-card.php:213
 msgid "Digital download"
 msgstr "Digital download"
 
-#: cart/checkout.php:93
+#: cart/checkout.php:94
 msgid "Discount"
 msgstr "Discount"
 
@@ -375,11 +375,11 @@ msgstr "Discount"
 msgid "done"
 msgstr "done"
 
-#: cart/order-card.php:231
+#: cart/order-card.php:235
 msgid "Download"
 msgstr "Download"
 
-#: cart/checkout.php:117
+#: cart/checkout.php:118
 msgid "Email"
 msgstr "Email"
 
@@ -397,7 +397,7 @@ msgstr "Enrol for free"
 msgid "Enrolled"
 msgstr "Enrolled"
 
-#: cart/checkout.php:98
+#: cart/checkout.php:99
 msgid "Enter a valid coupon code."
 msgstr "Enter a valid coupon code."
 
@@ -413,11 +413,11 @@ msgstr "Explore menu"
 msgid "Featured courses"
 msgstr "Featured courses"
 
-#: cart/checkout.php:95
+#: cart/checkout.php:96
 msgid "Fee"
 msgstr "Fee"
 
-#: cart/order-card.php:214
+#: cart/order-card.php:218
 msgid "File"
 msgstr "File"
 
@@ -444,7 +444,7 @@ msgstr "Footer note"
 msgid "Free"
 msgstr "Free"
 
-#: cart/checkout.php:129
+#: cart/checkout.php:130
 msgid "Full name"
 msgstr "Full name"
 
@@ -452,7 +452,7 @@ msgstr "Full name"
 msgid "Full width"
 msgstr "Full width"
 
-#: cart/order-card.php:294
+#: cart/order-card.php:298
 msgid "Get help"
 msgstr "Get help"
 
@@ -495,20 +495,20 @@ msgstr "How many (4 to 12)"
 msgid "How many (4 to 8)"
 msgstr "How many (4 to 8)"
 
-#: cart/order-card.php:272
+#: cart/order-card.php:276
 msgid "How to pay"
 msgstr "How to pay"
 
-#: cart/checkout.php:100
-#: cart/order-card.php:254
+#: cart/checkout.php:101
+#: cart/order-card.php:258
 msgid "Includes %1$s %2$s"
 msgstr "Includes %1$s %2$s"
 
-#: cart/order-card.php:282
+#: cart/order-card.php:286
 msgid "Invoice"
 msgstr "Invoice"
 
-#: cart/order-card.php:325
+#: cart/order-card.php:329
 msgid "Items added to your cart"
 msgstr "Items added to your cart"
 
@@ -564,7 +564,7 @@ msgstr "More"
 msgid "More courses like this"
 msgstr "More courses like this"
 
-#: cart/checkout.php:189
+#: cart/checkout.php:190
 msgid "More details"
 msgstr "More details"
 
@@ -601,6 +601,10 @@ msgstr "No payment"
 #: cart/checkout.php:75
 msgid "No payment method is available right now."
 msgstr "No payment method is available right now."
+
+#: cart/checkout.php:76
+msgid "No payment needed."
+msgstr "No payment needed."
 
 #: common/product/reviews.php:96
 msgid "No reviews yet"
@@ -648,7 +652,7 @@ msgstr "Open the admin"
 msgid "Optional. Used when the dark scheme is on."
 msgstr "Optional. Used when the dark scheme is on."
 
-#: cart/order-card.php:182
+#: cart/order-card.php:186
 msgid "Order"
 msgstr "Order"
 
@@ -656,7 +660,7 @@ msgstr "Order"
 msgid "Order %s"
 msgstr "Order %s"
 
-#: cart/order-card.php:323
+#: cart/order-card.php:327
 msgid "Order cancelled"
 msgstr "Order cancelled"
 
@@ -664,7 +668,7 @@ msgstr "Order cancelled"
 msgid "Order not found"
 msgstr "Order not found"
 
-#: cart/checkout.php:200
+#: cart/checkout.php:204
 msgid "Order summary"
 msgstr "Order summary"
 
@@ -682,20 +686,20 @@ msgstr "Page not found - %s"
 msgid "Pages"
 msgstr "Pages"
 
-#: cart/order-card.php:133
+#: cart/order-card.php:137
 #: common/filters.php:19
 msgid "Paid"
 msgstr "Paid"
 
-#: cart/checkout.php:90
+#: cart/checkout.php:91
 msgid "Pay for or cancel an unpaid bank transfer order first."
 msgstr "Pay for or cancel an unpaid bank transfer order first."
 
-#: cart/order-card.php:279
+#: cart/order-card.php:283
 msgid "Pay now"
 msgstr "Pay now"
 
-#: cart/order-card.php:145
+#: cart/order-card.php:149
 msgid "Pay on delivery"
 msgstr "Pay on delivery"
 
@@ -703,15 +707,15 @@ msgstr "Pay on delivery"
 msgid "Pay once"
 msgstr "Pay once"
 
-#: cart/checkout.php:194
+#: cart/checkout.php:195
 msgid "Payment"
 msgstr "Payment"
 
-#: cart/order-card.php:139
+#: cart/order-card.php:143
 msgid "Payment failed"
 msgstr "Payment failed"
 
-#: cart/checkout.php:133
+#: cart/checkout.php:134
 msgid "Phone"
 msgstr "Phone"
 
@@ -723,16 +727,16 @@ msgstr "Photo"
 msgid "Pick up where you left off."
 msgstr "Pick up where you left off."
 
-#: cart/checkout.php:220
-#: cart/checkout.php:78
+#: cart/checkout.php:224
+#: cart/checkout.php:79
 msgid "Place order"
 msgstr "Place order"
 
-#: cart/order-card.php:189
+#: cart/order-card.php:193
 msgid "Placed"
 msgstr "Placed"
 
-#: cart/checkout.php:77
+#: cart/checkout.php:78
 msgid "Placing your order…"
 msgstr "Placing your order…"
 
@@ -740,7 +744,7 @@ msgstr "Placing your order…"
 msgid "Plugins › LMS › Courses"
 msgstr "Plugins › LMS › Courses"
 
-#: cart/checkout.php:149
+#: cart/checkout.php:150
 msgid "Postcode"
 msgstr "Postcode"
 
@@ -773,7 +777,7 @@ msgid "Promise row"
 msgstr "Promise row"
 
 #: cart/checkout.php:71
-#: cart/order-card.php:209
+#: cart/order-card.php:213
 msgid "Qty %d"
 msgstr "Qty %d"
 
@@ -788,7 +792,7 @@ msgid_plural "ratings"
 msgstr[0] "rating"
 msgstr[1] "ratings"
 
-#: cart/order-card.php:282
+#: cart/order-card.php:286
 msgid "Receipt"
 msgstr "Receipt"
 
@@ -796,11 +800,11 @@ msgstr "Receipt"
 msgid "Recommended"
 msgstr "Recommended"
 
-#: cart/order-card.php:142
+#: cart/order-card.php:146
 msgid "Refunded"
 msgstr "Refunded"
 
-#: cart/checkout.php:214
+#: cart/checkout.php:218
 #: cart/module.php:112
 msgid "Remove"
 msgstr "Remove"
@@ -837,7 +841,7 @@ msgstr "See all results for “%s”"
 msgid "See all your orders"
 msgstr "See all your orders"
 
-#: cart/checkout.php:85
+#: cart/checkout.php:86
 msgid "See your orders"
 msgstr "See your orders"
 
@@ -926,7 +930,7 @@ msgstr "Sort"
 msgid "Start straight away. No payment needed."
 msgstr "Start straight away. No payment needed."
 
-#: cart/checkout.php:159
+#: cart/checkout.php:160
 msgid "State"
 msgstr "State"
 
@@ -934,7 +938,7 @@ msgstr "State"
 msgid "Student reviews"
 msgstr "Student reviews"
 
-#: cart/checkout.php:91
+#: cart/checkout.php:92
 #: cart/module.php:132
 msgid "Subtotal"
 msgstr "Subtotal"
@@ -943,7 +947,7 @@ msgstr "Subtotal"
 msgid "System"
 msgstr "System"
 
-#: cart/checkout.php:97
+#: cart/checkout.php:98
 msgid "Taking you to payment…"
 msgstr "Taking you to payment…"
 
@@ -951,11 +955,11 @@ msgstr "Taking you to payment…"
 msgid "Taught by"
 msgstr "Taught by"
 
-#: cart/checkout.php:101
+#: cart/checkout.php:102
 msgid "tax"
 msgstr "tax"
 
-#: cart/checkout.php:94
+#: cart/checkout.php:95
 msgid "Tax"
 msgstr "Tax"
 
@@ -963,7 +967,7 @@ msgstr "Tax"
 msgid "Tax is worked out at checkout."
 msgstr "Tax is worked out at checkout."
 
-#: cart/checkout.php:102
+#: cart/checkout.php:103
 msgid "Tax is worked out once you enter your address."
 msgstr "Tax is worked out once you enter your address."
 
@@ -1020,7 +1024,7 @@ msgstr "Thanks for your review"
 msgid "Thanks, it shows once it is approved"
 msgstr "Thanks, it shows once it is approved"
 
-#: cart/checkout.php:84
+#: cart/checkout.php:85
 msgid "That payment method is not available. Pick another."
 msgstr "That payment method is not available. Pick another."
 
@@ -1080,7 +1084,7 @@ msgstr "This page could not be found."
 msgid "This page is not loading right now."
 msgstr "This page is not loading right now."
 
-#: cart/order-card.php:326
+#: cart/order-card.php:330
 msgid "Those items are no longer available"
 msgstr "Those items are no longer available"
 
@@ -1092,7 +1096,7 @@ msgstr "Three short columns about how the courses work."
 msgid "Title"
 msgstr "Title"
 
-#: cart/checkout.php:82
+#: cart/checkout.php:83
 msgid "Too many tries. Wait a minute and try again."
 msgstr "Too many tries. Wait a minute and try again."
 
@@ -1105,15 +1109,15 @@ msgstr "Topic links and a grid of the newest courses, with a link to all of them
 msgid "Topics"
 msgstr "Topics"
 
-#: cart/checkout.php:112
-#: cart/checkout.php:96
-#: cart/order-card.php:190
-#: cart/order-card.php:247
+#: cart/checkout.php:113
+#: cart/checkout.php:97
+#: cart/order-card.php:194
+#: cart/order-card.php:251
 msgid "Total"
 msgstr "Total"
 
 #: 404.php:26
-#: cart/checkout.php:83
+#: cart/checkout.php:84
 #: cart/module.php:132
 #: inc/api.php:81
 msgid "Try again"
@@ -1136,7 +1140,7 @@ msgstr "Visitors can still switch it with the button in the header."
 msgid "Watch a free lesson"
 msgstr "Watch a free lesson"
 
-#: cart/order-card.php:324
+#: cart/order-card.php:328
 msgid "We could not cancel this order. It may have been paid already."
 msgstr "We could not cancel this order. It may have been paid already."
 
@@ -1148,15 +1152,15 @@ msgstr "We could not find that order in your account."
 msgid "We could not load this just now."
 msgstr "We could not load this just now."
 
-#: cart/checkout.php:79
+#: cart/checkout.php:80
 msgid "We could not place your order. Please try again."
 msgstr "We could not place your order. Please try again."
 
-#: cart/checkout.php:80
+#: cart/checkout.php:81
 msgid "We could not price your cart. Please try again."
 msgstr "We could not price your cart. Please try again."
 
-#: cart/order-card.php:327
+#: cart/order-card.php:331
 msgid "We could not start the payment. Try again in a moment."
 msgstr "We could not start the payment. Try again in a moment."
 
@@ -1180,7 +1184,7 @@ msgstr "What the photo shows, for screen readers"
 msgid "What you will learn"
 msgstr "What you will learn"
 
-#: cart/order-card.php:288
+#: cart/order-card.php:292
 #: common/product/reviews.php:109
 msgid "Write a review"
 msgstr "Write a review"
@@ -1189,7 +1193,7 @@ msgstr "Write a review"
 msgid "Write your review first"
 msgstr "Write your review first"
 
-#: cart/order-card.php:291
+#: cart/order-card.php:295
 msgid "Yes, cancel the order"
 msgstr "Yes, cancel the order"
 
@@ -1205,7 +1209,7 @@ msgstr "You are enrolled"
 msgid "You are enrolled · %1$d of %2$d done"
 msgstr "You are enrolled · %1$d of %2$d done"
 
-#: cart/checkout.php:81
+#: cart/checkout.php:82
 msgid "You are offline. Check your connection and try again."
 msgstr "You are offline. Check your connection and try again."
 
@@ -1213,8 +1217,8 @@ msgstr "You are offline. Check your connection and try again."
 msgid "You get free delivery"
 msgstr "You get free delivery"
 
-#: cart/checkout.php:87
-#: cart/checkout.php:89
+#: cart/checkout.php:88
+#: cart/checkout.php:90
 msgid "You have %1$d unpaid bank transfer order. You can hold %2$d at once."
 msgid_plural "You have %1$d unpaid bank transfer orders. You can hold %2$d at once."
 msgstr[0] "You have %1$d unpaid bank transfer order. You can hold %2$d at once."
@@ -1248,7 +1252,7 @@ msgstr "Your lessons are open"
 msgid "Your lessons are open. Come back any time."
 msgstr "Your lessons are open. Come back any time."
 
-#: cart/checkout.php:201
+#: cart/checkout.php:205
 #: cart/order.php:23
 #: cart/order.php:45
 msgid "Your order"
@@ -1260,7 +1264,7 @@ msgstr "Your order"
 msgid "Your orders"
 msgstr "Your orders"
 
-#: cart/checkout.php:222
+#: cart/checkout.php:226
 msgid "Your payment details never touch our server."
 msgstr "Your payment details never touch our server."
 

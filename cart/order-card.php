@@ -125,6 +125,10 @@ if (!function_exists('campus_order_card')) {
         $gateway   = is_array($order['gateway'] ?? null) ? (string) ($order['gateway']['id'] ?? '') : '';
         $paid      = campus_order_paid($order);
 
+        if ($status === 'refunded' && $gateway === 'none') {
+            // Nothing was paid for a free order, so nothing was refunded.
+            $status = 'cancelled';
+        }
         switch ($status) {
             case 'paid':
             case 'processing':

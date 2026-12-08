@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Checkout asks for no payment method when the total is 0 (needs Shopclass 7.1.7).
+
 ## 1.0.0-beta2
 
 Free courses show one clear button.

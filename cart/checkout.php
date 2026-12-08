@@ -73,6 +73,7 @@ $campus_co_i18n   = [
     'sold'       => __('Sold out', 'campus'),
     'fix_cart'   => __('Some items need your attention. Change them in your cart.', 'campus'),
     'no_pay'     => __('No payment method is available right now.', 'campus'),
+    'free_pay'   => __('No payment needed.', 'campus'),
     'fee'        => __('+%s', 'campus'),
     'placing'    => __('Placing your order…', 'campus'),
     'place'      => __('Place order', 'campus'),
@@ -192,7 +193,10 @@ $campus_co_i18n   = [
 
             <section class="co-sec" data-step="payment">
                 <h2><i>4</i><?php _e('Payment', 'campus'); ?></h2>
-                <div class="radios" data-gateways></div>
+                <div>
+                    <p class="co-free-pay" data-free-pay role="status"></p>
+                    <div class="radios" data-gateways></div>
+                </div>
                 <p class="err field-err" data-gateway-err hidden></p>
             </section>
         </div>
