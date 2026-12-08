@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta2
+
+Free courses show one clear button.
 
 ### Fixed
 - A free or owned course with options shows its enrol or Continue button only, without the option picker.

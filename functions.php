@@ -14,7 +14,7 @@ if (!defined('ABS_PATH')) {
     exit('Direct access is not allowed.');
 }
 
-define('CAMPUS_VERSION', '1.0.0-beta1');
+define('CAMPUS_VERSION', '1.0.0-beta2');
 define('CAMPUS_DIR', __DIR__);
 // Campus's own folder, also when a child theme is the active one.
 define('CAMPUS_URL', osc_base_url() . str_replace(osc_base_path(), '', osc_themes_path()) . 'campus/');
