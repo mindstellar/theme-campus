@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta3
+
+Checkout works for orders that cost nothing.
 
 ### Fixed
 - Checkout asks for no payment method when the total is 0 (needs Shopclass 7.1.7).

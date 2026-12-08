@@ -1,6 +1,6 @@
 {
   "name": "campus-theme",
-  "version": "1.0.0-beta2",
+  "version": "1.0.0-beta3",
   "private": true,
   "description": "Translation tooling for the Campus Shopclass theme. Not shipped in the theme zip.",
   "license": "GPL-3.0-or-later",
