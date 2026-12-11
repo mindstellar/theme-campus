@@ -57,6 +57,11 @@ A course names its teacher in **Plugins → LMS → Courses**. When that name ma
 
 Without the LMS plugin the same pages work as a plain shop.
 
+## Shop
+
+- **Guest checkout** (Shopclass 7.2+, when the shop allows it): a shopper buys with an e-mail address, a security check above Place order, and opens the order by the link in the e-mail. A course needs an account, so a cart with one asks the guest to sign in. Older cores keep the sign-in page.
+- **Returns** (Shopclass 7.2+, when the shop sets return days): the order card shows "Ask to return", the return status and the return window. Core draws the form and the status block; Campus places and styles them.
+
 ## Right-to-left
 
 Every sheet uses logical properties, so a right-to-left language mirrors the layout with no extra setting.
@@ -65,7 +70,7 @@ Every sheet uses logical properties, so a right-to-left language mirrors the lay
 
 Two parts started as copies of the Aisle theme. A fix in one theme should be copied to the other.
 
-- Cart, checkout and order pages (`cart/`, `js/campus-cart.js`, `js/campus-checkout.js`, `js/campus-orders.js`): theme-aisle `60a04b3`.
+- Cart, checkout and order pages (`cart/`, `js/campus-cart.js`, `js/campus-checkout.js`, `js/campus-orders.js`): theme-aisle `60a04b3`, with guest checkout and returns from `165909e`.
 - Customise sections and live preview (`sections.php`, `js/campus-preview.js`): theme-aisle `26f0b11` (Aisle 1.4.1).
 
 ## Develop

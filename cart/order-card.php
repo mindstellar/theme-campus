@@ -109,7 +109,8 @@ if (!function_exists('campus_order_card')) {
      *
      * @param array<string,mixed> $order  an API order
      * @param array<string,mixed> $extras from campus_order_extras()
-     * @param array<string,mixed> $opts   `link` (bool) makes the number a link to the order page
+     * @param array<string,mixed> $opts   `link` (bool) makes the number a link to the order page;
+     *                                     `key` is a guest's order key, kept on the Ask to return link
      */
     function campus_order_card(array $order, array $extras, array $opts = []): string
     {
@@ -178,6 +179,34 @@ if (!function_exists('campus_order_card')) {
         $invoiceUrl = $invoice !== null ? (string) $invoice['url'] : (string) ($order['receipt_url'] ?? '');
         $help        = (string) osc_contact_url();
 
+        // Returns: Shopclass 7.2 sends `return_policy` and `returns` and has the two helpers; older cores keep the plain help link.
+        $list      = !empty($opts['link']);
+        $retRule   = is_array($order['return_policy'] ?? null) ? $order['return_policy'] : [];
+        $retAll    = array_values(array_filter((array) ($order['returns'] ?? []), static fn ($r): bool => is_array($r) && ($r['state'] ?? '') !== 'withdrawn'));
+        $retLast   = $retAll !== [] ? $retAll[count($retAll) - 1] : null;
+        $retUntil  = (string) ($retRule['until'] ?? '');
+        $retHelper = function_exists('osc_billing_return_status') && function_exists('osc_billing_return_form');
+        $retOn     = $goods && $retHelper && (!empty($retRule['allowed']) || $retLast !== null || $retUntil !== '');
+        $retState  = $retLast !== null ? (string) ($retLast['state'] ?? '') : '';
+        $retCanAsk = $retOn && !empty($retRule['allowed']);
+        $retClosed = $retOn && !$retCanAsk && $retLast === null && $retUntil !== '' && (int) strtotime($retUntil) < time();
+        $retForm   = !$list && $retCanAsk && Params::getParamString('return') === '1';
+        $retLink   = '';
+        if ($retCanAsk) {
+            $retLink = (string) osc_route_url('campus-order', ['id' => $id]);
+            $retLink .= (str_contains($retLink, '?') ? '&' : '?') . (!empty($opts['key']) ? 'key=' . rawurlencode((string) $opts['key']) . '&' : '') . 'return=1#osc-return';
+        }
+        $retNote = $retOn && !$list && $retState === 'refunded' ? (string) ($retLast['refund']['number'] ?? '') : '';
+        if ($retNote !== '') {
+            $notes = array_values(array_filter($notes, static fn (array $doc): bool => (string) ($doc['number'] ?? '') !== $retNote));
+        }
+        $retPills = [];
+        if ($retOn && in_array($retState, ['requested', 'accepted'], true)) {
+            $retPills[] = ['ret', $retState === 'requested' ? __('Return asked', 'campus') : __('Return accepted', 'campus')];
+        } elseif ($retOn && $retState === 'refunded' && $status !== 'refunded') {
+            $retPills[] = ['off', __('Partly refunded', 'campus')];
+        }
+
         ob_start();
         ?>
 <article class="order" id="order-<?php echo $id; ?>" data-order="<?php echo $id; ?>" data-status="<?php echo osc_esc_html($status); ?>">
@@ -193,9 +222,17 @@ if (!function_exists('campus_order_card')) {
             <div><dt><?php _e('Placed', 'campus'); ?></dt><dd><?php echo osc_esc_html(campus_order_date($order['placed_at'] ?? null)); ?></dd></div>
             <div><dt><?php _e('Total', 'campus'); ?></dt><dd class="num"><?php echo osc_esc_html($total); ?></dd></div>
         </dl>
-        <span class="status <?php echo osc_esc_html($pill[0]); ?>" data-status-pill><?php echo campus_icon($pill[1], true); ?><span><?php echo osc_esc_html($pill[2]); ?></span></span>
+        <span class="pills">
+            <span class="status <?php echo osc_esc_html($pill[0]); ?>" data-status-pill><?php echo campus_icon($pill[1], true); ?><span><?php echo osc_esc_html($pill[2]); ?></span></span>
+            <?php foreach ($retPills as $retPill) { ?>
+                <span class="status <?php echo osc_esc_html($retPill[0]); ?>"><?php echo campus_icon('return', true); ?><span><?php echo osc_esc_html($retPill[1]); ?></span></span>
+            <?php } ?>
+        </span>
     </div>
     <div class="order-b">
+        <?php if ($retOn && !$list && $retLast !== null) {
+            osc_billing_return_status($id);
+        } ?>
         <div class="olines">
             <?php if ($items === []) { ?>
                 <div class="oline"><span class="file"><?php echo campus_icon('cash'); ?></span><div><b><?php echo osc_esc_html((string) ($order['label'] ?? '')); ?></b></div></div>
@@ -278,7 +315,16 @@ if (!function_exists('campus_order_card')) {
             </div>
         <?php } ?>
 
-        <div class="order-a">
+        <?php if ($retCanAsk && !$retForm) { ?>
+            <p class="ret-window"><?php echo campus_icon('return', true); ?><span><?php echo osc_esc_html(sprintf(__('You can ask to return items until %s.', 'campus'), campus_order_date($retUntil))); ?></span></p>
+        <?php } elseif ($retClosed) { ?>
+            <p class="ret-window"><?php echo campus_icon('return', true); ?><span><?php echo osc_esc_html(sprintf(__('Returns for this order closed on %s.', 'campus'), campus_order_date($retUntil))); ?></span></p>
+        <?php } ?>
+
+        <div class="order-a"<?php echo $retForm ? ' hidden' : ''; ?>>
+            <?php if ($retLink !== '') { ?>
+                <a class="btn btn-primary" href="<?php echo osc_esc_html($retLink); ?>"><?php _e('Ask to return', 'campus'); ?></a>
+            <?php } ?>
             <?php if (!empty($order['can_pay'])) { ?>
                 <button class="btn btn-primary" type="button" data-pay-order="<?php echo $id; ?>"><span><?php _e('Pay now', 'campus'); ?></span></button>
             <?php } ?>
@@ -298,6 +344,9 @@ if (!function_exists('campus_order_card')) {
                 <a class="btn btn-ghost" href="<?php echo osc_esc_html($help); ?>"><?php echo osc_esc_html(__('Get help', 'campus')); ?></a>
             <?php } ?>
         </div>
+        <?php if ($retForm) {
+            osc_billing_return_form($id);
+        } ?>
         <?php if ($notes !== []) { ?>
             <p class="otax">
                 <?php foreach ($notes as $doc) { ?>

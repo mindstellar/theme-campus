@@ -43,6 +43,8 @@ osc_add_theme_support('chrome', [
 osc_add_theme_support('head', ['title' => false, 'description' => false, 'canonical' => false]);
 // Until the owner builds the main menu it is empty here, so Explore lists the topics that hold a course instead of every category.
 osc_add_theme_support('menus', ['main' => ['label' => __('Explore menu', 'campus'), 'depth' => 1, 'default' => []]]);
+// The checkout and order pages serve a guest: core sends a guest's order links to this theme.
+osc_add_theme_support('guest-orders');
 // Core pages are styled by css/core-pages.css, so core skips its own sheet.
 osc_add_theme_support('core-styles', false);
 

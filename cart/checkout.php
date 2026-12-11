@@ -11,12 +11,15 @@
 declare(strict_types=1);
 
 // Rendered by core's custom route. The page is a shell: the summary, delivery methods and payment
-// methods come from GET cart/quote, and the script places the order with POST account/orders.
+// methods come from GET cart/quote. A signed-in buyer's script places the order with POST
+// account/orders; a guest's posts to core's guest checkout, which asks for the captcha.
 
 $campus_co_css = campus_asset('css/checkout.css');
 $campus_co_js  = campus_asset('js/campus-checkout.js');
 
-if (!osc_is_web_user_logged_in()) {
+$campus_guest = !osc_is_web_user_logged_in() && campus_guest_checkout();
+
+if (!osc_is_web_user_logged_in() && !$campus_guest) {
     // Both links carry this page as `return`, so signing in or registering comes back here.
     ?>
 <link rel="stylesheet" href="<?php echo osc_esc_html($campus_co_css); ?>">
@@ -34,7 +37,7 @@ if (!osc_is_web_user_logged_in()) {
     return;
 }
 
-$campus_me   = (array) ((campus_api('account') ?? [])['data'] ?? []);
+$campus_me   = $campus_guest ? [] : (array) ((campus_api('account') ?? [])['data'] ?? []);
 $campus_loc  = (array) ($campus_me['location'] ?? []);
 $campus_pick = static function ($place): string {
     if (is_array($place)) {
@@ -101,13 +104,21 @@ $campus_co_i18n   = [
     'includes'   => __('Includes %1$s %2$s', 'campus'),
     'tax_name'   => __('tax', 'campus'),
     'tax_later'  => __('Tax is worked out once you enter your address.', 'campus'),
+    'email_bad'  => __('Enter a valid e-mail address.', 'campus'),
+    'captcha'    => __('Complete the security check, then place your order.', 'campus'),
+    'bank_off'   => __('Not available: this e-mail has an unpaid bank transfer order.', 'campus'),
+    'course_title' => __('Courses need an account', 'campus'),
+    'course_text'  => __('Sign in or create an account to take these courses. Your cart stays as it is.', 'campus'),
 ];
 ?>
 <link rel="stylesheet" href="<?php echo osc_esc_html($campus_co_css); ?>">
 <div class="wrap">
-    <form class="co" method="post" data-checkout data-order-url="<?php echo osc_esc_html($campus_order_url); ?>" data-orders-url="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>" data-shop="<?php echo osc_esc_html(osc_base_url()); ?>" novalidate>
+    <form class="co" method="post" data-checkout<?php echo $campus_guest ? ' data-guest data-guest-url="' . osc_esc_html((string) osc_core_url('billing_guest_checkout')) . '"' : ''; ?> data-order-url="<?php echo osc_esc_html($campus_order_url); ?>" data-orders-url="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>" data-shop="<?php echo osc_esc_html(osc_base_url()); ?>" novalidate>
         <div class="co-steps">
             <h1><?php _e('Checkout', 'campus'); ?></h1>
+            <?php if ($campus_guest) { ?>
+                <p class="co-signin"><span><?php echo campus_icon('user', true); ?><?php _e('Have an account? Sign in for a faster checkout.', 'campus'); ?></span><a href="<?php echo osc_esc_html(osc_user_login_url(campus_checkout_url())); ?>"><?php _e('Sign in', 'campus'); ?></a></p>
+            <?php } ?>
             <p class="co-top-err" data-top-err role="alert" tabindex="-1" hidden></p>
             <p class="co-open-orders" data-open-orders hidden></p>
             <a class="co-top" href="#co-summary" data-co-top hidden><span><?php _e('Total', 'campus'); ?></span><b class="num" data-co-top-total></b></a>
@@ -115,15 +126,23 @@ $campus_co_i18n   = [
             <section class="co-sec" data-step="contact">
                 <h2><i>1</i><?php _e('Contact', 'campus'); ?></h2>
                 <div class="fields">
+                    <?php if ($campus_guest) { ?>
+                    <label class="field full" data-field="email"><?php _e('Email', 'campus'); ?>
+                        <input type="email" name="email" value="" autocomplete="email" required>
+                        <span class="help"><?php _e('Your order updates and a link to this order go here. No account needed.', 'campus'); ?></span>
+                        <span class="err" hidden></span>
+                    </label>
+                    <?php } else { ?>
                     <label class="field full"><?php _e('Email', 'campus'); ?>
                         <input type="email" name="email" value="<?php echo osc_esc_html((string) ($campus_me['email'] ?? osc_logged_user_email())); ?>" autocomplete="email" readonly>
                     </label>
+                    <?php } ?>
                 </div>
             </section>
 
             <section class="co-sec" data-step="address">
                 <h2><i>2</i><?php _e('Delivery address', 'campus'); ?></h2>
-                <?php if (function_exists('osc_address_picker')) {
+                <?php if (!$campus_guest && function_exists('osc_address_picker')) {
                     osc_address_picker();
                 } ?>
                 <div class="fields" data-address-form>
@@ -175,7 +194,7 @@ $campus_co_i18n   = [
                         <span class="err" hidden></span>
                     </div>
                     <?php } ?>
-                    <?php if (function_exists('osc_address_save_field')) {
+                    <?php if (!$campus_guest && function_exists('osc_address_save_field')) {
                         osc_address_save_field();
                     } ?>
                 </div>
@@ -220,6 +239,25 @@ $campus_co_i18n   = [
             <div data-totals></div>
             <p class="co-note" data-tax-note hidden></p>
             <p class="co-alert" data-alert role="alert" hidden></p>
+            <?php if ($campus_guest) {
+                ob_start();
+                osc_show_captcha('checkout');
+                $campus_captcha = (string) ob_get_clean(); ?>
+                <div class="co-free" data-free-account hidden>
+                    <b data-free-title><?php _e('Free orders need an account', 'campus'); ?></b>
+                    <p data-free-text><?php _e('Sign in or create an account to get these items. Your cart stays as it is.', 'campus'); ?></p>
+                    <div class="row">
+                        <a class="btn btn-primary" href="<?php echo osc_esc_html(osc_user_login_url(campus_checkout_url())); ?>"><?php _e('Sign in', 'campus'); ?></a>
+                        <a class="btn btn-ghost" href="<?php echo osc_esc_html(osc_register_account_url(campus_checkout_url())); ?>"><?php _e('Create an account', 'campus'); ?></a>
+                    </div>
+                </div>
+                <?php if (trim($campus_captcha) !== '') { ?>
+                    <div class="osc-captcha" data-captcha>
+                        <span class="osc-captcha-label"><?php _e('Security check', 'campus'); ?></span>
+                        <?php echo $campus_captcha; ?>
+                    </div>
+                <?php }
+            } ?>
             <button class="btn btn-primary btn-block" type="submit" data-place disabled>
                 <svg class="ico sm" aria-hidden="true"><use href="#i-lock"/></svg><span><?php _e('Place order', 'campus'); ?></span>
             </button>

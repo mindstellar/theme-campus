@@ -1,6 +1,7 @@
 /*
  * Checkout paints the summary, delivery and payment choices from GET cart/quote; the browser never sends a price.
- * Placing is POST account/orders with an Idempotency-Key, so a double click or a retry makes one order.
+ * A signed-in buyer places with POST account/orders and an Idempotency-Key, so a double click or a retry
+ * makes one order. A guest posts a form to core's guest checkout with the form's CSRF and captcha fields.
  */
 (function () {
   'use strict';
@@ -80,8 +81,96 @@
   }
   window.campusFieldsPrefill = fieldsPrefill;
 
+  /* The guest's order: the signed-in body without the saved-address keys, which a guest has none of. */
+  function guestOrder(payload) {
+    var out = JSON.parse(JSON.stringify(payload || {}));
+    if (out.address) { delete out.address.id; delete out.address.save; }
+    return out;
+  }
+  window.campusGuestOrder = guestOrder;
+
+  /* The form fields a guest post carries: e-mail, the order as JSON and the request id, then the CSRF and captcha fields the page holds. */
+  var GUEST_KEEP = ['CSRFName', 'CSRFToken', 'cf-turnstile-response', 'g-recaptcha-response'];
+  function guestFields(payload, email, requestId, inputs) {
+    var out = [['email', String(email || '').trim()], ['order', JSON.stringify(guestOrder(payload))], ['request_id', String(requestId || '')]];
+    (inputs || []).forEach(function (i) {
+      if (i && GUEST_KEEP.indexOf(i.name) > -1 && typeof i.value === 'string') out.push([i.name, i.value]);
+    });
+    return out;
+  }
+  window.campusGuestFields = guestFields;
+
+  /* Whether the security check holds an answer. */
+  function captchaAnswered(inputs) {
+    return (inputs || []).some(function (i) {
+      return i && (i.name === 'cf-turnstile-response' || i.name === 'g-recaptcha-response') && typeof i.value === 'string' && i.value !== '';
+    });
+  }
+  window.campusCaptchaAnswered = captchaAnswered;
+
+  /* A web answer that is not a 422 may carry its words in errors[] (a refused CSRF check) instead of detail. */
+  function replyDetail(json, fallback) {
+    var j = json || {};
+    if (typeof j.detail === 'string' && j.detail) return j.detail;
+    var e = Array.isArray(j.errors) ? j.errors[0] : null;
+    return e && typeof e.message === 'string' && e.message ? e.message : fallback;
+  }
+  window.campusReplyDetail = replyDetail;
+
+  /* Where a guest goes once placed: the gateway's page, else the order page (core's order_url, our own origin only). */
+  function guestTarget(json, origin) {
+    var d = json || {};
+    var next = d.next || null;
+    if (next && next.kind === 'redirect' && typeof next.payload === 'string' && /^https?:\/\//i.test(next.payload)) return next.payload;
+    try {
+      var u = new URL(String(d.order_url || ''), origin);
+      if (u.origin !== new URL(origin).origin || (u.protocol !== 'http:' && u.protocol !== 'https:')) return '';
+      u.searchParams.set('placed', '1');
+      if (next && next.kind === 'html') u.searchParams.set('pay', '1');
+      return u.href;
+    } catch (e) { return ''; }
+  }
+  window.campusGuestTarget = guestTarget;
+
+  /* A used captcha answer is spent, so a refused post needs a new one. */
+  function resetCaptcha(win) {
+    try {
+      if (win.turnstile && typeof win.turnstile.reset === 'function') win.turnstile.reset();
+      if (win.grecaptcha && typeof win.grecaptcha.reset === 'function') win.grecaptcha.reset();
+    } catch (e) { /* the widget draws a new one on its own */ }
+  }
+  window.campusResetCaptcha = resetCaptcha;
+
+  /* The e-mail must look like one before anything is sent; core checks it again. */
+  function emailProblem(v, T) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim()) ? '' : T.email_bad;
+  }
+  window.campusEmailProblem = emailProblem;
+
+  /* Whether a listing from GET listings is a course: the LMS plugin seats only a signed-in student, so a guest cannot buy one. */
+  function hasCourse(listings) {
+    return (Array.isArray(listings) ? listings : []).some(function (l) {
+      var lms = l && l.ext && typeof l.ext === 'object' ? l.ext.lms : null;
+      var facts = lms && typeof lms.course === 'object' && lms.course ? lms.course : lms;
+      return !!(facts && typeof facts === 'object' && facts.is_course);
+    });
+  }
+  window.campusHasCourse = hasCourse;
+
+  /* The listing ids of a quote, sorted, so one cart asks once. */
+  function quoteListingIds(q) {
+    var ids = [];
+    ((q && q.lines) || []).forEach(function (l) {
+      var id = l && l.listing ? toInt(l.listing.id) : 0;
+      if (id > 0 && ids.indexOf(id) < 0) ids.push(id);
+    });
+    return ids.sort(function (a, b) { return a - b; }).slice(0, 50);
+  }
+  window.campusQuoteListingIds = quoteListingIds;
+
   var form = document.querySelector('[data-checkout]');
   if (!form) return;
+  var guest = !!form.getAttribute('data-guest-url');
 
   var T = {
     required: 'This field is required.', free: 'Free', empty: 'Your cart is empty.', back: 'Back to the shop', qty: 'Qty %d',
@@ -94,7 +183,11 @@
     open_one: 'You have %1$d unpaid bank transfer order. You can hold %2$d at once.',
     open_many: 'You have %1$d unpaid bank transfer orders. You can hold %2$d at once.',
     open_blocked: 'Pay for or cancel an unpaid bank transfer order first.', retry: 'Try again', includes: 'Includes %1$s %2$s', tax_name: 'Tax',
-    tax_later: 'Tax is worked out once you enter your address.'
+    tax_later: 'Tax is worked out once you enter your address.',
+    email_bad: 'Enter a valid e-mail address.', captcha: 'Complete the security check, then place your order.',
+    bank_off: 'Not available: this e-mail has an unpaid bank transfer order.',
+    course_title: 'Courses need an account',
+    course_text: 'Sign in or create an account to take these courses. Your cart stays as it is.'
   };
   try {
     var raw = document.getElementById('campus-checkout-i18n');
@@ -122,6 +215,17 @@
   var elTaxNote = form.querySelector('[data-tax-note]');
   var elSecure = form.querySelector('[data-secure]');
   var elExtra = form.querySelector('[data-extra-fields]');
+  var elFreeAccount = form.querySelector('[data-free-account]');
+  var elCaptcha = form.querySelector('[data-captcha]');
+  /* The e-mail core said already holds an unpaid bank transfer order; bank transfer is off while it stays typed. */
+  var bankFor = '';
+  var bankNote = '';
+  /* A guest's cart holds a course: asked once per set of listing ids. */
+  var courseIds = '';
+  var course = false;
+  var elFreeTitle = elFreeAccount ? elFreeAccount.querySelector('[data-free-title]') : null;
+  var elFreeText = elFreeAccount ? elFreeAccount.querySelector('[data-free-text]') : null;
+  var freeWords = [elFreeTitle ? elFreeTitle.textContent : '', elFreeText ? elFreeText.textContent : ''];
 
   var quote = null;
   var shipping = '';
@@ -291,6 +395,7 @@
       showAlert(placeErr);
       placeErr = '';
       takeFieldProblems(d);
+      checkCourses();
       paint();
       /* The first payment method was picked after this quote, so its fee is not in the total yet. */
       if (stale()) runQuote();
@@ -412,6 +517,12 @@
         img.height = 64;
         img.loading = 'lazy';
         im.appendChild(img);
+      } else {
+        /* No photo: the order card's tinted tile with the box icon. */
+        im.className = 'im ph';
+        var box = el('span');
+        box.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>';
+        im.appendChild(box);
       }
       im.appendChild(el('em', '', String(toInt(l.qty))));
       var mid = el('div');
@@ -470,6 +581,23 @@
       var fee = amountNum(g.fee) > 0 ? fill(T.fee, amountText(g.fee)) : '';
       elPay.appendChild(radio('pay', String(g.id), String(g.id) === gateway, String(g.name || ''), '', fee));
     });
+    if (bankBlocked()) {
+      var bank = elPay.querySelector('input[value="offline"]');
+      if (bank) {
+        bank.disabled = true;
+        bank.checked = false;
+        bank.closest('label').setAttribute('aria-disabled', 'true');
+        var sub = bank.closest('label').querySelector('small');
+        if (!sub) { sub = el('small'); bank.closest('label').querySelector('span').appendChild(sub); }
+        sub.textContent = T.bank_off;
+        if (gateway === 'offline') {
+          var other = gws.filter(function (g) { return String(g.id) !== 'offline'; })[0];
+          gateway = other ? String(other.id) : '';
+          var pick = other ? elPay.querySelector('input[value="' + gateway + '"]') : null;
+          if (pick) pick.checked = true;
+        }
+      }
+    }
     if (!gws.length) elPay.appendChild(el('p', 'co-note', T.no_pay));
     restoreFocus(focus);
   }
@@ -478,6 +606,46 @@
     if (!focus) return;
     var again = form.querySelector('input[type=radio][name="' + focus.split('=')[0] + '"][value="' + focus.split('=')[1] + '"]');
     if (again) again.focus();
+  }
+
+  function emailValue() { return guest && form.elements.email ? String(form.elements.email.value).trim().toLowerCase() : ''; }
+
+  function bankBlocked() { return guest && bankFor !== '' && bankFor === emailValue(); }
+
+  /* A guest cannot place a free order and a hidden security check asks nothing: the account notice replaces Place order. */
+  function paintGuest() {
+    if (!guest) return;
+    var gate = needsNoPayment(quote) || course;
+    if (elFreeAccount) elFreeAccount.hidden = !gate;
+    if (elFreeTitle) elFreeTitle.textContent = course ? T.course_title : freeWords[0];
+    if (elFreeText) elFreeText.textContent = course ? T.course_text : freeWords[1];
+    if (elCaptcha) elCaptcha.hidden = gate;
+    btn.hidden = gate;
+  }
+
+  /* Asks the listings of a guest's cart for their course facts; a failed read leaves the checkout open. */
+  function checkCourses() {
+    if (!guest) return;
+    var ids = quoteListingIds(quote).join(',');
+    if (ids === courseIds) return;
+    courseIds = ids;
+    course = false;
+    var c = apiConfig();
+    if (!ids || !c) return;
+    var url = new URL(endpoint(c, 'listings'), location.href);
+    url.searchParams.set('ids', ids);
+    url.searchParams.set('fields', 'id,ext');
+    url.searchParams.set('limit', '50');
+    var headers = { Accept: 'application/json' };
+    headers[c.header] = c.token;
+    fetch(url.toString(), { headers: headers, credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (body) {
+        if (ids !== courseIds) return;
+        course = hasCourse(body && body.data);
+        if (course) paint();
+      })
+      .catch(function () { /* the checkout stays open */ });
   }
 
   /* Written only when it changes, so a screen reader hears it once. */
@@ -579,6 +747,14 @@
   }
 
   function paintOpenOrders() {
+    if (bankBlocked() && bankNote && elOpen) {
+      openBlock = false;
+      elOpen.textContent = bankNote;
+      elOpen.hidden = false;
+      elOpen.classList.add('is-blocking');
+      elOpen.setAttribute('role', 'alert');
+      return;
+    }
     var n = openOrdersFor(quote, gateway, T);
     openBlock = n.blocking;
     btn.title = n.blocking ? T.open_blocked : '';
@@ -676,6 +852,7 @@
     paintLines();
     paintChoices();
     paintFreePay();
+    paintGuest();
     paintOpenOrders();
     paintTotals();
     paintCoupon();
@@ -727,6 +904,11 @@
   }
 
   function validate() {
+    if (guest) {
+      var bad = emailProblem(form.elements.email.value, T);
+      setError('email', bad);
+      if (bad) { form.elements.email.focus(); return false; }
+    }
     if (!validateFields()) return false;
     if (addressId) return true;
     var first = '';
@@ -789,7 +971,39 @@
     btnText.textContent = on ? T.placing : T.place;
   }
 
+  /* A guest's order is a form post: the CSRF and captcha fields the page holds go with it, so core can check both. */
+  function placeGuest() {
+    var payload = body();
+    var email = String(form.elements.email.value).trim();
+    var inputs = Array.prototype.slice.call(form.elements);
+    if (elCaptcha && !captchaAnswered(inputs)) { showAlert(T.captcha); return; }
+    var fields = guestFields(payload, email, keyFor(Object.assign({ email: email.toLowerCase() }, payload)), inputs);
+    var data = new FormData();
+    fields.forEach(function (f) { data.append(f[0], f[1]); });
+    setBusy(true);
+    showAlert('');
+    fetch(form.getAttribute('data-guest-url'), { method: 'POST', headers: { Accept: 'application/json' }, credentials: 'same-origin', body: data })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, json: j }; }); })
+      .then(function (res) {
+        if (res.status === 201) { guestSuccess(res.json); return; }
+        resetCaptcha(window);
+        failure(res);
+      })
+      .catch(function () { resetCaptcha(window); setBusy(false); showAlert(failText(0, T.failed)); });
+  }
+
+  function guestSuccess(json) {
+    try { sessionStorage.removeItem('campus-co-key'); } catch (e) { /* ignore */ }
+    var to = guestTarget(json, location.href);
+    if (window.campusCart) window.campusCart.clear();
+    if (!to) { setBusy(false); showAlert(T.failed); return; }
+    var next = json && json.next;
+    if (next && next.kind === 'redirect' && !needsNoPayment(quote)) btnText.textContent = T.redirect;
+    location.assign(to);
+  }
+
   function place() {
+    if (guest) { placeGuest(); return; }
     var c = apiConfig();
     if (!c) { showAlert(T.failed); return; }
     var payload = body();
@@ -809,7 +1023,7 @@
   function failure(res) {
     setBusy(false);
     var j = res.json || {};
-    var detail = typeof j.detail === 'string' && j.detail ? j.detail : T.failed;
+    var detail = replyDetail(j, T.failed);
     if (res.status !== 422) {
       showAlert(failText(res.status, detail));
       return;
@@ -845,12 +1059,29 @@
         keepCoupon('');
         shown = true;
         refresh = true;
+      } else if (p === '/contact/email' || p === '/email') {
+        setError('email', String(e.message || T.email_bad));
+        if (!shown && form.elements.email) form.elements.email.focus();
+        shown = true;
+      } else if (p === '/captcha') {
+        note(String(e.message || T.captcha));
+        shown = true;
       } else if (p === '/shipping_method') {
         note(String(e.message || T.failed));
         shown = true;
         refresh = true;
       } else if (p === '/gateway') {
         var many = e.code === 'too_many_open' && e.message;
+        if (many && guest) {
+          /* The line stays above the form for as long as the e-mail is the same, with bank transfer switched off. */
+          bankFor = emailValue();
+          bankNote = String(e.message);
+          paintOpenOrders();
+          if (elOpen) { elOpen.scrollIntoView({ block: 'center' }); }
+          shown = true;
+          refresh = true;
+          return;
+        }
         var target = many && elTopErr ? elTopErr : elGwErr;
         target.textContent = many ? String(e.message) + ' ' : String((e.code === 'required' && e.message) || T.unavail);
         var ordersUrl = many ? safeUrl(form.getAttribute('data-orders-url')) : '';
@@ -905,7 +1136,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || (guest && course)) return;
     if (!validate()) return;
     if (placeBlocked(placeState(false))) { paint(); return; }
     place();
@@ -960,6 +1191,7 @@
   form.addEventListener('input', function (e) {
     var t = e.target;
     if (t && t.name && FIELDS.indexOf(t.name) > -1) { setError(t.name, ''); fieldMsg[t.name] = false; }
+    if (guest && t && t.name === 'email') { setError('email', ''); if (bankFor && !bankBlocked()) paint(); }
     if (t && (t.name === 'postcode' || t.name === 'state' || t.name === 'city')) later();
     if (t && /^field_[a-z0-9_]+$/.test(t.name || '')) {
       var key = t.name.slice(6);

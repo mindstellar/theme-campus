@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta4
+
+### New
+- Guest checkout and a guest order page, on Shopclass 7.2 and later. A cart with a course asks the guest to sign in.
+- Ask to return on the order card, with the return's status and window, on Shopclass 7.2 and later.
+
 ## 1.0.0-beta3
 
 Checkout works for orders that cost nothing.
