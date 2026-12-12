@@ -485,6 +485,11 @@ body:has(.oe-messenger) .foot { display: none; }
 .oe-page .oe-role-reason { grid-column: 1 / -1; margin: 6px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: .875rem; color: var(--ink); }
 .oe-page .oe-role-reason b { display: block; color: var(--ink-muted); font-size: .8125rem; }
 .oe-page .oe-role-ask[open] > summary { display: none; }
+.oe-page .oe-role-ask { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+.oe-page .oe-role-ask[open] { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; }
+@media (max-width: 720px) {
+  .oe-page .oe-role-ask { grid-column: 1; grid-row: auto; justify-self: start; }
+}
 .oe-page .oe-role-more[hidden], .oe-page .oe-role-ok[hidden] { display: none; }
 .oe-page .oe-role-more label .oe-muted { font-weight: 400; font-size: inherit; margin: 0; }
 .oe-page .oe-role-more svg { flex: none; }
