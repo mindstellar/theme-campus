@@ -15,7 +15,7 @@ if (!defined('ABS_PATH')) {
 }
 
 /** The LMS teacher pages. */
-const CAMPUS_TEACH_ROUTES = ['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline'];
+const CAMPUS_TEACH_ROUTES = ['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz'];
 
 /** True on one of the LMS teacher pages. */
 function campus_is_teach_route(): bool

@@ -9,7 +9,7 @@
  */
 
 /**
- * The LMS teacher pages: user-custom.php gives the four teach routes the account layout, the teach sheet loads on
+ * The LMS teacher pages: user-custom.php gives the teach routes the account layout, the teach sheet loads on
  * those routes only, and an order's page lights core's Your orders entry.
  * Usage:  php tests/teach.php
  */
@@ -99,13 +99,13 @@ $checks = [
         return count($items) === 1 && in_array('route:campus-order', $items[0]['match'], true) && $items[0]['order'] === 30;
     })(),
     'no order entry is added when core has none' => campus_orders_entry([]) === [],
-    'teach sheet on all four routes'       => sheet('lms-teach') && sheet('lms-teach-courses') && sheet('lms-teach-course') && sheet('lms-teach-outline'),
     'no teach sheet on the home page'      => !sheet('') && $GLOBALS['styles'] === [],
     'no teach sheet on My courses'         => !sheet('lms-learn'),
 ];
 
 $GLOBALS['is_teacher'] = true;
-foreach (['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline'] as $route) {
+foreach (['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz'] as $route) {
+    $checks["$route: account and teacher styles"] = sheet($route);
     $out = page($route);
     $checks["$route: account layout"] = str_contains($out, 'class="acct"') && str_contains($out, 'class="acct-main"') && str_contains($out, '<div class="lms-t">PAGE</div>')
         && in_array('common/header.php', $GLOBALS['paths'], true) && in_array('common/footer.php', $GLOBALS['paths'], true);
