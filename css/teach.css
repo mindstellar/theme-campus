@@ -34,7 +34,7 @@
 .lms-t .lms-t-rows .note { grid-column: 1; margin: 6px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: .9375rem; white-space: pre-line; }
 .lms-t .lms-t-rows .note b { display: block; font-size: .8125rem; color: var(--ink-muted); font-weight: 700; margin-block-end: 2px; }
 
-/* ---------- state chips (draft, live and off the shop) ---------- */
+/* ---------- course status ---------- */
 .lms-t .lms-t-status.lms-t-draft { background: var(--surface-2); color: var(--ink-2); }
 .lms-t .lms-t-status.lms-t-live { background: var(--success-tint); color: var(--success); }
 
@@ -114,7 +114,7 @@
 /* ---------- builder ---------- */
 .lms-t .lms-t-outline { display: grid; gap: 14px; }
 .lms-t .lms-t-secbox { border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); overflow: hidden; }
-.lms-t .lms-t-sechead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; background: var(--surface-2); border-block-end: 1px solid var(--rule); }
+.lms-t .lms-t-sechead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; background: var(--surface-2); border-block-end: 1px solid var(--rule); }
 .lms-t .lms-t-sechead input { font-weight: 800; border: 1px solid transparent; background: transparent; padding: 6px 8px; border-radius: 6px; inline-size: 100%; color: var(--ink); }
 .lms-t .lms-t-sechead input:hover { border-color: var(--rule-strong); background: var(--surface); }
 .lms-t .lms-t-sechead small { color: var(--ink-muted); font-size: .8125rem; white-space: nowrap; }
@@ -170,3 +170,33 @@
 .lms-t .lms-btn-2:hover { background: var(--surface-2); color: var(--ink); }
 .lms-t .lms-t-acts .lms-t-link { color: var(--ink); font-weight: 700; text-decoration: none; padding: 8px 6px; }
 .lms-t .lms-t-acts .lms-t-link:hover { text-decoration: underline; }
+
+/* ---------- review and changes ---------- */
+.lms-t .lms-t-changes { color: var(--brand-ink); background: var(--brand-tint); }
+.lms-t .lms-t-waiting { color: var(--warn-ink); background: var(--warn-tint); }
+.lms-t .lms-t-refused { color: var(--danger); background: var(--danger-tint); }
+.lms-t .lms-t-note { display: block; margin-block-start: 4px; }
+.lms-t .lms-t-read :is(input, textarea, select, .lms-t-copy) { background: var(--surface-2); color: var(--ink-2); }
+.lms-t .lms-t-confirm { background: var(--danger-tint); font-size: .9375rem; }
+.lms-t .lms-t-danger, .lms-t .lms-t-remove .lms-btn { background: var(--danger); color: var(--surface); }
+.lms-t .lms-t-discard summary, .lms-t .lms-t-remove summary { color: var(--danger); font-size: .9375rem; font-weight: 700; }
+.lms-t .lms-t-discard[open] p { margin-block: 8px; }
+.lms-t .lms-t-tools .lms-t-link { color: var(--ink); font-weight: 700; text-decoration: none; }
+.lms-t .lms-t-tools .lms-t-link:hover { text-decoration: underline; }
+.lms-t .lms-t-type { color: var(--brand-ink); background: var(--brand-tint); }
+.lms-t .lms-t-type.is-quiz { color: var(--warn-ink); background: var(--warn-tint); }
+
+/* ---------- lessons and questions ---------- */
+.lms-t-content .lms-video-frame { background: var(--surface-2); border-radius: 10px; }
+.lms-t-content [data-q] { padding: 18px; border-radius: 12px; }
+.lms-t-content [data-q] .osc-panel-head { margin-block-end: 16px; padding-block-end: 12px; border-block-end: 1px solid var(--rule); }
+.lms-t-content [data-q] .osc-panel-head h3 { font-family: var(--font-body); font-weight: 800; letter-spacing: 0; }
+.lms-t-content [data-q] .lms-option:has(:checked) [data-q-opt-text] { border-color: var(--brand); background: var(--brand-tint); }
+.lms-t-content [data-q] .lms-add-link { color: var(--brand-ink); padding: 8px 12px; border-radius: 8px; }
+@media (max-width: 720px) {
+  .lms-t .lms-t-bar form { grid-column: 1 / -1; margin-block-start: 8px; }
+  .lms-t .lms-t-foot .lms-btn, .lms-t .lms-t-course .lms-t-acts .lms-btn { flex: 1 1 auto; }
+  .lms-t .lms-t-discard { flex-basis: 100%; }
+  .lms-t-content [data-q] { padding: 12px; }
+  .lms-t-content [data-q] .osc-panel-body { grid-template-columns: minmax(0, 1fr); }
+}
