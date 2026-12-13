@@ -3,8 +3,12 @@
 ## 1.0.0-beta4
 
 ### New
+- Styles for the LMS teacher area: Teaching, Courses I teach, course details and lessons order, with a Teaching group in the account menu.
 - Guest checkout and a guest order page, on Shopclass 7.2 and later. A cart with a course asks the guest to sign in.
 - Ask to return on the order card, with the return's status and window, on Shopclass 7.2 and later.
+
+### Changed
+- Needs Shopclass 7.2 or later.
 
 ## 1.0.0-beta3
 
