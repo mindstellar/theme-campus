@@ -154,7 +154,9 @@
   .lms-t .lms-t-grip { display: none; }
   .lms-t .lms-t-item { grid-template-columns: auto minmax(0, 1fr); }
   .lms-t .lms-t-item .lms-t-tools { grid-column: 1 / -1; justify-content: flex-end; border-block-start: 1px dashed var(--rule); padding-block-start: 4px; }
-  .lms-t .lms-t-sechead { grid-template-columns: minmax(0, 1fr) auto; }
+  .lms-t .lms-t-sechead { grid-template-columns: minmax(0, 1fr); }
+  .lms-t .lms-t-secfoot input { flex-basis: 100%; }
+  .lms-t .lms-t-secfoot .lms-t-add { flex: 1; justify-content: center; }
   .lms-t .lms-t-sechead small { display: none; }
   .lms-t .lms-t-sechead .lms-t-tools { grid-column: 1 / -1; justify-content: flex-end; }
 }
