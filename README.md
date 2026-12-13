@@ -59,7 +59,7 @@ Without the LMS plugin the same pages work as a plain shop.
 
 ## Teacher area
 
-With Shopclass 7.2 and LMS 1.0.0-beta3 or later, a user with the Teacher role gets a **Teaching** group in the account menu: **Teaching** and **Courses I teach**. Campus styles the pages behind it: Teaching, Courses I teach, course details and the lessons order. Their stylesheet, `css/teach.css`, loads only on those pages.
+With Shopclass 7.2 and LMS 1.0.0-beta3 or later, a user with the Teacher role gets a **Teaching** group in the account menu: **Teaching** and **Courses I teach**. Campus styles the dashboard, course list, details, outline, lesson and quiz editors, and review notices. Their stylesheet, `css/teach.css`, loads only on those pages.
 
 This is not the **Teacher row** on the home page, which lists teachers you type in yourself.
 
