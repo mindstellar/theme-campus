@@ -82,7 +82,7 @@
   .oe-page .oe-bill-instructions { white-space: pre-line; }
 
   /* Account pages share the orders page shell: nav on the left, heading over the content. */
-  .oe-page .oe-doc:has(> .oe-account) { max-inline-size: 1240px; display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 36px; align-items: start; padding-block: 24px 48px; }
+  .oe-page .oe-doc:has(> .oe-account) { max-inline-size: 1240px; display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 36px; align-items: start; padding: 24px 24px 48px; }
   .oe-page .oe-doc:has(> .oe-account) > * { grid-column: 2; min-inline-size: 0; }
   .oe-page .oe-doc > .oe-account { display: contents; }
   .oe-page .oe-doc:has(> .oe-account) > .oe-h1 { grid-row: 1; font-size: 32px; font-weight: 800; margin-block-end: 18px; }
@@ -105,7 +105,7 @@
     .oe-account-nav [aria-current]:hover { background: var(--brand-tint); color: var(--brand-ink); }
   }
   @media (max-width: 60rem) {
-    .oe-page .oe-doc:has(> .oe-account) { grid-template-columns: minmax(0, 1fr); }
+    .oe-page .oe-doc:has(> .oe-account) { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
     .oe-page .oe-doc:has(> .oe-account) > *, .oe-page .oe-doc > .oe-account > :is(.oe-account-nav, .oe-account-main) { grid-column: 1; grid-row: auto; }
     .oe-page .oe-doc:has(> .oe-account) > .oe-h1 { font-size: 26px; grid-row: auto; }
     .oe-page .oe-doc > .oe-account > .oe-account-nav { order: -1; }
@@ -510,4 +510,8 @@ body:has(.oe-messenger) .foot { display: none; }
 @media (max-width: 720px) {
   .oe-page .oe-role-item { grid-template-columns: minmax(0, 1fr); }
   .oe-page .oe-role-act { grid-column: 1; grid-row: auto; justify-content: start; margin-block-start: 6px; }
+}
+/* Core's own sheet is unlayered and hides the toggle, so showing it must be unlayered too. */
+@media (max-width: 60rem) {
+  .oe-account-nav-toggle { display: flex; }
 }
