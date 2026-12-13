@@ -82,6 +82,7 @@ function campus_enqueue_base(): void
     if (!osc_is_home_page() && !osc_is_search_page() && !osc_is_ad_page()) {
         osc_enqueue_style('campus-core-pages', campus_asset('css/core-pages.css'));
     }
+    campus_enqueue_teach_styles();
     osc_register_script('campus-api', campus_asset('js/api.js'));
     osc_enqueue_script('campus-api');
     osc_register_script('campus-core', campus_asset('js/campus-core.js'));

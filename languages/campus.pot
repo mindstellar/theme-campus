@@ -97,7 +97,7 @@ msgstr ""
 msgid "A grid of the courses you want seen first."
 msgstr ""
 
-#: functions.php:581
+#: functions.php:582
 msgid "A short line about the school, under the logo."
 msgstr ""
 
@@ -116,7 +116,7 @@ msgstr ""
 
 #: common/footer.php:41
 #: common/header.php:51
-#: inc/account.php:30
+#: inc/account.php:84
 msgid "Account"
 msgstr ""
 
@@ -165,7 +165,7 @@ msgstr ""
 msgid "All your orders"
 msgstr ""
 
-#: functions.php:576
+#: functions.php:577
 msgid "Announcement bar"
 msgstr ""
 
@@ -203,7 +203,7 @@ msgstr ""
 msgid "Back to the shop"
 msgstr ""
 
-#: functions.php:536
+#: functions.php:537
 msgid "Below the footer links."
 msgstr ""
 
@@ -225,7 +225,7 @@ msgstr ""
 msgid "Buy now"
 msgstr ""
 
-#: functions.php:556
+#: functions.php:557
 msgid "Campus"
 msgstr ""
 
@@ -275,7 +275,7 @@ msgstr ""
 #: common/footer.php:70
 #: common/header.php:53
 #: common/menu.php:18
-#: functions.php:561
+#: functions.php:562
 msgid "Colour scheme"
 msgstr ""
 
@@ -362,7 +362,7 @@ msgid "Credit note %1$s, %2$s"
 msgstr ""
 
 #: common/menu.php:21
-#: functions.php:565
+#: functions.php:566
 msgid "Dark"
 msgstr ""
 
@@ -442,16 +442,16 @@ msgstr ""
 msgid "File"
 msgstr ""
 
-#: functions.php:563
+#: functions.php:564
 msgid "Follow the visitor's device"
 msgstr ""
 
-#: functions.php:535
-#: functions.php:580
+#: functions.php:536
+#: functions.php:581
 msgid "Footer"
 msgstr ""
 
-#: functions.php:581
+#: functions.php:582
 msgid "Footer note"
 msgstr ""
 
@@ -473,7 +473,7 @@ msgstr ""
 msgid "Full name"
 msgstr ""
 
-#: functions.php:620
+#: functions.php:621
 msgid "Full width"
 msgstr ""
 
@@ -512,7 +512,7 @@ msgstr ""
 msgid "Home page"
 msgstr ""
 
-#: functions.php:539
+#: functions.php:540
 msgid "Home page sections"
 msgstr ""
 
@@ -560,7 +560,7 @@ msgid "Less"
 msgstr ""
 
 #: common/menu.php:20
-#: functions.php:564
+#: functions.php:565
 msgid "Light"
 msgstr ""
 
@@ -569,15 +569,15 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: functions.php:570
+#: functions.php:571
 msgid "Logo"
 msgstr ""
 
-#: functions.php:572
+#: functions.php:573
 msgid "Logo on dark"
 msgstr ""
 
-#: functions.php:558
+#: functions.php:559
 msgid "Look"
 msgstr ""
 
@@ -651,7 +651,7 @@ msgstr ""
 msgid "Older orders"
 msgstr ""
 
-#: functions.php:577
+#: functions.php:578
 msgid "One short line above the header. Leave empty to hide the bar."
 msgstr ""
 
@@ -677,7 +677,7 @@ msgstr ""
 msgid "Open the admin"
 msgstr ""
 
-#: functions.php:572
+#: functions.php:573
 msgid "Optional. Used when the dark scheme is on."
 msgstr ""
 
@@ -910,7 +910,7 @@ msgstr ""
 msgid "Show popular topics under the search"
 msgstr ""
 
-#: functions.php:570
+#: functions.php:571
 msgid "Shown in the header and footer. Without it the school name is used."
 msgstr ""
 
@@ -1052,6 +1052,10 @@ msgstr ""
 msgid "Teacher row"
 msgstr ""
 
+#: inc/account.php:89
+msgid "Teaching"
+msgstr ""
+
 #: sections.php:358
 msgid "Text"
 msgstr ""
@@ -1099,7 +1103,7 @@ msgstr ""
 msgid "The newest courses"
 msgstr ""
 
-#: functions.php:621
+#: functions.php:622
 msgid "The page uses the whole width of the content area."
 msgstr ""
 
@@ -1107,7 +1111,7 @@ msgstr ""
 msgid "The price of %1$s changed from %2$s to %3$s."
 msgstr ""
 
-#: functions.php:540
+#: functions.php:541
 msgid "The sections of the home page, top to bottom."
 msgstr ""
 
@@ -1198,7 +1202,7 @@ msgstr ""
 msgid "Updated %s"
 msgstr ""
 
-#: functions.php:567
+#: functions.php:568
 msgid "Visitors can still switch it with the button in the header."
 msgstr ""
 
