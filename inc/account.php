@@ -14,18 +14,13 @@ if (!defined('ABS_PATH')) {
     exit('Direct access is not allowed.');
 }
 
-/** The LMS teacher pages and the nav entry each one belongs to. */
-const CAMPUS_TEACH_ROUTES = [
-    'lms-teach'         => 'opt_lms_teach',
-    'lms-teach-courses' => 'opt_lms_teach_courses',
-    'lms-teach-course'  => 'opt_lms_teach_courses',
-    'lms-teach-outline' => 'opt_lms_teach_courses',
-];
+/** The LMS teacher pages. */
+const CAMPUS_TEACH_ROUTES = ['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline'];
 
 /** True on one of the LMS teacher pages. */
 function campus_is_teach_route(): bool
 {
-    foreach (array_keys(CAMPUS_TEACH_ROUTES) as $route) {
+    foreach (CAMPUS_TEACH_ROUTES as $route) {
         if (campus_route_is($route)) {
             return true;
         }
@@ -44,57 +39,38 @@ function campus_enqueue_teach_styles(): void
 }
 
 /**
- * The account nav on the theme's own account pages: core's list, drawn in Campus's markup.
- * A teacher's Teaching entries sit under their own heading, above Log out.
+ * The account nav: core draws it, Campus styles it. The argument is kept for the pages that pass it.
  *
- * @param string $current `orders`, `wishlist` or `courses`, for pages core cannot recognise
+ * @param string $current unused
  */
 function campus_account_nav(string $current): string
 {
-    $items = osc_account_nav_items();
-    $here  = ['orders' => 'opt_billing_orders', 'wishlist' => 'opt_wishlist', 'courses' => 'opt_lms'][$current] ?? '';
-    foreach (CAMPUS_TEACH_ROUTES as $route => $class) {
-        if (campus_route_is($route)) {
-            $here = $class;
-        }
-    }
-    $icons = [
-        'opt_dashboard' => 'home', 'opt_items' => 'box', 'opt_alerts' => 'bell', 'opt_publicprofile' => 'eye', 'opt_account' => 'user',
-        'opt_signin' => 'lock', 'opt_billing_orders' => 'receipt', 'opt_wishlist' => 'heart', 'opt_lms' => 'cap', 'opt_logout' => 'logout',
-        'opt_lms_teach' => 'home', 'opt_lms_teach_courses' => 'box',
-    ];
-    $link = static function (array $item) use ($here, $icons): string {
-        $on = !empty($item['current']) || ($here !== '' && ($item['class'] ?? '') === $here);
+    return osc_account_nav();
+}
 
-        return '<a' . ($on ? ' class="on" aria-current="page"' : '') . ' href="' . osc_esc_html((string) $item['url']) . '">' . campus_icon($icons[$item['class'] ?? ''] ?? 'gear', true) . osc_esc_html((string) $item['name']) . '</a>';
-    };
-    $main = $teach = $last = [];
-    foreach ($items as $item) {
-        if (empty($item['name']) || empty($item['url'])) {
-            continue;
-        }
-        $class = (string) ($item['class'] ?? '');
-        if (str_starts_with($class, 'opt_lms_teach')) {
-            $teach[] = $item;
-        } elseif ($class === 'opt_logout') {
-            $last[] = $item;
-        } else {
-            $main[] = $item;
-        }
-    }
-    $html = '<nav class="acct-nav" aria-label="' . osc_esc_html(__('Account', 'campus')) . '">';
-    foreach ($main as $item) {
-        $html .= $link($item);
-    }
-    if ($teach !== []) {
-        $html .= '<p class="acct-nav-group">' . osc_esc_html(__('Teaching', 'campus')) . '</p>';
-        foreach ($teach as $item) {
-            $html .= $link($item);
+/**
+ * Your orders in the account menu, lit on an order's page too. Core's entry is kept when it has one.
+ *
+ * @param mixed $options the `user_menu_filter` entries
+ *
+ * @return array<int,mixed>
+ */
+function campus_orders_entry($options): array
+{
+    $options = is_array($options) ? $options : [];
+    foreach ($options as $k => $option) {
+        if (is_array($option) && ($option['class'] ?? '') === 'opt_billing_orders') {
+            $options[$k]['match'] = array_values(array_unique(array_merge((array) ($option['match'] ?? []), ['route:campus-order'])));
+
+            return $options;
         }
     }
-    foreach ($last as $item) {
-        $html .= $link($item);
+    if (function_exists('osc_billing_enabled') && osc_billing_enabled()) {
+        $options[] = [
+            'name' => __('Your orders', 'campus'), 'url' => (string) osc_billing_orders_url(), 'class' => 'opt_billing_orders',
+            'order' => 30, 'icon' => 'receipt', 'match' => ['route:campus-order'],
+        ];
     }
 
-    return $html . '</nav>';
+    return $options;
 }

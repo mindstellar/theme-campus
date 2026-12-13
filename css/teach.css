@@ -3,10 +3,6 @@
 .lms-t .lms-t-status::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; background: currentColor; }
 .lms-t .lms-t-status { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
 .lms-t .lms-t-off { background: var(--warn-tint); color: var(--warn-ink); }
-/* ---------- account nav: the Teaching group ---------- */
-.acct-nav-group { margin: 14px 14px 4px; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
-@media (max-width: 960px) { .acct-nav-group { display: none; } }
-
 /* ---------- page head inside the account ---------- */
 .lms-t .lms-t-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-block-end: 20px; }
 .lms-t .lms-t-head h1 { margin: 0; }

@@ -81,20 +81,7 @@ if (class_exists('mindstellar\\billing\\event\\OrderReturnUrlResolving')) {
 
 if (!OC_ADMIN) {
     osc_add_hook('header', 'campus_enqueue_cart', 6);
-    osc_add_filter('user_menu_filter', static function ($options) {
-        $options = is_array($options) ? $options : [];
-        $has = false;
-        foreach ($options as $option) {
-            if (is_array($option) && ($option['class'] ?? '') === 'opt_billing_orders') {
-                $has = true;
-            }
-        }
-        if (!$has && function_exists('osc_billing_enabled') && osc_billing_enabled()) {
-            $options[] = ['name' => __('Your orders', 'campus'), 'url' => (string) osc_billing_orders_url(), 'class' => 'opt_billing_orders'];
-        }
-
-        return $options;
-    });
+    osc_add_filter('user_menu_filter', 'campus_orders_entry');
 }
 
 /**

@@ -9,8 +9,8 @@
  */
 
 /**
- * The LMS teacher pages: the account nav draws a Teaching group for a teacher and none for a member, marks
- * the current teach page, user-custom.php gives the four teach routes the account layout, and the teach sheet
+ * The LMS teacher pages: the account nav is core's, with a Teaching group for a teacher and none for a member, the
+ * current teach page lit, user-custom.php gives the four teach routes the account layout, and the teach sheet
  * loads on those routes only.
  * Usage:  php tests/teach.php
  */
@@ -67,27 +67,38 @@ function osc_gui_view(string $a, string $b, array $c = []): void
 {
     echo '[core-fallback]';
 }
-function osc_account_nav_items(): array
-{
-    $items = [
-        ['name' => 'Dashboard', 'url' => '/d', 'class' => 'opt_dashboard'],
-        ['name' => 'My courses', 'url' => '/learn', 'class' => 'opt_lms'],
-        ['name' => 'Log out', 'url' => '/out', 'class' => 'opt_logout'],
-    ];
-    if ($GLOBALS['is_teacher']) {
-        $items[] = ['name' => 'Teaching', 'url' => '/teach', 'class' => 'opt_lms_teach'];
-        $items[] = ['name' => 'Courses I teach', 'url' => '/teach/courses', 'class' => 'opt_lms_teach_courses'];
-    }
+require_once __DIR__ . '/lib/account-nav.php';
 
-    return $items;
+function osc_billing_enabled(): bool
+{
+    return true;
+}
+function osc_billing_orders_url(): string
+{
+    return '/orders';
 }
 
 function nav(string $route, bool $teacher): string
 {
-    $GLOBALS['route']   = $route;
+    $GLOBALS['route']      = $route;
     $GLOBALS['is_teacher'] = $teacher;
+    $GLOBALS['nav_items']  = [
+        ['name' => 'Dashboard', 'url' => '/d', 'class' => 'opt_dashboard'],
+        ['name' => 'Log out', 'url' => '/out', 'class' => 'opt_logout'],
+    ];
+    if ($teacher) {
+        $GLOBALS['nav_items'][] = ['name' => 'Teaching', 'url' => '/teach', 'class' => 'opt_lms_teach', 'group' => 'teaching', 'match' => ['route:lms-teach']];
+        $GLOBALS['nav_items'][] = ['name' => 'Courses I teach', 'url' => '/teach/courses', 'class' => 'opt_lms_teach_courses', 'group' => 'teaching', 'match' => ['route:lms-teach-courses']];
+    }
 
     return campus_account_nav('');
+}
+function dom(string $html): DOMXPath
+{
+    $doc = new DOMDocument();
+    @$doc->loadHTML('<?xml encoding="utf-8"?>' . $html);
+
+    return new DOMXPath($doc);
 }
 function page(string $route): string
 {
@@ -115,15 +126,27 @@ $courses = nav('lms-teach-courses', true);
 $outline = nav('lms-teach-outline', true);
 $home    = nav('', true);
 
+$t  = dom($teacher);
+$c  = dom($courses);
+$m  = dom($member);
 $checks = [
-    'teacher: Teaching group heading'      => str_contains($teacher, '<p class="acct-nav-group">Teaching</p>'),
-    'teacher: both links'                  => str_contains($teacher, 'href="/teach"') && str_contains($teacher, 'href="/teach/courses"'),
-    'teacher: group sits above Log out'    => strpos($teacher, 'acct-nav-group') < strpos($teacher, 'Log out'),
-    'member: no group'                     => !str_contains($member, 'acct-nav-group') && !str_contains($member, '/teach'),
-    'teaching home is marked'              => str_contains($teacher, '<a class="on" aria-current="page" href="/teach">') && substr_count($teacher, 'aria-current') === 1,
-    'courses page is marked'               => str_contains($courses, '<a class="on" aria-current="page" href="/teach/courses">') && substr_count($courses, 'aria-current') === 1,
-    'outline page marks Courses I teach'   => str_contains($outline, '<a class="on" aria-current="page" href="/teach/courses">'),
-    'other page marks no teach link'       => !str_contains($home, 'href="/teach"><') || !str_contains($home, 'aria-current="page" href="/teach'),
+    'nav is core\'s, not a theme list'     => $t->query('//nav[@class="oe-account-nav"]')->length === 1 && !str_contains($teacher, 'acct-nav'),
+    'teacher: both links in the teaching list' => $t->query('//ul[@data-group="teaching"]//a[@href="/teach"]')->length === 1 && $t->query('//ul[@data-group="teaching"]//a[@href="/teach/courses"]')->length === 1,
+    'member: no teaching list'             => $m->query('//ul[@data-group="teaching"]')->length === 0 && !str_contains($member, '/teach'),
+    'teaching home is marked'              => $t->query('//a[@aria-current="page"]')->length === 1 && $t->query('//a[@aria-current="page"]/@href')->item(0)->nodeValue === '/teach',
+    'courses page is marked'               => $c->query('//a[@aria-current="page"]')->length === 1 && $c->query('//a[@aria-current="page"]/@href')->item(0)->nodeValue === '/teach/courses',
+    'another page marks no teach link'     => dom($home)->query('//a[@aria-current="page"]')->length === 0,
+    'the order entry is lit on an order page' => (function (): bool {
+        $GLOBALS['route'] = 'campus-order';
+        $items = campus_orders_entry([['name' => 'Your orders', 'url' => '/o', 'class' => 'opt_billing_orders', 'order' => 30]]);
+
+        return count($items) === 1 && in_array('route:campus-order', $items[0]['match'], true) && $items[0]['order'] === 30;
+    })(),
+    'campus adds its own order entry with keys' => (function (): bool {
+        $items = campus_orders_entry([]);
+
+        return count($items) === 1 && $items[0]['icon'] === 'receipt' && $items[0]['match'] === ['route:campus-order'];
+    })(),
     'teach sheet on all four routes'       => sheet('lms-teach') && sheet('lms-teach-courses') && sheet('lms-teach-course') && sheet('lms-teach-outline'),
     'no teach sheet on the home page'      => !sheet('') && $GLOBALS['styles'] === [],
     'no teach sheet on My courses'         => !sheet('lms-learn'),

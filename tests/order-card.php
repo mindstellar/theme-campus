@@ -229,7 +229,7 @@ $checks += [
     'it shows the thank-you line' => str_contains($open, 'acct-thanks'),
     'core\'s account block is placed' => str_contains($open, 'class="osc-claim"'),
     'the privacy line is there' => str_contains($open, 'Anyone with the link to this page can see this order.'),
-    'no account menu and no All your orders' => !str_contains($open, 'acct-nav') && !str_contains($open, 'All your orders'),
+    'no account menu and no All your orders' => !str_contains($open, 'oe-account-nav') && !str_contains($open, 'All your orders'),
     'downloads are not listed, though a signed-in buyer\'s paid card would list them' => str_contains($withFiles, 'a.pdf') && !str_contains($paidPage, 'a.pdf') && !str_contains($paidPage, 'Digital download'),
     'a bad key reads the gone page' => str_contains($gone, 'This link no longer works') && !str_contains($gone, 'data-order=') && $goneStatus === 404,
     'a missing order looks the same' => $gone === $page(['id' => 99, 'key' => 'bad'], [])[0],
