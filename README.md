@@ -6,9 +6,9 @@ A Shopclass theme for selling online courses. Clean page, a dark green band for 
 
 ## Requirements
 
-- Shopclass 7.2.0 or later, in shop mode
+- Shopclass 7.1.0 or later, in shop mode. Guest checkout, returns and the teacher area need 7.2.0.
 - PHP 8.2 or later
-- Recommended plugins: `lms` 0.6.0 or later, `digital-goods` 2.5.0 or later
+- Recommended plugins: `lms` 1.0.0-beta3 or later, `digital-goods` 2.5.0 or later
 
 ## Install
 
@@ -56,6 +56,12 @@ A course names its teacher in **Plugins → LMS → Courses**. When that name ma
 - **Certificate**: a completed course gives a certificate that prints on one A4 page, and a public page where anyone with the link can check it.
 
 Without the LMS plugin the same pages work as a plain shop.
+
+## Teacher area
+
+With LMS 1.0.0-beta3 or later, a user with the Teacher role gets a **Teaching** group in the account menu: **Teaching** and **Courses I teach**. Campus styles the pages behind it: Teaching, Courses I teach, course details and the lessons order. Their stylesheet, `css/teach.css`, loads only on those pages.
+
+This is not the **Teacher row** on the home page, which lists teachers you type in yourself.
 
 ## Shop
 
