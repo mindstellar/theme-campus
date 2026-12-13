@@ -286,6 +286,7 @@ $checks = [
     'a quote in the title cannot break out'       => !str_contains($paid, '<h1>Spreadsheets <script') && str_contains($paid, '&quot;x&quot;'),
     'the line under the title: whole sentences that fit, no ellipsis' => campus_product_summary('<p>One short sentence. A second one! ' . str_repeat('word ', 60) . 'end.</p>', 60) === 'One short sentence. A second one!',
     'a short description is the line as it is'    => campus_product_summary("<p>Learn <b>formulas</b>.</p>\n<p>Then charts.</p>") === 'Learn formulas. Then charts.',
+    'list items and blocks keep a space between them' => campus_product_summary('<p>Paint <b>loose</b>.</p><ul><li>Brushes</li><li>Paper</li></ul><h2>Next</h2>') === 'Paint loose. Brushes Paper Next',
     'a first sentence that is too long is cut at a word, with an ellipsis' => campus_product_summary(str_repeat('word ', 60) . 'end.', 22) === 'word word word word…',
     'plain text with blank lines becomes paragraphs' => str_contains($blankLines, '<div class="prose"><p>First part.</p><p>Second part.</p></div>'),
     'script in the description is removed'        => !str_contains($paid, 'alert(2)'),
