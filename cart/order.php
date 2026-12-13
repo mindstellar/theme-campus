@@ -116,7 +116,7 @@ $campus_order = is_array($campus_body['data'] ?? null) ? $campus_body['data'] : 
 <link rel="stylesheet" href="<?php echo osc_esc_html($campus_css); ?>">
 <div class="wrap">
     <div class="acct">
-        <?php echo campus_account_nav('orders'); ?>
+        <?php echo osc_account_nav(); ?>
         <div>
             <?php if ($campus_order === null && campus_api_failed()) {
                 if (!headers_sent()) {

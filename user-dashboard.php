@@ -31,7 +31,7 @@ $campus_extras = campus_order_extras($campus_orders);
 <link rel="stylesheet" href="<?php echo osc_esc_html(campus_asset('css/account.css')); ?>">
 <div class="wrap">
     <div class="acct">
-        <?php echo campus_account_nav(''); ?>
+        <?php echo osc_account_nav(); ?>
         <div>
             <h1><?php _e('Your recent orders', 'campus'); ?></h1>
             <?php osc_show_flash_message(); ?>

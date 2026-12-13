@@ -23,7 +23,7 @@ if (campus_is_teach_route()) {
     ?>
 <div class="wrap">
     <div class="acct">
-        <?php echo campus_account_nav(''); ?>
+        <?php echo osc_account_nav(); ?>
         <div class="acct-main">
             <?php osc_render_file(); ?>
         </div>

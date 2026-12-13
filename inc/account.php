@@ -39,17 +39,7 @@ function campus_enqueue_teach_styles(): void
 }
 
 /**
- * The account nav: core draws it, Campus styles it. The argument is kept for the pages that pass it.
- *
- * @param string $current unused
- */
-function campus_account_nav(string $current): string
-{
-    return osc_account_nav();
-}
-
-/**
- * Your orders in the account menu, lit on an order's page too. Core's entry is kept when it has one.
+ * Lights core's Your orders entry on an order's own page.
  *
  * @param mixed $options the `user_menu_filter` entries
  *
@@ -60,16 +50,8 @@ function campus_orders_entry($options): array
     $options = is_array($options) ? $options : [];
     foreach ($options as $k => $option) {
         if (is_array($option) && ($option['class'] ?? '') === 'opt_billing_orders') {
-            $options[$k]['match'] = array_values(array_unique(array_merge((array) ($option['match'] ?? []), ['route:campus-order'])));
-
-            return $options;
+            $options[$k]['match'] = array_merge((array) ($option['match'] ?? []), ['route:campus-order']);
         }
-    }
-    if (function_exists('osc_billing_enabled') && osc_billing_enabled()) {
-        $options[] = [
-            'name' => __('Your orders', 'campus'), 'url' => (string) osc_billing_orders_url(), 'class' => 'opt_billing_orders',
-            'order' => 30, 'icon' => 'receipt', 'match' => ['route:campus-order'],
-        ];
     }
 
     return $options;

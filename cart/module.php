@@ -81,7 +81,8 @@ if (class_exists('mindstellar\\billing\\event\\OrderReturnUrlResolving')) {
 
 if (!OC_ADMIN) {
     osc_add_hook('header', 'campus_enqueue_cart', 6);
-    osc_add_filter('user_menu_filter', 'campus_orders_entry');
+    // After core adds Your orders.
+    osc_add_filter('user_menu_filter', 'campus_orders_entry', 30);
 }
 
 /**

@@ -9,6 +9,7 @@
 
 ### Changed
 - Needs Shopclass 7.2 or later.
+- Account pages print core's grouped account menu, styled by Campus; the theme's tab list is gone.
 
 ## 1.0.0-beta3
 

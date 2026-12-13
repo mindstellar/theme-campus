@@ -46,7 +46,7 @@ if (campus_route_is('lms-learn')) {
     ?>
 <div class="wrap">
     <div class="acct">
-        <?php echo campus_account_nav('courses'); ?>
+        <?php echo osc_account_nav(); ?>
         <div class="acct-main">
             <h1><?php _e('My courses', 'campus'); ?></h1>
             <?php $campus_page(); ?>
