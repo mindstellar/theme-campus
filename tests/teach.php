@@ -106,7 +106,7 @@ function sheet(string $route): bool
     $GLOBALS['styles'] = [];
     campus_enqueue_teach_styles();
 
-    return in_array('campus-teach', $GLOBALS['styles'], true);
+    return in_array('campus-teach', $GLOBALS['styles'], true) && in_array('campus-account', $GLOBALS['styles'], true);
 }
 
 $teacher = nav('lms-teach', true);
@@ -125,7 +125,7 @@ $checks = [
     'outline page marks Courses I teach'   => str_contains($outline, '<a class="on" aria-current="page" href="/teach/courses">'),
     'other page marks no teach link'       => !str_contains($home, 'href="/teach"><') || !str_contains($home, 'aria-current="page" href="/teach'),
     'teach sheet on all four routes'       => sheet('lms-teach') && sheet('lms-teach-courses') && sheet('lms-teach-course') && sheet('lms-teach-outline'),
-    'no teach sheet on the home page'      => !sheet(''),
+    'no teach sheet on the home page'      => !sheet('') && $GLOBALS['styles'] === [],
     'no teach sheet on My courses'         => !sheet('lms-learn'),
 ];
 

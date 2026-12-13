@@ -34,10 +34,11 @@ function campus_is_teach_route(): bool
     return false;
 }
 
-/** The teacher sheet, on the teacher pages only. */
+/** The account layout and the teacher sheet, on the teacher pages only. */
 function campus_enqueue_teach_styles(): void
 {
     if (campus_is_teach_route()) {
+        osc_enqueue_style('campus-account', campus_asset('css/account.css'));
         osc_enqueue_style('campus-teach', campus_asset('css/teach.css'));
     }
 }
