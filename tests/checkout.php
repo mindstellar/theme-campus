@@ -33,20 +33,20 @@ function osc_is_web_user_logged_in(): bool
 {
     return $GLOBALS['testSignedIn'];
 }
-function osc_billing_guest_checkout(): bool
+function osc_billing_guest_checkout_enabled(): bool
 {
     return $GLOBALS['testGuestOn'] && !$GLOBALS['testSignedIn'];
 }
 /** Core's part, reduced to one marker per piece placed. */
 function osc_billing_guest_checkout_fields(array $opts = []): void
 {
-    if (!osc_billing_guest_checkout()) {
+    if (!osc_billing_guest_checkout_enabled()) {
         return;
     }
     $part = (string) ($opts['part'] ?? '');
-    echo '<div class="osc-guest-co" data-guest-checkout data-part="' . $part . '"' . ($part === 'email' ? '><input type="email" name="email" data-guest-email>' : '>');
-    if ($part === 'confirm' && $GLOBALS['testCaptcha'] !== '') {
-        echo '<div class="osc-captcha" data-guest-captcha>' . $GLOBALS['testCaptcha'] . '</div>';
+    echo '<div class="osc-guest-checkout" data-guest-checkout data-part="' . $part . '"' . ($part === 'email' ? '><input type="email" name="email" data-guest-email>' : '>');
+    if ($part === 'notice' && $GLOBALS['testCaptcha'] !== '') {
+        echo '<div class="osc-guest-checkout-captcha" data-guest-captcha>' . $GLOBALS['testCaptcha'] . '</div>';
     }
     echo '</div>';
 }
@@ -128,7 +128,7 @@ $checks = [
     'a signed-in buyer\'s page is not a guest page' => !str_contains($form[0], 'data-guest') && $parts($html) === [] && str_contains($html, 'readonly'),
     'a guest with the setting on gets the checkout' => str_contains($guestOn, 'data-checkout') && !str_contains($guestOn, 'co-gate'),
     'the form is marked as a guest\'s, with no post address of its own' => isset($guestForm[0]) && str_contains($guestForm[0], ' data-guest') && !str_contains($guestForm[0], 'data-guest-url'),
-    'core places the sign-in line, the e-mail and the notice, in that order' => $parts($guestOn) === ['signin', 'email', 'confirm'],
+    'core places the sign-in line, the e-mail and the notice, in that order' => $parts($guestOn) === ['signin', 'email', 'notice'],
     'the e-mail is core\'s field, not a theme one' => isset($guestEmail[0]) && str_contains($guestEmail[0], 'data-guest-email') && !str_contains($guestOn, 'data-field="email"'),
     'the security check sits above Place order' => ($c = strpos($guestOn, 'data-guest-captcha')) !== false && $c < strpos($guestOn, 'data-place'),
     'no provider, no security check' => !str_contains($guestNoCaptcha, 'data-guest-captcha'),

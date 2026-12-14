@@ -17,7 +17,7 @@ declare(strict_types=1);
 $campus_co_css = campus_asset('css/checkout.css');
 $campus_co_js  = campus_asset('js/campus-checkout.js');
 
-$campus_guest = osc_billing_guest_checkout();
+$campus_guest = osc_billing_guest_checkout_enabled();
 
 if (!osc_is_web_user_logged_in() && !$campus_guest) {
     // Both links carry this page as `return`, so signing in or registering comes back here.
@@ -120,7 +120,7 @@ $campus_co_i18n   = [
                 <h2><i>1</i><?php _e('Contact', 'campus'); ?></h2>
                 <div class="fields">
                     <?php if ($campus_guest) { ?>
-                    <div class="full"><?php osc_billing_guest_checkout_fields(['part' => 'email', 'return' => campus_checkout_url()]); ?></div>
+                    <div class="full"><?php osc_billing_guest_checkout_fields(['part' => 'email']); ?></div>
                     <?php } else { ?>
                     <label class="field full"><?php _e('Email', 'campus'); ?>
                         <input type="email" name="email" value="<?php echo osc_esc_html((string) ($campus_me['email'] ?? osc_logged_user_email())); ?>" autocomplete="email" readonly>
@@ -228,7 +228,7 @@ $campus_co_i18n   = [
             <div data-totals></div>
             <p class="co-note" data-tax-note hidden></p>
             <p class="co-alert" data-alert role="alert" hidden></p>
-            <?php osc_billing_guest_checkout_fields(['part' => 'confirm', 'return' => campus_checkout_url()]); ?>
+            <?php osc_billing_guest_checkout_fields(['part' => 'notice', 'return' => campus_checkout_url()]); ?>
             <button class="btn btn-primary btn-block" type="submit" data-place disabled>
                 <svg class="ico sm" aria-hidden="true"><use href="#i-lock"/></svg><span><?php _e('Place order', 'campus'); ?></span>
             </button>
