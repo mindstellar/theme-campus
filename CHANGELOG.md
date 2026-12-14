@@ -11,6 +11,7 @@
 ### Changed
 - Needs Shopclass 7.2 or later.
 - Account pages print core's grouped account menu, styled by Campus; the theme's tab list is gone.
+- Recommends LMS 1.0.0-beta3 or later.
 
 ## 1.0.0-beta3
 
