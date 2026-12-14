@@ -976,8 +976,8 @@ msgstr "Taking you to payment…"
 
 #: common/card.php:59
 #: common/product/head.php:98
-msgid "Taught by"
-msgstr "Taught by"
+msgid "Taught by %s"
+msgstr "Taught by %s"
 
 #: cart/checkout.php:105
 msgid "tax"

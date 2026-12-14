@@ -95,7 +95,7 @@ $campus_updated = campus_product_month((string) ($campus_listing['updated_at'] ?
             <span class="students"><?php echo campus_icon('user', true); ?><?php echo osc_esc_html(sprintf(/* translators: %s: a number such as 1,480 */ _n('%s student', '%s students', $campus_students, 'campus'), campus_count($campus_students))); ?></span>
         <?php } ?>
         <?php if ($campus_teacher !== '') { ?>
-            <span class="by"><?php _e('Taught by', 'campus'); ?> <?php echo $campus_teacher_url !== '' ? '<a href="' . osc_esc_html($campus_teacher_url) . '">' . osc_esc_html($campus_teacher) . '</a>' : '<b>' . osc_esc_html($campus_teacher) . '</b>'; ?></span>
+            <span class="by"><?php echo sprintf(osc_esc_html(/* translators: %s: the teacher's name */ __('Taught by %s', 'campus')), $campus_teacher_url !== '' ? '<a href="' . osc_esc_html($campus_teacher_url) . '">' . osc_esc_html($campus_teacher) . '</a>' : '<b>' . osc_esc_html($campus_teacher) . '</b>'); ?></span>
         <?php } ?>
         <?php if ($campus_updated !== '') { ?>
             <span><?php echo osc_esc_html(sprintf(__('Updated %s', 'campus'), $campus_updated)); ?></span>

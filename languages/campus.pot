@@ -968,7 +968,7 @@ msgstr ""
 
 #: common/card.php:59
 #: common/product/head.php:98
-msgid "Taught by"
+msgid "Taught by %s"
 msgstr ""
 
 #: cart/checkout.php:105

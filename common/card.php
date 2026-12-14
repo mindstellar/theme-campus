@@ -56,7 +56,7 @@ if (!function_exists('campus_card')) {
     </span>
     <?php if ($by !== '') { ?>
         <h3><a href="<?php echo osc_esc_html($url); ?>"><?php echo osc_esc_html($title); ?></a></h3>
-        <span class="by"><?php echo osc_esc_html(__('Taught by', 'campus')); ?> <a href="<?php echo osc_esc_html($by); ?>"><?php echo osc_esc_html($teacher); ?></a></span>
+        <span class="by"><?php echo sprintf(osc_esc_html(/* translators: %s: the teacher's name, linked */ __('Taught by %s', 'campus')), '<a href="' . osc_esc_html($by) . '">' . osc_esc_html($teacher) . '</a>'); ?></span>
     <?php } else { ?>
         <h3><?php echo osc_esc_html($title); ?></h3>
         <?php if ($teacher !== '') { ?>
