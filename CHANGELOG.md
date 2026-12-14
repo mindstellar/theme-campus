@@ -3,6 +3,7 @@
 ## 1.0.0-beta4
 
 ### New
+- Styles for the LMS Earnings page, with a receipt icon in the account menu (needs LMS with teacher earnings).
 - Campus styles the teacher lesson and quiz editors, review notices and live edit confirmations.
 - Styles for the LMS teacher area: Teaching, Courses I teach, course details and lessons order, with a Teaching group in the account menu.
 - Styles for the LMS Students page, a student's progress, lesson files and the headline card on Teaching.
