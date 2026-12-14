@@ -538,6 +538,9 @@ body:has(.oe-messenger) .foot { display: none; }
   .oe-page .oe-guest .oe-panel p { margin: 0 0 12px; max-inline-size: 60ch; }
   .oe-page .oe-guest .oe-panel .oe-addr { margin: 16px 0 0; }
   .oe-page .oe-guest .oe-inline-form { display: contents; }
+  .oe-page .oe-guest .osc-claim-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 4px; font-size: .9375rem; }
+  .oe-page .oe-guest .osc-claim-list li { display: flex; gap: 8px; align-items: center; }
+  .oe-page .oe-guest .osc-claim-tick { flex: none; color: var(--success); }
   .oe-page .oe-private { color: var(--ink-muted); font-size: .875rem; margin: 0; }
   @media (max-width: 600px) {
     .oe-page .oe-guest .oe-panel { padding: 16px; }
