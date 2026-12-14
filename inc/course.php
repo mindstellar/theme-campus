@@ -46,6 +46,26 @@ function campus_course_teacher(?array $course): string
 }
 
 /**
+ * The address of the teacher's page on this site, or '' when the course has none (an admin's course, or a link to another site).
+ *
+ * @param array<string,mixed>|null $course
+ */
+function campus_course_teacher_url(?array $course): string
+{
+    return campus_own_url($course['teacher_url'] ?? null);
+}
+
+/**
+ * The teacher's headline or about text from a course (`teacher_headline`, `teacher_about`), trimmed; '' when none.
+ *
+ * @param array<string,mixed>|null $course
+ */
+function campus_course_teacher_text(?array $course, string $key): string
+{
+    return is_string($course[$key] ?? null) ? trim($course[$key]) : '';
+}
+
+/**
  * "3 h 40 min" for a number of seconds, rounded up to the minute; '' for none.
  */
 function campus_duration(int $seconds): string

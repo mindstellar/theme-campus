@@ -59,6 +59,17 @@ if (campus_route_is('lms-learn')) {
     return;
 }
 
+if (campus_route_is('lms-teacher-page')) {
+    // A teacher's public page: the plugin's markup between the header and the footer; teacher.css makes its head a band.
+    osc_current_web_theme_path('common/header.php');
+    echo '<div class="wrap">';
+    $campus_page();
+    echo '</div>';
+    osc_current_web_theme_path('common/footer.php');
+
+    return;
+}
+
 // Pages that themes and plugins add with osc_add_route(): the routed file inside the shop header and footer.
 osc_current_web_theme_path('common/header.php');
 $campus_page();

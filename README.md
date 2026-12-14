@@ -42,7 +42,9 @@ The preview updates text as you type. A new install, and an update on a home pag
 
 ## Teachers
 
-A course names its teacher in **Plugins → LMS → Courses**. When that name matches a teacher in the Teacher row, the course page shows the photo, line and text under **Your teacher**. Without a match it shows the name only. The photo is loaded as uploaded, so a square of about 300px is enough.
+A course taught by a user with a teacher page names that teacher and links to the page. On the course page **Your teacher** shows their headline, text and photo, with a link to all their courses. On a course card the title and the teacher are two separate links.
+
+A course an admin made names its teacher in **Plugins → LMS → Courses**. When that name matches a teacher in the Teacher row, the course page shows the photo, line and text under **Your teacher**. Without a match it shows the name only. The photo is loaded as uploaded, so a square of about 300px is enough.
 
 ## With the LMS plugin
 
@@ -59,7 +61,7 @@ Without the LMS plugin the same pages work as a plain shop.
 
 ## Teacher area
 
-With Shopclass 7.2 and LMS 1.0.0-beta3 or later, a user with the Teacher role gets a **Teaching** group in the account menu: **Teaching** and **Courses I teach**. Campus styles the dashboard, course list, details, outline, lesson and quiz editors, and review notices. Their stylesheet, `css/teach.css`, loads only on those pages.
+With Shopclass 7.2 and LMS 1.0.0-beta3 or later, a user with the Teacher role gets a **Teaching** group in the account menu: **Teaching**, **Courses I teach** and **Students**. Campus styles the dashboard and its teacher page card, course list, details, outline, lesson and quiz editors (with the lesson files card), the students page and review notices. Their stylesheet, `css/teach.css`, loads only on those pages. The public teacher page at `learn/teacher/{username}` has its own, `css/teacher.css`.
 
 This is not the **Teacher row** on the home page, which lists teachers you type in yourself.
 

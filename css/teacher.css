@@ -1,0 +1,43 @@
+/* Campus look for the public teacher page (the plugin's lms-tp-* markup). Colours only through tokens.css. */
+.wrap > .lms-tp { display: grid; gap: 40px; padding-block-end: 56px; }
+.lms-tp .lms-tp-head { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); color: var(--band-ink); gap: 24px 32px; padding-block: 44px; }
+.lms-tp .lms-tp-photo, .lms-tp .lms-tp-initials { border: 3px solid var(--band-ink); }
+.lms-tp .lms-tp-photo { background: var(--surface-3); }
+.lms-tp .lms-tp-initials { background: var(--brand-tint); color: var(--brand-ink); font-family: var(--font-display); }
+.lms-tp .lms-tp-who h1 { color: var(--band-ink); font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem); }
+.lms-tp .lms-tp-headline { color: var(--band-muted); font-size: 1.125rem; margin-block: 6px 14px; }
+.lms-tp .lms-tp-counts { gap: 8px 24px; }
+.lms-tp .lms-tp-counts dt { color: var(--band-muted); opacity: 1; }
+.lms-tp .lms-tp-counts dd { color: var(--band-ink); }
+.lms-tp .lms-tp-about { color: var(--ink-2); }
+.lms-tp .lms-tp-about h2, .lms-tp .lms-tp-courses h2 { font-size: 1.6rem; margin-block-end: 12px; }
+.lms-tp .lms-tp-about p:last-child { margin-block-end: 0; }
+.lms-tp .lms-tp-quiet { color: var(--ink-muted); opacity: 1; padding-block: 16px; }
+.lms-tp .lms-tp-grid { gap: 32px 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lms-tp .lms-tp-card { gap: 6px; }
+.lms-tp .lms-tp-media { background: var(--surface-3); border-radius: var(--radius); }
+.lms-tp .lms-tp-media img { transition: transform .5s var(--ease-out); }
+.lms-tp .lms-tp-card:hover .lms-tp-media img { transform: scale(1.035); }
+.lms-tp .lms-tp-card h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 800; letter-spacing: -.005em; line-height: 1.3; margin-block-start: 6px; }
+.lms-tp .lms-tp-card:hover h3 { text-decoration: underline; text-underline-offset: .15em; }
+.lms-tp .lms-tp-card:focus-visible { outline-color: var(--brand); }
+.lms-tp .lms-tp-rating { align-items: center; display: inline-flex; font-size: .875rem; gap: .35rem; }
+.lms-tp .lms-tp-rating b { color: var(--star); font-weight: 800; }
+.lms-tp .lms-tp-rating b::after { content: " \2605"; }
+.lms-tp .lms-tp-meta, .lms-tp .lms-tp-votes { color: var(--ink-muted); font-size: .8125rem; opacity: 1; }
+.lms-tp .lms-tp-votes { font-size: .875rem; }
+.lms-tp .lms-tp-price { font-size: 1.0625rem; font-weight: 800; margin-block-start: 2px; }
+
+@media (max-width: 1180px) {
+  .lms-tp .lms-tp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .wrap > .lms-tp { gap: 28px; }
+  .lms-tp .lms-tp-head { padding-block: 28px; }
+  .lms-tp .lms-tp-grid { gap: 24px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lms-tp .lms-tp-card h3 { font-size: .975rem; }
+  .lms-tp .lms-tp-meta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lms-tp .lms-tp-media img { transition: none; }
+}

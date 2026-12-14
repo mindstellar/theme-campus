@@ -13,7 +13,7 @@ declare(strict_types=1);
 if (!function_exists('campus_card')) {
     /**
      * One course card from one API listing; the whole card is the link. A course adds its teacher
-     * and its lessons line.
+     * and its lessons line. A course with a teacher page is two links (the title, the teacher), so the title link is stretched over the card.
      * Options: `eager` (bool) loads the photo at once instead of lazily.
      *
      * @param array<string,mixed> $listing
@@ -37,6 +37,7 @@ if (!function_exists('campus_card')) {
 
         $course  = campus_course($listing);
         $teacher = campus_course_teacher($course);
+        $by      = $teacher !== '' ? campus_course_teacher_url($course) : '';
         $meta    = $course !== null ? campus_course_meta($course) : '';
 
         // Only the first four photos of a page load at once.
@@ -45,7 +46,7 @@ if (!function_exists('campus_card')) {
 
         ob_start();
         ?>
-<a class="card" href="<?php echo osc_esc_html($url); ?>">
+<<?php echo $by !== '' ? 'article class="card card-split"' : 'a class="card" href="' . osc_esc_html($url) . '"'; ?>>
     <span class="card-media">
         <?php if ($big !== '') { ?>
             <img src="<?php echo osc_esc_html($big); ?>"<?php if ($small !== '' && $small !== $big) { ?> srcset="<?php echo osc_esc_html($small); ?> 240w, <?php echo osc_esc_html($big); ?> 800w" sizes="(min-width: 1181px) 290px, (min-width: 721px) 31vw, 46vw"<?php } ?> alt="" width="800" height="450" loading="<?php echo $eager ? 'eager' : 'lazy'; ?>" decoding="async">
@@ -53,9 +54,14 @@ if (!function_exists('campus_card')) {
             <span class="card-none" aria-hidden="true"></span>
         <?php } ?>
     </span>
-    <h3><?php echo osc_esc_html($title); ?></h3>
-    <?php if ($teacher !== '') { ?>
-        <span class="by"><?php echo osc_esc_html($teacher); ?></span>
+    <?php if ($by !== '') { ?>
+        <h3><a href="<?php echo osc_esc_html($url); ?>"><?php echo osc_esc_html($title); ?></a></h3>
+        <span class="by"><?php echo osc_esc_html(__('Taught by', 'campus')); ?> <a href="<?php echo osc_esc_html($by); ?>"><?php echo osc_esc_html($teacher); ?></a></span>
+    <?php } else { ?>
+        <h3><?php echo osc_esc_html($title); ?></h3>
+        <?php if ($teacher !== '') { ?>
+            <span class="by"><?php echo osc_esc_html($teacher); ?></span>
+        <?php } ?>
     <?php } ?>
     <?php if ($stars !== '') { ?>
         <span class="rating"><?php echo $stars; ?></span>
@@ -68,7 +74,7 @@ if (!function_exists('campus_card')) {
     <?php } elseif ($price !== null) { ?>
         <span class="price-row"><span class="price"><?php echo campus_price($price); ?></span></span>
     <?php } ?>
-</a>
+</<?php echo $by !== '' ? 'article' : 'a'; ?>>
         <?php
         return trim((string) ob_get_clean());
     }

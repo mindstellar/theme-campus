@@ -21,6 +21,7 @@ const CAMPUS_CARD_FIELDS = 'id,title,url,price,category,photos,product,rating';
 $GLOBALS['listing'] = [];
 $GLOBALS['hookOut']  = ['item_detail' => '<!--HOOK-->'];
 $GLOBALS['teachers'] = [];
+$GLOBALS['avatar']   = 'http://shop.test/up/ana.jpg?a=1&b=2';
 require_once __DIR__ . '/lib/stubs.php';
 require_once CAMPUS_DIR . '/inc/course.php';
 
@@ -67,6 +68,11 @@ function campus_teacher(string $name): ?array
 {
     return $GLOBALS['teachers'][mb_strtolower(trim($name))] ?? null;
 }
+/** Web addresses only; the real one also turns a site path into a full address. */
+function campus_safe_url(string $url): string
+{
+    return preg_match('#^https?://[^\s"<>]+$#i', trim($url)) === 1 ? trim($url) : '';
+}
 function campus_asset(string $f): string
 {
     return '/' . $f;
@@ -103,6 +109,9 @@ function campus_api(string $path, array $q = []): ?array
     $l = $GLOBALS['listing'];
     if ($path === 'listings/' . ($l['id'] ?? 0)) {
         return ['data' => $l];
+    }
+    if ($path === 'users/7') {
+        return $GLOBALS['avatar'] === null ? null : ['data' => ['avatar' => $GLOBALS['avatar']]];
     }
     if (str_ends_with($path, '/comments')) {
         return ['data' => [['rating' => 5, 'title' => '<b>Great</b>', 'body' => 'Loved it', 'author' => ['name' => 'Ann'], 'published_at' => '2026-10-01T10:00:00Z']], 'links' => ['next' => null]];
@@ -150,7 +159,7 @@ $base = [
     'photos'      => [['id' => 1, 'preview' => '/p/a_preview.jpg', 'thumbnail' => '/p/a_thumb.jpg', 'normal' => '/p/a.jpg']],
     'rating'      => ['average' => 4.7, 'count' => 212, 'distribution' => ['5' => 160, '4' => 40, '3' => 8, '2' => 2, '1' => 2]],
     'updated_at'  => '2026-10-05T10:00:00Z',
-    'seller'      => ['name' => 'Priya <i>Raman</i>', 'url' => '/u/priya'],
+    'seller'      => ['id' => 7, 'name' => 'Priya <i>Raman</i>', 'url' => '/u/priya'],
     'product'     => ['variants' => [['id' => 70, 'options' => [], 'price' => '39', 'in_stock' => true]]],
 ];
 $paid = campus_page($base);
@@ -243,6 +252,17 @@ $GLOBALS['teachers'] = ['priya <b>"r"</b>' => ['name' => 'Priya <b>"R"</b>', 'li
 $known   = $course($facts);
 $GLOBALS['teachers'] = [];
 $teacherAt = static fn (string $html): string => (string) substr($html, (int) strpos($html, 'id="teacher"'), 900);
+$mine = ['teacher' => 'Ana <b>López</b>', 'teacher_url' => 'http://shop.test/learn/teacher/ana', 'teacher_headline' => 'Spanish <i>teacher</i>', 'teacher_about' => "I teach adults.\nShort lessons."] + $facts;
+$ana  = $course($mine);
+$GLOBALS['teachers'] = ['ana <b>lópez</b>' => ['name' => 'Ana', 'line' => 'Row line', 'about' => 'Row about', 'photo' => 'http://shop.test/row.jpg']];
+$anaRow = $course($mine);
+$GLOBALS['teachers'] = [];
+$GLOBALS['avatar'] = null;
+$anaNoPic = $course($mine);
+$GLOBALS['avatar'] = 'javascript:alert(1)';
+$anaBadPic = $course($mine);
+$GLOBALS['avatar'] = 'http://shop.test/up/ana.jpg?a=1&b=2';
+$awayTeacher = $course(['teacher_url' => 'https://evil.test/ana'] + $mine);
 $learnAt = strpos($full, 'class="learn-box"');
 $fullHook = strpos($full, '<!--HOOK-->');
 $fullDesc = strpos($full, 'Learn <b>formulas</b>');
@@ -274,6 +294,14 @@ $checks = [
     'teacher block: name only without an entry'   => str_contains($full, 'id="teacher"') && str_contains($teacherAt($full), '<h3>Priya &lt;b&gt;&quot;R&quot;&lt;/b&gt;</h3>') && !str_contains($teacherAt($full), '<img') && !str_contains($teacherAt($full), 'class="role"'),
     'teacher block: photo, line and text of the entry, escaped' => str_contains($teacherAt($known), '<img src="http://shop.test/up/t.jpg?a=1&amp;b=&quot;2&quot;" alt="" width="120" height="120" loading="lazy"') && str_contains($teacherAt($known), '<p class="role">Finance &lt;i&gt;analyst&lt;/i&gt;</p>') && str_contains($teacherAt($known), 'One idea &lt;u&gt;at a time&lt;/u&gt;.') && !str_contains($known, '<u>at a time</u>'),
     'teacher block: absent on a plain product'    => !str_contains($paid, 'id="teacher"') && !str_contains($paid, 'Your teacher'),
+    'teacher course: Taught by links to the teacher page' => str_contains($ana, 'Taught by <a href="http://shop.test/learn/teacher/ana">Ana &lt;b&gt;López&lt;/b&gt;</a>') && !str_contains($ana, 'href="#teacher"'),
+    'teacher course: the block shows headline and about from the course, escaped' => str_contains($teacherAt($ana), '<h3>Ana &lt;b&gt;López&lt;/b&gt;</h3>') && str_contains($teacherAt($ana), '<p class="role">Spanish &lt;i&gt;teacher&lt;/i&gt;</p>') && str_contains($teacherAt($ana), "I teach adults.<br>\nShort lessons.") && !str_contains($ana, '<i>teacher</i>'),
+    'teacher course: the seller\'s photo, escaped' => str_contains($teacherAt($ana), '<img src="http://shop.test/up/ana.jpg?a=1&amp;b=2" alt="" width="120" height="120"'),
+    'teacher course: a link to all the teacher\'s courses' => str_contains($teacherAt($ana), '<a class="tp-link" href="http://shop.test/learn/teacher/ana">See all of Ana &lt;b&gt;López&lt;/b&gt;’s courses'),
+    'teacher course: the home Teacher row is not used' => !str_contains($anaRow, 'Row line') && !str_contains($anaRow, 'row.jpg') && str_contains($anaRow, 'I teach adults.'),
+    'teacher course: no photo when the seller has none or it is not a web address' => !str_contains($teacherAt($anaNoPic), '<img') && !str_contains($anaNoPic, 'javascript:') && !str_contains($teacherAt($anaBadPic), '<img') && str_contains($teacherAt($anaNoPic), 'See all of'),
+    'teacher course: a link to another site is not followed' => !str_contains($awayTeacher, 'evil.test') && str_contains($awayTeacher, 'Taught by <a href="#teacher">') && !str_contains($awayTeacher, 'See all of'),
+    'admin course: no teacher page link'         => !str_contains($full, 'See all of') && !str_contains($full, 'tp-link'),
     'students: the count, grouped'                => str_contains($full, 'class="students"') && str_contains($full, '1,480 students'),
     'students: one student'                       => str_contains($thin, '1 student<'),
     'students: absent without a count'            => !str_contains($bare, 'class="students"') && !str_contains($paid, 'class="students"') && !str_contains($odd, 'class="students"'),

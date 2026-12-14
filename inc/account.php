@@ -15,7 +15,7 @@ if (!defined('ABS_PATH')) {
 }
 
 /** The LMS teacher pages. */
-const CAMPUS_TEACH_ROUTES = ['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz'];
+const CAMPUS_TEACH_ROUTES = ['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz', 'lms-teach-students'];
 
 /** True on one of the LMS teacher pages. */
 function campus_is_teach_route(): bool
@@ -29,11 +29,37 @@ function campus_is_teach_route(): bool
     return false;
 }
 
-/** The account layout and the teacher sheet, on the teacher pages only. */
+/** The account layout and the teacher sheet on the teacher pages, and the public teacher page's own sheet. */
 function campus_enqueue_teach_styles(): void
 {
+    if (campus_route_is('lms-teacher-page')) {
+        osc_enqueue_style('campus-teacher', campus_asset('css/teacher.css'));
+
+        return;
+    }
     if (campus_is_teach_route()) {
         osc_enqueue_style('campus-account', campus_asset('css/account.css'));
         osc_enqueue_style('campus-teach', campus_asset('css/teach.css'));
     }
+}
+
+/**
+ * The user_menu_filter filter: the Students entry takes the people icon instead of the Teaching group's cap.
+ *
+ * @param mixed $items
+ *
+ * @return mixed
+ */
+function campus_teach_menu_icons($items)
+{
+    if (!is_array($items)) {
+        return $items;
+    }
+    foreach ($items as $i => $item) {
+        if (is_array($item) && ($item['class'] ?? '') === 'opt_lms_teach_students') {
+            $items[$i]['icon'] = 'user';
+        }
+    }
+
+    return $items;
 }

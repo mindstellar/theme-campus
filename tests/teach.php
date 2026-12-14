@@ -82,6 +82,29 @@ function page(string $route): string
 
     return (string) ob_get_clean();
 }
+function publicPage(string $route): string
+{
+    $GLOBALS['route'] = $route;
+    $GLOBALS['paths'] = [];
+    ob_start();
+    (static function (): void {
+        require CAMPUS_DIR . '/custom.php';
+    })();
+
+    return (string) ob_get_clean();
+}
+function __get(string $key): string
+{
+    return '';
+}
+function teacherSheet(string $route): bool
+{
+    $GLOBALS['route']  = $route;
+    $GLOBALS['styles'] = [];
+    campus_enqueue_teach_styles();
+
+    return in_array('campus-teacher', $GLOBALS['styles'], true);
+}
 function sheet(string $route): bool
 {
     $GLOBALS['route']  = $route;
@@ -98,12 +121,22 @@ $checks = [
 ];
 
 $GLOBALS['is_teacher'] = true;
-foreach (['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz'] as $route) {
+foreach (['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz', 'lms-teach-students'] as $route) {
     $checks["$route: account and teacher styles"] = sheet($route);
     $out = page($route);
     $checks["$route: account layout"] = str_contains($out, 'class="acct"') && str_contains($out, 'class="acct-main"') && str_contains($out, '<div class="lms-t">PAGE</div>')
         && in_array('common/header.php', $GLOBALS['paths'], true) && in_array('common/footer.php', $GLOBALS['paths'], true);
 }
+$checks['the teacher page sheet loads on that page only'] = teacherSheet('lms-teacher-page') && !teacherSheet('lms-teach') && !teacherSheet('') && !teacherSheet('lms-learn');
+$checks['the teacher page has no account sheet'] = !sheet('lms-teacher-page');
+$open = publicPage('lms-teacher-page');
+$checks['the teacher page sits in the wrap between header and footer'] = str_contains($open, '<div class="wrap"><div class="lms-t">PAGE</div></div>') && $GLOBALS['paths'] === ['common/header.php', 'common/footer.php'] && !str_contains($open, 'class="acct"');
+$menu = campus_teach_menu_icons([
+    ['name' => 'Teaching', 'class' => 'opt_lms_teach', 'icon' => 'graduation'],
+    ['name' => 'Students', 'class' => 'opt_lms_teach_students', 'icon' => 'graduation', 'url' => '/s'],
+]);
+$checks['the Students entry gets its own icon, the others keep theirs'] = $menu[1]['icon'] === 'user' && $menu[1]['url'] === '/s' && $menu[0]['icon'] === 'graduation';
+$checks['a menu that is not a list passes through'] = campus_teach_menu_icons('x') === 'x';
 $checks['other route keeps core layout'] = str_contains(page('campus-order'), '[core-fallback]');
 
 $failed = 0;
