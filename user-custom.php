@@ -17,6 +17,24 @@ if (campus_route_is('lms-learn')) {
     return;
 }
 
+// Teaching pages draw their own heading, so the layout adds only the header, the account menu and the footer.
+if (campus_is_teach_route()) {
+    osc_current_web_theme_path('common/header.php');
+    ?>
+<div class="wrap">
+    <div class="acct">
+        <?php echo osc_account_nav(); ?>
+        <div class="acct-main">
+            <?php osc_render_file(); ?>
+        </div>
+    </div>
+</div>
+<?php
+    osc_current_web_theme_path('common/footer.php');
+
+    return;
+}
+
 $campus_heading = (string) osc_gui_custom_heading();
 osc_gui_view('', ABS_PATH . 'oc-includes/osclass/gui/account/user-custom-content.php', [
     'heading' => $campus_heading,

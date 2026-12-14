@@ -1,144 +1,130 @@
-// A guest's checkout: the form post with CSRF and captcha fields, the error mapping, the captcha reset and the redirect. Use: node tests/campus-checkout-guest.test.mjs
+// A guest's checkout hands the order to core's oscGuestCheckout and places what comes back; a signed-in buyer never touches it. Use: node tests/campus-checkout-guest.test.mjs
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
 const code = readFileSync(new URL('../js/campus-checkout.js', import.meta.url), 'utf8');
+const flush = async () => { for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r)); };
 
-const listeners = {};
-function node() {
-  const kids = {};
+/** The checkout script on a stub page. `core` is the stubbed window.oscGuestCheckout; null for a signed-in buyer. */
+async function page({ guest, needsAccount = false, core }) {
+  const listeners = {};
+  function node() {
+    const kids = {};
+    return {
+      hidden: false, textContent: '', disabled: false, title: '', value: '', attrs: {}, children: [],
+      classList: { toggle() {}, add() {}, remove() {}, contains: () => false },
+      querySelector(s) { return kids[s] || (kids[s] = node()); },
+      querySelectorAll: () => [],
+      appendChild(c) { this.children.push(c); return c; },
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
+      hasAttribute(k) { return k in this.attrs; },
+      removeAttribute(k) { delete this.attrs[k]; },
+      addEventListener(type, fn) { (listeners[type] ||= []).push(fn); }, focus() {}, scrollIntoView() {},
+      closest: () => null,
+    };
+  }
+  const form = node();
+  if (guest) form.attrs['data-guest'] = '';
+  form.elements = [];
+  form.querySelector('[data-address-picker] input[type=radio]:checked').value = '';
+  const meta = { getAttribute: () => JSON.stringify({ url: 'http://x/api/v1', token: 't', header: 'X-Page-Token' }) };
+  const calls = [];
+  const went = [];
+  const quote = {
+    lines: [{ variant: 5, qty: 1, listing: { id: 9, title: 'Mug' }, amount: '10.00', available: true }],
+    needs_shipping: false, needs_payment: true, shipping_methods: [], problems: [], gateways: [{ id: 'cod', name: 'Cash on delivery' }, { id: 'offline', name: 'Bank transfer' }],
+    totals: { subtotal: '10.00', total: '10.00' }, needs_account: needsAccount ? { message: 'Sign in to buy courses.' } : null,
+  };
+  const fetch = (url, init) => {
+    calls.push({ url: String(url), init });
+    if (String(url).includes('/cart/quote')) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ data: quote }) });
+    return new Promise(() => {});
+  };
+  let cleared = 0;
+  const win = { campusCart: { lines: () => [{ v: 5, q: 1 }], quote: () => Promise.resolve(), coupon: () => '', clear() { cleared++; } } };
+  if (core) win.oscGuestCheckout = core;
+  win.window = win;
+  vm.runInNewContext(code, {
+    window: win,
+    document: {
+      querySelector: (s) => (s === '[data-checkout]' ? form : s === 'meta[name="shopclass-api"]' ? meta : null),
+      getElementById: () => null, createElement: node, addEventListener() {},
+    },
+    location: { href: 'http://x/checkout', assign: (u) => went.push(String(u)) },
+    sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    URL, URLSearchParams, fetch, FormData, AbortController, setTimeout: () => 0, clearTimeout() {},
+  });
+  await flush();
+  const submit = async () => { (listeners.submit || []).forEach((fn) => fn({ preventDefault() {} })); await flush(); };
+  return { form, calls, went, submit, cleared: () => cleared, alert: form.querySelector('[data-alert]'), top: form.querySelector('[data-top-err]'), place: form.querySelector('[data-place]') };
+}
+
+/** A stand-in for core's object: records what it was given and answers with `reply`. */
+function stubCore(reply) {
+  const seen = { quotes: [], places: [] };
   return {
-    hidden: false, textContent: '', disabled: false, title: '', value: '', attrs: {}, children: [],
-    classList: { toggle() {}, add() {}, remove() {}, contains: () => false },
-    querySelector(s) { return kids[s] || (kids[s] = node()); },
-    querySelectorAll: () => [],
-    appendChild(c) { this.children.push(c); return c; },
-    setAttribute(k, v) { this.attrs[k] = String(v); },
-    getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
-    removeAttribute(k) { delete this.attrs[k]; },
-    addEventListener(type, fn) { (listeners[type] ||= []).push(fn); }, focus() {}, scrollIntoView() {},
-    closest: () => null,
+    seen,
+    quote: (form, q) => { seen.quotes.push(q); return { blocked: !!(q && q.needs_account) }; },
+    place: (form, payload) => { seen.places.push(payload); return Promise.resolve(typeof reply === 'function' ? reply() : reply); },
   };
 }
 
-const form = node();
-form.attrs['data-guest-url'] = 'http://x/index.php?page=billing&action=guest_checkout';
-const email = { name: 'email', value: 'Anna@Example.com', focus() {} };
-const inputs = [
-  { name: 'CSRFName', value: 'CSRF_1' }, { name: 'CSRFToken', value: 'tok' },
-  { name: 'cf-turnstile-response', value: 'solved' }, { name: 'phone', value: '123' }, email,
-];
-form.elements = inputs;
-form.elements.email = email;
-form.querySelector('[data-address-picker] input[type=radio]:checked').value = '';
-const captchaBox = form.querySelector('[data-captcha]');
-const btn = form.querySelector('[data-place]');
-const meta = { getAttribute: () => JSON.stringify({ url: 'http://x/api/v1', token: 't', header: 'X-Page-Token' }) };
-const calls = [];
-const went = [];
-let resets = 0;
-const fetch = (url, init) => new Promise((resolve) => {
-  calls.push({ url: new URL(String(url)), init, resolve: (body, status = 200) => resolve({ ok: status < 400, status, json: () => Promise.resolve(body) }) });
-});
-const win = { campusCart: { lines: () => [{ v: 5, q: 1 }], quote: () => Promise.resolve(), coupon: () => '', clear() {} }, turnstile: { reset: () => { resets++; } } };
-win.window = win;
-vm.runInNewContext(code, {
-  window: win,
-  document: {
-    querySelector: (s) => (s === '[data-checkout]' ? form : s === 'meta[name="shopclass-api"]' ? meta : null),
-    getElementById: () => null, createElement: node, addEventListener() {},
-  },
-  location: { href: 'http://x/checkout', assign: (url) => went.push(String(url)) },
-  sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
-  URL, URLSearchParams, fetch, FormData, AbortController, setTimeout: () => 0, clearTimeout() {},
-});
-const flush = () => new Promise((r) => setImmediate(r));
-const T = { email_bad: 'Enter a valid e-mail address.' };
+// A guest's Place order goes to core's object, and nothing goes to account/orders.
+let core = stubCore({ go: 'http://x/orders/7?placed=1' });
+let p = await page({ guest: true, core });
+assert.equal(core.seen.quotes.length > 0, true, 'every quote is handed to core');
+assert.equal(core.seen.quotes.at(-1).lines.length, 1, 'the quote itself');
+await p.submit();
+assert.equal(core.seen.places.length, 1, 'Place order calls core\'s place()');
+assert.equal(core.seen.places[0].gateway, 'cod', 'with the picked payment method');
+assert.equal(core.seen.places[0].lines[0].variant, 5, 'and the cart lines');
+assert.equal(p.calls.some((c) => c.url.includes('account/orders')), false, 'a guest never posts to account/orders');
+assert.deepEqual(p.went, ['http://x/orders/7?placed=1'], 'the page core answers with is opened');
+assert.equal(p.cleared(), 1, 'and the cart is emptied');
 
-// The pure rules.
-const sent = win.campusGuestFields({ lines: [{ variant: 5, qty: 1 }], address: { id: '9', save: true, city: 'Berlin' } }, ' Anna@Example.com ', 'rq-1', inputs);
-const asObject = Object.fromEntries(sent);
-const plain = (o) => JSON.parse(JSON.stringify(o));
-assert.deepEqual(plain(sent.map((f) => f[0])), ['email', 'order', 'request_id', 'CSRFName', 'CSRFToken', 'cf-turnstile-response'], 'e-mail, order, request id, then only the CSRF and captcha fields');
-assert.equal(asObject.email, 'Anna@Example.com', 'the e-mail is trimmed');
-assert.equal(asObject.CSRFToken, 'tok', 'the CSRF token goes with it');
-assert.deepEqual(JSON.parse(asObject.order).address, { city: 'Berlin' }, 'a guest sends no saved-address keys');
-assert.equal(win.campusReplyDetail({ errors: [{ code: 'csrf', message: 'Reload the page.' }] }, 'x'), 'Reload the page.', 'a refused CSRF check shows its words');
-assert.equal(win.campusReplyDetail({ detail: 'Wait.' }, 'x'), 'Wait.', 'a 429 shows its detail');
-assert.equal(win.campusReplyDetail(null, 'fallback'), 'fallback', 'no body, the fallback');
-assert.equal(win.campusGuestTarget({ order_url: 'http://x/orders/7?key=abc' }, 'http://x/checkout'), 'http://x/orders/7?key=abc&placed=1', 'the order page with the thank-you flag');
-assert.equal(win.campusGuestTarget({ order_url: 'http://x/orders/7?key=abc', next: { kind: 'html', payload: '<p>' } }, 'http://x/checkout'), 'http://x/orders/7?key=abc&placed=1&pay=1', 'a gateway that draws its own form is opened at once');
-assert.equal(win.campusGuestTarget({ order_url: 'http://evil.test/orders/7?key=abc' }, 'http://x/checkout'), '', 'another site is not followed');
-assert.equal(win.campusGuestTarget({ order_url: 'javascript:alert(1)' }, 'http://x/checkout'), '', 'nor a script address');
-assert.equal(win.campusGuestTarget({ order_url: 'http://x/orders/7', next: { kind: 'redirect', payload: 'https://pay.test/s/1' } }, 'http://x/checkout'), 'https://pay.test/s/1', 'a gateway page comes first');
-assert.equal(win.campusEmailProblem('anna.weber@example', T), T.email_bad, 'no dot after the @');
-assert.equal(win.campusEmailProblem('anna@example.com', T), '', 'a plain address');
-assert.equal(win.campusCaptchaAnswered(inputs), true, 'a solved check');
-assert.equal(win.campusCaptchaAnswered([{ name: 'cf-turnstile-response', value: '' }]), false, 'an empty one');
-const spy = { turnstile: { reset() { this.n = (this.n || 0) + 1; } }, grecaptcha: { reset() { this.n = (this.n || 0) + 1; } } };
-win.campusResetCaptcha(spy);
-assert.deepEqual(plain([spy.turnstile.n, spy.grecaptcha.n]), [1, 1], 'both widgets are reset');
-win.campusResetCaptcha({});
+// A refusal core already showed beside the field adds nothing; one it did not show goes in the alert.
+core = stubCore({ errors: [{ pointer: '/email', code: 'invalid', message: 'Enter a valid e-mail address.', shown: true }] });
+p = await page({ guest: true, core });
+await p.submit();
+assert.equal(p.alert.hidden, true, 'a shown e-mail error is not repeated');
+assert.equal(p.went.length, 0);
+assert.equal(p.place.disabled, false, 'Place order works again');
 
-// The page: quote, then Place order posts a form.
-await flush();
-calls[0].resolve({ data: { lines: [{ variant: 5, qty: 1, listing: { title: 'Mug' }, amount: '10.00', available: true }], needs_shipping: false, shipping_methods: [], problems: [], gateways: [{ id: 'cod', name: 'Cash on delivery' }, { id: 'offline', name: 'Bank transfer' }], totals: { subtotal: '10.00', total: '10.00' } } });
-await flush();
-if (calls.length > 1) { calls[1].resolve({ data: { lines: [{ variant: 5, qty: 1, listing: { title: 'Mug' }, amount: '10.00', available: true }], needs_shipping: false, shipping_methods: [], problems: [], gateways: [{ id: 'cod', name: 'Cash on delivery' }, { id: 'offline', name: 'Bank transfer' }], totals: { subtotal: '10.00', total: '10.00' } } }); await flush(); }
-const submit = async () => {
-  (listeners.submit || []).forEach((fn) => fn({ preventDefault() {} }));
-  await flush();
-  return calls.at(-1);
-};
-const alertBox = form.querySelector('[data-alert]');
+core = stubCore({ errors: [{ pointer: '/captcha', code: 'required', message: 'Complete the security check, then place your order.' }] });
+p = await page({ guest: true, core });
+await p.submit();
+assert.equal(p.alert.textContent, 'Complete the security check, then place your order.', 'the security check word is core\'s');
 
-let call = await submit();
-assert.equal(call.url.href, form.attrs['data-guest-url'], 'a guest posts to core\'s guest checkout, not to account/orders');
-assert.equal(call.init.method, 'POST');
-assert.equal(call.init.body.get('CSRFName'), 'CSRF_1', 'the CSRF fields of the form go with the post');
-assert.equal(call.init.body.get('CSRFToken'), 'tok');
-assert.equal(call.init.body.get('cf-turnstile-response'), 'solved', 'so does the captcha answer');
-assert.equal(call.init.body.get('email'), 'Anna@Example.com');
-assert.equal(call.init.headers['X-Page-Token'], undefined, 'no API token on the guest post');
-assert.equal(JSON.parse(call.init.body.get('order')).gateway, 'cod', 'the order carries the picked method');
+core = stubCore({ errors: [{ pointer: '/gateway', code: 'too_many_open', message: 'Not available: this e-mail has an unpaid bank transfer order.' }] });
+p = await page({ guest: true, core });
+await p.submit();
+assert.equal(p.top.textContent, 'Not available: this e-mail has an unpaid bank transfer order.', 'the bank transfer line is shown above the form');
+assert.equal(p.top.hidden, false);
 
-// 403: the CSRF check failed. The words are shown and the captcha is reset.
-call.resolve({ errors: [{ pointer: '', code: 'csrf', message: 'Your session ended. Reload the page.' }] }, 403);
-await flush();
-assert.equal(alertBox.textContent, 'Your session ended. Reload the page.', 'a 403 is shown as an error');
-assert.equal(resets, 1, 'a refusal resets the security check');
-assert.equal(went.length, 0, 'and goes nowhere');
+core = stubCore({ errors: [{ pointer: '', code: 'failed', message: 'Too many tries. Wait a minute and try again.', status: 429 }], status: 429 });
+p = await page({ guest: true, core });
+await p.submit();
+assert.equal(p.alert.textContent, 'Too many tries. Wait a minute and try again.', 'a refusal that is not a 422 shows core\'s words');
 
-// 422 on the e-mail and on the captcha.
-call = await submit();
-call.resolve({ errors: [{ pointer: '/contact/email', code: 'invalid', message: 'Enter a valid e-mail address' }] }, 422);
-await flush();
-assert.equal(form.querySelector('[data-field="email"]').querySelector('.err').textContent, 'Enter a valid e-mail address', 'the e-mail field shows its error');
-assert.equal(resets, 2, 'reset again');
-call = await submit();
-call.resolve({ errors: [{ pointer: '/captcha', code: 'required', message: 'Please complete the security check.' }] }, 422);
-await flush();
-assert.equal(alertBox.textContent, 'Please complete the security check.', 'a failed check says so');
-assert.equal(resets, 3);
+// A cart core says needs an account: Place order is hidden and nothing is placed.
+core = stubCore({ go: 'http://x/orders/7' });
+p = await page({ guest: true, needsAccount: true, core });
+assert.equal(p.place.hidden, true, 'the account notice replaces Place order');
+await p.submit();
+assert.equal(core.seen.places.length, 0, 'nothing is placed');
+assert.equal(p.calls.some((c) => c.url.includes('/orders')), false);
 
-// A second unpaid bank transfer order for this e-mail.
-call = await submit();
-call.resolve({ errors: [{ pointer: '/gateway', code: 'too_many_open', message: 'This e-mail already has an unpaid bank transfer order (#1038). Pay for it or cancel it first.' }] }, 422);
-await flush();
-assert.equal(form.querySelector('[data-open-orders]').textContent, 'This e-mail already has an unpaid bank transfer order (#1038). Pay for it or cancel it first.', 'the line shows above the form');
+core = stubCore({ go: 'http://x/orders/7' });
+p = await page({ guest: true, core });
+assert.equal(p.place.hidden, false, 'a cart that needs no account keeps Place order');
 
-// A solved check is needed before anything is sent.
-inputs[2].value = '';
-const before = calls.length;
-(listeners.submit || []).forEach((fn) => fn({ preventDefault() {} }));
-await flush();
-assert.ok(!calls.slice(before).some((c) => c.url.href === form.attrs['data-guest-url']), 'no post without a captcha answer');
-inputs[2].value = 'solved';
-
-// 201: the order page with its key.
-call = await submit();
-call.resolve({ order: { id: 7, number: '#1042' }, order_url: 'http://x/orders/7?key=abc', next: { kind: 'none', payload: null } }, 201);
-await flush();
-assert.deepEqual(plain(went), ['http://x/orders/7?key=abc&placed=1'], 'a placed order goes to its page');
+// A signed-in buyer: the API, never core's guest object.
+core = stubCore({ go: 'http://x/orders/7' });
+p = await page({ guest: false, core });
+assert.equal(core.seen.quotes.length, 0, 'a buyer\'s quotes are not handed to the guest object');
+await p.submit();
+assert.equal(core.seen.places.length, 0);
+assert.equal(p.calls.some((c) => c.url.endsWith('/account/orders') && c.init.method === 'POST'), true, 'a buyer posts to account/orders');
 console.log('campus-checkout-guest ok');

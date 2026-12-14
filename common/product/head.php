@@ -19,7 +19,7 @@ if (!function_exists('campus_product_summary')) {
      */
     function campus_product_summary(string $html, int $max = 190): string
     {
-        $text = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '<br/>', '<br />'], ' ', $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        $text = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) preg_replace('~<(?:/?(?:p|div|li|ul|ol|h[1-6]|blockquote)|br)\b[^>]*>~i', ' ', $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
         if (mb_strlen($text, 'UTF-8') <= $max) {
             return $text;
         }

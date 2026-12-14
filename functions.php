@@ -43,8 +43,8 @@ osc_add_theme_support('chrome', [
 osc_add_theme_support('head', ['title' => false, 'description' => false, 'canonical' => false]);
 // Until the owner builds the main menu it is empty here, so Explore lists the topics that hold a course instead of every category.
 osc_add_theme_support('menus', ['main' => ['label' => __('Explore menu', 'campus'), 'depth' => 1, 'default' => []]]);
-// The checkout and order pages serve a guest: core sends a guest's order links to this theme.
-osc_add_theme_support('guest-orders');
+// This theme places core's guest checkout fields on its checkout page.
+osc_add_theme_support('guest-checkout');
 // Core pages are styled by css/core-pages.css, so core skips its own sheet.
 osc_add_theme_support('core-styles', false);
 
@@ -82,6 +82,7 @@ function campus_enqueue_base(): void
     if (!osc_is_home_page() && !osc_is_search_page() && !osc_is_ad_page()) {
         osc_enqueue_style('campus-core-pages', campus_asset('css/core-pages.css'));
     }
+    campus_enqueue_teach_styles();
     osc_register_script('campus-api', campus_asset('js/api.js'));
     osc_enqueue_script('campus-api');
     osc_register_script('campus-core', campus_asset('js/campus-core.js'));

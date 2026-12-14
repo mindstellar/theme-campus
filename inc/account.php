@@ -14,27 +14,26 @@ if (!defined('ABS_PATH')) {
     exit('Direct access is not allowed.');
 }
 
-/**
- * The account nav on the theme's own account pages: core's list, drawn in Campus's markup.
- *
- * @param string $current `orders`, `wishlist` or `courses`, for pages core cannot recognise
- */
-function campus_account_nav(string $current): string
+/** The LMS teacher pages. */
+const CAMPUS_TEACH_ROUTES = ['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz'];
+
+/** True on one of the LMS teacher pages. */
+function campus_is_teach_route(): bool
 {
-    $items = osc_account_nav_items();
-    $here  = ['orders' => 'opt_billing_orders', 'wishlist' => 'opt_wishlist', 'courses' => 'opt_lms'][$current] ?? '';
-    $icons = [
-        'opt_dashboard' => 'home', 'opt_items' => 'box', 'opt_alerts' => 'bell', 'opt_publicprofile' => 'eye', 'opt_account' => 'user',
-        'opt_signin' => 'lock', 'opt_billing_orders' => 'receipt', 'opt_wishlist' => 'heart', 'opt_lms' => 'cap', 'opt_logout' => 'logout',
-    ];
-    $html  = '<nav class="acct-nav" aria-label="' . osc_esc_html(__('Account', 'campus')) . '">';
-    foreach ($items as $item) {
-        if (empty($item['name']) || empty($item['url'])) {
-            continue;
+    foreach (CAMPUS_TEACH_ROUTES as $route) {
+        if (campus_route_is($route)) {
+            return true;
         }
-        $on    = !empty($item['current']) || ($here !== '' && ($item['class'] ?? '') === $here);
-        $html .= '<a' . ($on ? ' class="on" aria-current="page"' : '') . ' href="' . osc_esc_html((string) $item['url']) . '">' . campus_icon($icons[$item['class'] ?? ''] ?? 'gear', true) . osc_esc_html((string) $item['name']) . '</a>';
     }
 
-    return $html . '</nav>';
+    return false;
+}
+
+/** The account layout and the teacher sheet, on the teacher pages only. */
+function campus_enqueue_teach_styles(): void
+{
+    if (campus_is_teach_route()) {
+        osc_enqueue_style('campus-account', campus_asset('css/account.css'));
+        osc_enqueue_style('campus-teach', campus_asset('css/teach.css'));
+    }
 }

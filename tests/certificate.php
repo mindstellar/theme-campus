@@ -49,7 +49,7 @@ function campus_html_attrs(): string
 {
     return '';
 }
-function campus_account_nav(string $current): string
+function osc_account_nav(): string
 {
     return '[nav]';
 }

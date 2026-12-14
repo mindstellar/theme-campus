@@ -6,9 +6,9 @@ A Shopclass theme for selling online courses. Clean page, a dark green band for 
 
 ## Requirements
 
-- Shopclass 7.1.0 or later, in shop mode
+- Shopclass 7.2.0 or later, in shop mode
 - PHP 8.2 or later
-- Recommended plugins: `lms` 0.6.0 or later, `digital-goods` 2.5.0 or later
+- Recommended plugins: `lms` 1.0.0-beta3 or later, `digital-goods` 2.5.0 or later
 
 ## Install
 
@@ -57,9 +57,15 @@ A course names its teacher in **Plugins → LMS → Courses**. When that name ma
 
 Without the LMS plugin the same pages work as a plain shop.
 
+## Teacher area
+
+With Shopclass 7.2 and LMS 1.0.0-beta3 or later, a user with the Teacher role gets a **Teaching** group in the account menu: **Teaching** and **Courses I teach**. Campus styles the dashboard, course list, details, outline, lesson and quiz editors, and review notices. Their stylesheet, `css/teach.css`, loads only on those pages.
+
+This is not the **Teacher row** on the home page, which lists teachers you type in yourself.
+
 ## Shop
 
-- **Guest checkout** (Shopclass 7.2+, when the shop allows it): a shopper buys with an e-mail address, a security check above Place order, and opens the order by the link in the e-mail. A course needs an account, so a cart with one asks the guest to sign in. Older cores keep the sign-in page.
+- **Guest checkout** (Shopclass 7.2+, when the shop allows it): core prints the sign-in line, the e-mail field, the account notice and the security check; Campus places and styles them. The order link opens core's guest order page inside Campus's header and footer. A cart that needs an account (such as a course) shows the notice instead of Place order.
 - **Returns** (Shopclass 7.2+, when the shop sets return days): the order card shows "Ask to return", the return status and the return window. Core draws the form and the status block; Campus places and styles them.
 
 ## Right-to-left

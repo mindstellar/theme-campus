@@ -43,13 +43,13 @@ foreach ($campus_orders as $campus_order) {
 <link rel="stylesheet" href="<?php echo osc_esc_html(campus_asset('css/account.css')); ?>">
 <div class="wrap">
     <div class="acct">
-        <?php echo campus_account_nav('orders'); ?>
+        <?php echo osc_account_nav(); ?>
         <div>
             <h1><?php _e('Your orders', 'campus'); ?></h1>
             <?php if ($campus_thanks !== '') { ?>
                 <p class="acct-thanks" role="status"><?php echo campus_icon('check', true); ?><span><?php echo osc_esc_html($campus_thanks); ?></span></p>
             <?php } ?>
-            <div data-orders>
+            <div data-orders<?php echo campus_orders_attrs(); ?>>
                 <?php foreach ($campus_orders as $campus_order) {
                     echo campus_order_card($campus_order, $campus_extras, ['link' => true]);
                 } ?>
@@ -65,7 +65,6 @@ foreach ($campus_orders as $campus_order) {
         </div>
     </div>
 </div>
-<script type="application/json" id="campus-orders-i18n"><?php echo json_encode(campus_orders_i18n(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE); ?></script>
-<script src="<?php echo osc_esc_html(campus_asset('js/campus-orders.js')); ?>" defer></script>
+<?php campus_orders_scripts(); ?>
 <?php
 osc_current_web_theme_path('common/footer.php');

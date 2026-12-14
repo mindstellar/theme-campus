@@ -33,9 +33,22 @@ function osc_is_web_user_logged_in(): bool
 {
     return $GLOBALS['testSignedIn'];
 }
-function campus_guest_checkout(): bool
+function osc_billing_guest_checkout_enabled(): bool
 {
-    return $GLOBALS['testGuestOn'];
+    return $GLOBALS['testGuestOn'] && !$GLOBALS['testSignedIn'];
+}
+/** Core's part, reduced to one marker per piece placed. */
+function osc_billing_guest_checkout_fields(array $opts = []): void
+{
+    if (!osc_billing_guest_checkout_enabled()) {
+        return;
+    }
+    $part = (string) ($opts['part'] ?? '');
+    echo '<div class="osc-guest-checkout" data-guest-checkout data-part="' . $part . '"' . ($part === 'email' ? '><input type="email" name="email" data-guest-email>' : '>');
+    if ($part === 'notice' && $GLOBALS['testCaptcha'] !== '') {
+        echo '<div class="osc-guest-checkout-captcha" data-guest-captcha>' . $GLOBALS['testCaptcha'] . '</div>';
+    }
+    echo '</div>';
 }
 function campus_icon(string $name, bool $small = false): string
 {
@@ -44,14 +57,6 @@ function campus_icon(string $name, bool $small = false): string
 function campus_checkout_url(): string
 {
     return '/checkout';
-}
-function osc_core_url(string $name, array $args = []): string
-{
-    return '/index.php?page=billing&action=guest_checkout';
-}
-function osc_show_captcha(string $context = ''): void
-{
-    echo $GLOBALS['testCaptcha'];
 }
 function campus_api(string $path, array $query = []): ?array
 {
@@ -115,19 +120,20 @@ $guestNoCaptcha = $render(false, true);
 $guestOff = $render(false, false);
 preg_match('#<form class="co"[^>]*>#', $guestOn, $guestForm);
 preg_match('#<input[^>]*name="email"[^>]*>#', $guestOn, $guestEmail);
+$parts = static fn (string $page): array => preg_match_all('#data-part="(\w+)"#', $page, $m) ? $m[1] : [];
 $checks = [
     'the checkout form posts'        => isset($form[0]) && str_contains($form[0], 'method="post"'),
     'Place order starts disabled'    => isset($place[0]) && preg_match('#\sdisabled[\s>]#', $place[0]) === 1,
     'the payment step has its own line for an order that costs nothing' => preg_match('#data-step="payment".*<p[^>]*data-free-pay role="status"></p>#s', $html) === 1,
-    'a signed-in buyer\'s page is not a guest page' => !str_contains($form[0], 'data-guest-url') && !str_contains($html, 'data-captcha') && str_contains($html, 'readonly'),
+    'a signed-in buyer\'s page is not a guest page' => !str_contains($form[0], 'data-guest') && $parts($html) === [] && str_contains($html, 'readonly'),
     'a guest with the setting on gets the checkout' => str_contains($guestOn, 'data-checkout') && !str_contains($guestOn, 'co-gate'),
-    'it posts to core\'s guest checkout' => isset($guestForm[0]) && str_contains($guestForm[0], 'data-guest-url="/index.php?page=billing&amp;action=guest_checkout"'),
-    'the e-mail is typed, with its help line' => isset($guestEmail[0]) && !str_contains($guestEmail[0], 'readonly') && str_contains($guestOn, 'No account needed.'),
-    'there is a sign-in line' => str_contains($guestOn, 'co-signin'),
+    'the form is marked as a guest\'s, with no post address of its own' => isset($guestForm[0]) && str_contains($guestForm[0], ' data-guest') && !str_contains($guestForm[0], 'data-guest-url'),
+    'core places the sign-in line, the e-mail and the notice, in that order' => $parts($guestOn) === ['signin', 'email', 'notice'],
+    'the e-mail is core\'s field, not a theme one' => isset($guestEmail[0]) && str_contains($guestEmail[0], 'data-guest-email') && !str_contains($guestOn, 'data-field="email"'),
+    'the security check sits above Place order' => ($c = strpos($guestOn, 'data-guest-captcha')) !== false && $c < strpos($guestOn, 'data-place'),
+    'no provider, no security check' => !str_contains($guestNoCaptcha, 'data-guest-captcha'),
     'no saved addresses, no Save box' => !str_contains($guestOn, 'data-address-picker') && !str_contains($guestOn, 'save_address'),
-    'the captcha block sits above Place order' => ($c = strpos($guestOn, 'data-captcha')) !== false && $c < strpos($guestOn, 'data-place'),
-    'the free-order notice is there, hidden' => preg_match('#<div class="co-free" data-free-account hidden>.*Free orders need an account#s', $guestOn) === 1,
-    'no captcha provider, no captcha block' => !str_contains($guestNoCaptcha, 'data-captcha'),
+    'the theme prints no guest rule of its own' => !str_contains($guestOn, 'data-captcha') && !str_contains($guestOn, 'data-free-account') && !str_contains($guestOn, 'co-signin'),
     'a guest with the setting off gets the sign-in gate' => str_contains($guestOff, 'co-gate') && !str_contains($guestOff, 'data-checkout'),
 ];
 $failed = 0;
