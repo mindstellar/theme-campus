@@ -92,13 +92,7 @@ function sheet(string $route): bool
 }
 
 $checks = [
-    'the order entry is lit on an order page' => (function (): bool {
-        $GLOBALS['route'] = 'campus-order';
-        $items = campus_orders_entry([['name' => 'Your orders', 'url' => '/o', 'class' => 'opt_billing_orders', 'order' => 30]]);
-
-        return count($items) === 1 && in_array('route:campus-order', $items[0]['match'], true) && $items[0]['order'] === 30;
-    })(),
-    'no order entry is added when core has none' => campus_orders_entry([]) === [],
+    'the theme adds no match to core\'s Your orders entry' => !function_exists('campus_orders_entry'),
     'no teach sheet on the home page'      => !sheet('') && $GLOBALS['styles'] === [],
     'no teach sheet on My courses'         => !sheet('lms-learn'),
 ];

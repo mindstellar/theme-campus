@@ -37,22 +37,3 @@ function campus_enqueue_teach_styles(): void
         osc_enqueue_style('campus-teach', campus_asset('css/teach.css'));
     }
 }
-
-/**
- * Lights core's Your orders entry on an order's own page.
- *
- * @param mixed $options the `user_menu_filter` entries
- *
- * @return array<int,mixed>
- */
-function campus_orders_entry($options): array
-{
-    $options = is_array($options) ? $options : [];
-    foreach ($options as $k => $option) {
-        if (is_array($option) && ($option['class'] ?? '') === 'opt_billing_orders') {
-            $options[$k]['match'] = array_merge((array) ($option['match'] ?? []), ['route:campus-order']);
-        }
-    }
-
-    return $options;
-}

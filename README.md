@@ -65,7 +65,7 @@ This is not the **Teacher row** on the home page, which lists teachers you type 
 
 ## Shop
 
-- **Guest checkout** (Shopclass 7.2+, when the shop allows it): a shopper buys with an e-mail address, a security check above Place order, and opens the order by the link in the e-mail. A course needs an account, so a cart with one asks the guest to sign in. Older cores keep the sign-in page.
+- **Guest checkout** (Shopclass 7.2+, when the shop allows it): core prints the sign-in line, the e-mail field, the account notice and the security check; Campus places and styles them. The order link opens core's guest order page inside Campus's header and footer. A cart that needs an account (such as a course) shows the notice instead of Place order.
 - **Returns** (Shopclass 7.2+, when the shop sets return days): the order card shows "Ask to return", the return status and the return window. Core draws the form and the status block; Campus places and styles them.
 
 ## Right-to-left

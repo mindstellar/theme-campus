@@ -25,20 +25,6 @@ osc_add_route('campus-checkout', '^checkout/?(?:\?.*)?$', 'checkout', $campus_ch
 osc_add_route('campus-order', '^orders/(\d+)/?(?:\?.*)?$', 'orders/{id}', $campus_order_file, false, 'orders', 'orders', 'Order');
 
 /**
- * Whether a visitor with no account may check out: the site document says so and core has the guest
- * helpers. An older core, or a shop with the setting off, keeps the sign-in page.
- */
-function campus_guest_checkout(): bool
-{
-    if (!function_exists('osc_billing_guest_account_offer') || !function_exists('osc_core_url')) {
-        return false;
-    }
-    $site = campus_api('');
-
-    return (($site['data'] ?? $site)['guest_checkout'] ?? false) === true;
-}
-
-/**
  * Address of the checkout page.
  */
 function campus_checkout_url(): string
@@ -81,8 +67,6 @@ if (class_exists('mindstellar\\billing\\event\\OrderReturnUrlResolving')) {
 
 if (!OC_ADMIN) {
     osc_add_hook('header', 'campus_enqueue_cart', 6);
-    // After core adds Your orders.
-    osc_add_filter('user_menu_filter', 'campus_orders_entry', 30);
 }
 
 /**

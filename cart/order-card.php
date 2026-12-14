@@ -109,8 +109,7 @@ if (!function_exists('campus_order_card')) {
      *
      * @param array<string,mixed> $order  an API order
      * @param array<string,mixed> $extras from campus_order_extras()
-     * @param array<string,mixed> $opts   `link` (bool) makes the number a link to the order page;
-     *                                     `key` is a guest's order key, kept on the Ask to return link
+     * @param array<string,mixed> $opts   `link` (bool) makes the number a link to the order page
      */
     function campus_order_card(array $order, array $extras, array $opts = []): string
     {
@@ -194,7 +193,7 @@ if (!function_exists('campus_order_card')) {
         $retLink   = '';
         if ($retCanAsk) {
             $retLink = (string) osc_route_url('campus-order', ['id' => $id]);
-            $retLink .= (str_contains($retLink, '?') ? '&' : '?') . (!empty($opts['key']) ? 'key=' . rawurlencode((string) $opts['key']) . '&' : '') . 'return=1#osc-return';
+            $retLink .= (str_contains($retLink, '?') ? '&' : '?') . 'return=1#osc-return';
         }
         $retNote = $retOn && !$list && $retState === 'refunded' ? (string) ($retLast['refund']['number'] ?? '') : '';
         if ($retNote !== '') {
@@ -365,19 +364,46 @@ if (!function_exists('campus_order_card')) {
     }
 
     /**
-     * The words the orders script shows.
+     * Words for core's pay and cancel script, as data-t-* on the [data-orders] box.
+     */
+    function campus_orders_attrs(): string
+    {
+        $words = [
+            'cancelled' => __('Cancelled', 'campus'),
+            'cancel-ok' => __('Order cancelled', 'campus'),
+            'cancel-no' => __('We could not cancel this order. It may have been paid already.', 'campus'),
+            'pay-no'    => __('We could not start the payment. Try again in a moment.', 'campus'),
+        ];
+        $out   = '';
+        foreach ($words as $name => $word) {
+            $out .= ' data-t-' . $name . '="' . osc_esc_html($word) . '"';
+        }
+
+        return $out;
+    }
+
+    /**
+     * The order scripts: core's pay and cancel, then Campus's Buy again.
+     */
+    function campus_orders_scripts(): void
+    {
+        osc_enqueue_script('osc-order-actions');
+        ?>
+<script type="application/json" id="campus-orders-i18n"><?php echo json_encode(campus_orders_i18n(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE); ?></script>
+<script src="<?php echo osc_esc_html(campus_asset('js/campus-orders.js')); ?>" defer></script>
+        <?php
+    }
+
+    /**
+     * The words Buy again shows.
      *
      * @return array<string,string>
      */
     function campus_orders_i18n(): array
     {
         return [
-            'cancelled' => __('Cancelled', 'campus'),
-            'cancel_ok' => __('Order cancelled', 'campus'),
-            'cancel_no' => __('We could not cancel this order. It may have been paid already.', 'campus'),
-            'again_ok'  => __('Items added to your cart', 'campus'),
-            'again_no'  => __('Those items are no longer available', 'campus'),
-            'pay_no'    => __('We could not start the payment. Try again in a moment.', 'campus'),
+            'again_ok' => __('Items added to your cart', 'campus'),
+            'again_no' => __('Those items are no longer available', 'campus'),
         ];
     }
 }

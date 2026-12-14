@@ -5,7 +5,7 @@
 ### New
 - Campus styles the teacher lesson and quiz editors, review notices and live edit confirmations.
 - Styles for the LMS teacher area: Teaching, Courses I teach, course details and lessons order, with a Teaching group in the account menu.
-- Guest checkout and a guest order page, on Shopclass 7.2 and later. A cart with a course asks the guest to sign in.
+- Guest checkout on Shopclass 7.2 and later, using core's guest fields and order page in Campus's look.
 - Ask to return on the order card, with the return's status and window, on Shopclass 7.2 and later.
 
 ### Changed

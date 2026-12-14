@@ -515,3 +515,31 @@ body:has(.oe-messenger) .foot { display: none; }
 @media (max-width: 60rem) {
   .oe-account-nav-toggle { display: flex; }
 }
+
+/* Core's guest order page, in Campus's header and footer. */
+:root:root:root .oe-guest {
+  --oe-ink: var(--ink); --oe-ink-muted: var(--ink-muted); --oe-rule: var(--rule);
+  --oe-bench: var(--surface); --oe-bench-warm: var(--surface-2); --oe-bench-sunk: var(--surface-2);
+  --oe-teal: var(--brand); --oe-teal-deep: var(--brand-hover); --oe-on-teal: var(--on-brand);
+  --oe-danger: var(--danger); --oe-success: var(--success); --oe-warning: var(--warn-ink);
+  --oe-success-tint: var(--success-tint); --oe-warning-tint: var(--warn-tint); --oe-danger-tint: var(--danger-tint); --oe-info-tint: var(--brand-tint);
+  color: var(--ink);
+}
+@layer core-pages {
+  .oe-page .oe-thanks { display: flex; gap: 10px; align-items: center; margin: 0 0 8px; padding: 12px 16px; border-radius: var(--radius-sm); font-weight: 700; background: var(--success-tint); color: var(--success); }
+  .oe-page .oe-sent { margin: 0 0 20px; color: var(--ink-muted); font-size: .9375rem; overflow-wrap: anywhere; }
+  .oe-page .oe-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0 0 16px; }
+  .oe-page .oe-facts dt { color: var(--ink-muted); font-size: .8125rem; }
+  .oe-page .oe-facts dd { margin: 0; font-weight: 600; }
+  .oe-page .oe-addr { margin: 16px 0 0; font-size: .9375rem; overflow-wrap: anywhere; }
+  .oe-page .oe-addr b { display: block; font-size: .8125rem; color: var(--ink-muted); font-weight: 500; }
+  .oe-page .oe-guest .oe-table tfoot td { font-weight: 600; border-block-end: 0; }
+  .oe-page .oe-guest .oe-panel h2 { margin: 0 0 6px; }
+  .oe-page .oe-guest .oe-panel p { margin: 0 0 12px; max-inline-size: 60ch; }
+  .oe-page .oe-guest .oe-panel .oe-addr { margin: 16px 0 0; }
+  .oe-page .oe-guest .oe-inline-form { display: contents; }
+  .oe-page .oe-private { color: var(--ink-muted); font-size: .875rem; margin: 0; }
+  @media (max-width: 600px) {
+    .oe-page .oe-guest .oe-panel { padding: 16px; }
+  }
+}
