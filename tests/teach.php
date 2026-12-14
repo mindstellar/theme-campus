@@ -121,7 +121,7 @@ $checks = [
 ];
 
 $GLOBALS['is_teacher'] = true;
-foreach (['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz', 'lms-teach-students'] as $route) {
+foreach (['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz', 'lms-teach-students', 'lms-teach-earnings'] as $route) {
     $checks["$route: account and teacher styles"] = sheet($route);
     $out = page($route);
     $checks["$route: account layout"] = str_contains($out, 'class="acct"') && str_contains($out, 'class="acct-main"') && str_contains($out, '<div class="lms-t">PAGE</div>')
@@ -136,6 +136,8 @@ $menu = campus_teach_menu_icons([
     ['name' => 'Students', 'class' => 'opt_lms_teach_students', 'icon' => 'graduation', 'url' => '/s'],
 ]);
 $checks['the Students entry gets its own icon, the others keep theirs'] = $menu[1]['icon'] === 'user' && $menu[1]['url'] === '/s' && $menu[0]['icon'] === 'graduation';
+$menu = campus_teach_menu_icons([['name' => 'Earnings', 'class' => 'opt_lms_teach_earnings', 'icon' => 'graduation', 'url' => '/e']]);
+$checks['the Earnings entry gets the receipt icon'] = $menu[0]['icon'] === 'receipt' && $menu[0]['url'] === '/e';
 $checks['a menu that is not a list passes through'] = campus_teach_menu_icons('x') === 'x';
 $checks['other route keeps core layout'] = str_contains(page('campus-order'), '[core-fallback]');
 

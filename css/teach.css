@@ -273,6 +273,22 @@
 .lms-t .lms-t-picked li + li { margin-block-start: 4px; }
 .lms-t .lms-t-files-card .lms-t-hint { color: var(--ink-muted); display: block; font-size: .8125rem; margin-block-start: 8px; }
 
+/* ---------- earnings ---------- */
+.lms-t-earn .lms-t-hide { block-size: 1px; clip-path: inset(50%); inline-size: 1px; overflow: hidden; position: absolute; }
+.lms-t-earn .lms-t-head .lms-t-toolbar { margin: 0; }
+.lms-t-earn .lms-t-stat.neg dd { color: var(--warn-ink); }
+.lms-t-earn .lms-t-stat.neg { background: var(--warn-tint); border-color: transparent; }
+.lms-t-earn .lms-t-rate-line { margin: 0 0 28px; }
+.lms-t-earn .lms-t-table .num { font-variant-numeric: tabular-nums; text-align: end; }
+.lms-t-earn .lms-t-table th.num { text-align: end; }
+.lms-t-earn .lms-t-table tfoot td { background: var(--surface-2); border-block-start: 1px solid var(--rule); font-weight: 800; }
+.lms-t-earn .lms-t-table tr.is-minus td { color: var(--warn-ink); }
+.lms-t-earn .lms-t-small { font-size: .8125rem; margin-block-start: 10px; }
+
+@media (max-width: 720px) {
+  .lms-t-earn .lms-t-table td.num { text-align: end; }
+  .lms-t-earn .lms-t-table tfoot tr { background: var(--surface-2); }
+}
 @media (max-width: 720px) {
   .lms-t .lms-t-table, .lms-t .lms-t-table tbody, .lms-t .lms-t-table tr, .lms-t .lms-t-table td { display: block; }
   .lms-t .lms-t-table thead { block-size: 1px; clip-path: inset(50%); inline-size: 1px; overflow: hidden; position: absolute; }

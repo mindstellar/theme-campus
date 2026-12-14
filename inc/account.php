@@ -15,7 +15,7 @@ if (!defined('ABS_PATH')) {
 }
 
 /** The LMS teacher pages. */
-const CAMPUS_TEACH_ROUTES = ['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz', 'lms-teach-students'];
+const CAMPUS_TEACH_ROUTES = ['lms-teach', 'lms-teach-courses', 'lms-teach-course', 'lms-teach-outline', 'lms-teach-lesson', 'lms-teach-quiz', 'lms-teach-students', 'lms-teach-earnings'];
 
 /** True on one of the LMS teacher pages. */
 function campus_is_teach_route(): bool
@@ -44,7 +44,7 @@ function campus_enqueue_teach_styles(): void
 }
 
 /**
- * The user_menu_filter filter: the Students entry takes the people icon instead of the Teaching group's cap.
+ * The user_menu_filter filter: Students takes the people icon and Earnings the receipt icon instead of the Teaching group's cap.
  *
  * @param mixed $items
  *
@@ -56,8 +56,12 @@ function campus_teach_menu_icons($items)
         return $items;
     }
     foreach ($items as $i => $item) {
-        if (is_array($item) && ($item['class'] ?? '') === 'opt_lms_teach_students') {
-            $items[$i]['icon'] = 'user';
+        if (!is_array($item)) {
+            continue;
+        }
+        $icon = ['opt_lms_teach_students' => 'user', 'opt_lms_teach_earnings' => 'receipt'][$item['class'] ?? ''] ?? '';
+        if ($icon !== '') {
+            $items[$i]['icon'] = $icon;
         }
     }
 
