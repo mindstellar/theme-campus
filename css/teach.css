@@ -290,7 +290,7 @@
   .lms-t-earn .lms-t-table tfoot tr { background: var(--surface-2); }
 }
 @media (max-width: 720px) {
-  .lms-t .lms-t-table, .lms-t .lms-t-table tbody, .lms-t .lms-t-table tr, .lms-t .lms-t-table td { display: block; }
+  .lms-t .lms-t-table, .lms-t .lms-t-table tbody, .lms-t .lms-t-table tfoot, .lms-t .lms-t-table tr, .lms-t .lms-t-table td { display: block; }
   .lms-t .lms-t-table thead { block-size: 1px; clip-path: inset(50%); inline-size: 1px; overflow: hidden; position: absolute; }
   .lms-t .lms-t-table tr { border-block-end: 1px solid var(--rule); padding: 10px 14px; }
   .lms-t .lms-t-table tr:last-child { border-block-end: 0; }
