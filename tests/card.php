@@ -31,6 +31,10 @@ function campus_price(?array $price): string
 {
     return '<span class="num">' . ($price['formatted'] ?? '') . '</span>';
 }
+function osc_base_url(bool $with = false): string
+{
+    return 'http://shop.test/';
+}
 require_once CAMPUS_DIR . '/inc/course.php';
 require_once CAMPUS_DIR . '/common/card.php';
 
@@ -51,6 +55,11 @@ $short  = campus_card($lms(['is_course' => true, 'lessons' => 1, 'seconds' => 0]
 $blank  = campus_card($lms(['is_course' => true, 'teacher' => '  ', 'lessons' => 0, 'seconds' => 600]));
 $odd    = campus_card($lms(['is_course' => true, 'teacher' => ['x'], 'lessons' => '<i>9</i>', 'seconds' => '60']));
 $notOne = campus_card($lms(['is_course' => false, 'teacher' => 'Ghost', 'lessons' => 5]));
+$mine   = ['is_course' => true, 'teacher' => 'Ana <b>López</b>', 'teacher_url' => 'http://shop.test/learn/teacher/ana', 'lessons' => 20, 'seconds' => 21600];
+$split  = campus_card($lms($mine) + $rated + ['price' => ['amount' => '39', 'formatted' => '€39']]);
+$away   = campus_card($lms(['teacher_url' => 'https://evil.test/learn/teacher/ana'] + $mine));
+$noName = campus_card($lms(['teacher' => ''] + $mine));
+$nested = static fn (string $html): bool => preg_match('~<a\b[^>]*>(?:(?!</a>).)*<a\b~s', $html) === 1;
 /** How many whole stars and half stars a rating lights. */
 function campus_lit(float $rating): array
 {
@@ -83,6 +92,12 @@ $checks = [
     'no photo prints the placeholder'             => str_contains($bare, 'card-none') && !str_contains($bare, '<img'),
     'a photo prints no placeholder'               => !str_contains($photo, 'card-none') && str_contains($photo, '<img'),
     'the photo offers thumbnail and preview'      => str_contains($photo, '/p/m_thumbnail.jpg 240w, /p/m_preview.jpg 800w'),
+    'a teacher course card has two separate links' => str_starts_with($split, '<article class="card card-split">') && substr_count($split, '<a ') === 2 && substr_count($split, '</a>') === 2 && !$nested($split),
+    'the title link goes to the course, the name to the teacher page' => str_contains($split, '<h3><a href="/excel">Excel</a></h3>') && str_contains($split, 'Taught by <a href="http://shop.test/learn/teacher/ana">Ana &lt;b&gt;López&lt;/b&gt;</a>') && !str_contains($split, '<b>López'),
+    'a teacher course card keeps rating, lessons and price' => str_contains($split, 'class="rating"') && str_contains($split, '<span class="meta">20 lessons · 6 h</span>') && str_contains($split, '€39'),
+    'a teacher link on another site is not followed' => str_starts_with($away, '<a class="card"') && !str_contains($away, 'evil.test') && str_contains($away, '<span class="by">'),
+    'a teacher link without a name makes no split card' => str_starts_with($noName, '<a class="card"'),
+    'an admin course card is one link as before' => str_starts_with($course, '<a class="card" href="/excel"') && substr_count($course, '<a ') === 1 && !$nested($course),
     'the whole card is one link to the course'    => str_starts_with($paid, '<a class="card" href="/excel"') && substr_count($paid, '<a ') === 1,
 ];
 $failed = 0;

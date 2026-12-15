@@ -77,6 +77,8 @@
 .teacher-block h3 { font-size: 1.35rem; overflow-wrap: anywhere; }
 .teacher-block .role { color: var(--ink-muted); margin-block-start: 2px; }
 .teacher-block .prose { margin-block-start: 10px; }
+.teacher-block .tp-link { align-items: center; color: var(--brand-ink); display: inline-flex; font-weight: 700; gap: 6px; margin-block-start: 12px; text-decoration: none; }
+.teacher-block .tp-link:hover { text-decoration: underline; text-underline-offset: .15em; }
 
 @media (max-width: 720px) {
   .learn-box { padding: 18px; }

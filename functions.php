@@ -62,6 +62,7 @@ if (!OC_ADMIN) {
     osc_add_filter('scripts_defer', static fn () => true);
     osc_add_hook('header', 'campus_enqueue_base', 5);
 }
+osc_add_filter('user_menu_filter', 'campus_teach_menu_icons', 20);
 
 /**
  * Versioned URL of a theme file: the active child's copy when it has one, else Campus's.

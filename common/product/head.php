@@ -65,9 +65,9 @@ if (!function_exists('campus_product_month')) {
 // Needs $campus_listing, $campus_title, $campus_trail and $campus_ratingline from item.php.
 $campus_blurb   = (string) ($campus_listing['description'] ?? '');
 $campus_summary = campus_product_summary(function_exists('osc_sanitize_html') ? (string) osc_sanitize_html($campus_blurb) : $campus_blurb);
-// The course's teacher leads to the block lower on the page; without one the seller's name stands in.
+// The course's teacher leads to their page when they have one, else to the block lower on the page; without one the seller's name stands in.
 $campus_teacher     = campus_course_teacher($campus_lms);
-$campus_teacher_url = $campus_teacher !== '' ? '#teacher' : '';
+$campus_teacher_url = $campus_teacher !== '' ? (campus_course_teacher_url($campus_lms) ?: '#teacher') : '';
 if ($campus_teacher === '') {
     $campus_seller      = is_array($campus_listing['seller'] ?? null) ? $campus_listing['seller'] : [];
     $campus_teacher     = trim((string) ($campus_seller['name'] ?? ''));
@@ -95,7 +95,7 @@ $campus_updated = campus_product_month((string) ($campus_listing['updated_at'] ?
             <span class="students"><?php echo campus_icon('user', true); ?><?php echo osc_esc_html(sprintf(/* translators: %s: a number such as 1,480 */ _n('%s student', '%s students', $campus_students, 'campus'), campus_count($campus_students))); ?></span>
         <?php } ?>
         <?php if ($campus_teacher !== '') { ?>
-            <span class="by"><?php _e('Taught by', 'campus'); ?> <?php echo $campus_teacher_url !== '' ? '<a href="' . osc_esc_html($campus_teacher_url) . '">' . osc_esc_html($campus_teacher) . '</a>' : '<b>' . osc_esc_html($campus_teacher) . '</b>'; ?></span>
+            <span class="by"><?php echo sprintf(osc_esc_html(/* translators: %s: the teacher's name */ __('Taught by %s', 'campus')), $campus_teacher_url !== '' ? '<a href="' . osc_esc_html($campus_teacher_url) . '">' . osc_esc_html($campus_teacher) . '</a>' : '<b>' . osc_esc_html($campus_teacher) . '</b>'); ?></span>
         <?php } ?>
         <?php if ($campus_updated !== '') { ?>
             <span><?php echo osc_esc_html(sprintf(__('Updated %s', 'campus'), $campus_updated)); ?></span>

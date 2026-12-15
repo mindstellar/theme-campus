@@ -12,7 +12,7 @@ msgstr ""
 msgid "(%d)"
 msgstr ""
 
-#: inc/course.php:65
+#: inc/course.php:85
 msgid "%1$d h %2$d min"
 msgstr ""
 
@@ -26,22 +26,22 @@ msgid_plural "%d courses"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/course.php:65
+#: inc/course.php:85
 msgid "%d h"
 msgstr ""
 
-#: inc/course.php:108
-#: inc/course.php:131
+#: inc/course.php:128
+#: inc/course.php:151
 msgid "%d lesson"
 msgid_plural "%d lessons"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/course.php:61
+#: inc/course.php:81
 msgid "%d min"
 msgstr ""
 
-#: inc/course.php:139
+#: inc/course.php:159
 msgid "%d practice file"
 msgid_plural "%d practice files"
 msgstr[0] ""
@@ -53,7 +53,7 @@ msgid_plural "%d ratings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/course.php:142
+#: inc/course.php:162
 msgid "%d short quiz"
 msgid_plural "%d short quizzes"
 msgstr[0] ""
@@ -70,7 +70,7 @@ msgstr[1] ""
 msgid "%s has not published a course yet. Check back soon."
 msgstr ""
 
-#: inc/course.php:135
+#: inc/course.php:155
 msgid "%s of video and reading"
 msgstr ""
 
@@ -97,7 +97,7 @@ msgstr ""
 msgid "A grid of the courses you want seen first."
 msgstr ""
 
-#: functions.php:582
+#: functions.php:583
 msgid "A short line about the school, under the logo."
 msgstr ""
 
@@ -164,7 +164,7 @@ msgstr ""
 msgid "All your orders"
 msgstr ""
 
-#: functions.php:577
+#: functions.php:578
 msgid "Announcement bar"
 msgstr ""
 
@@ -198,7 +198,7 @@ msgstr ""
 msgid "Back to the shop"
 msgstr ""
 
-#: functions.php:537
+#: functions.php:538
 msgid "Below the footer links."
 msgstr ""
 
@@ -220,7 +220,7 @@ msgstr ""
 msgid "Buy now"
 msgstr ""
 
-#: functions.php:557
+#: functions.php:558
 msgid "Campus"
 msgstr ""
 
@@ -237,7 +237,7 @@ msgstr ""
 msgid "Cart"
 msgstr ""
 
-#: inc/course.php:145
+#: inc/course.php:165
 msgid "Certificate when you finish"
 msgstr ""
 
@@ -270,7 +270,7 @@ msgstr ""
 #: common/footer.php:70
 #: common/header.php:53
 #: common/menu.php:18
-#: functions.php:562
+#: functions.php:563
 msgid "Colour scheme"
 msgstr ""
 
@@ -347,7 +347,7 @@ msgid "Credit note %1$s, %2$s"
 msgstr ""
 
 #: common/menu.php:21
-#: functions.php:566
+#: functions.php:567
 msgid "Dark"
 msgstr ""
 
@@ -422,21 +422,21 @@ msgstr ""
 msgid "File"
 msgstr ""
 
-#: functions.php:564
+#: functions.php:565
 msgid "Follow the visitor's device"
 msgstr ""
 
-#: functions.php:536
-#: functions.php:581
+#: functions.php:537
+#: functions.php:582
 msgid "Footer"
 msgstr ""
 
-#: functions.php:582
+#: functions.php:583
 msgid "Footer note"
 msgstr ""
 
 #: cart/checkout.php:71
-#: common/card.php:67
+#: common/card.php:73
 #: common/filters.php:18
 #: common/product/buy.php:189
 #: common/product/buy.php:199
@@ -449,7 +449,7 @@ msgstr ""
 msgid "Full name"
 msgstr ""
 
-#: functions.php:621
+#: functions.php:622
 msgid "Full width"
 msgstr ""
 
@@ -484,7 +484,7 @@ msgstr ""
 msgid "Home page"
 msgstr ""
 
-#: functions.php:540
+#: functions.php:541
 msgid "Home page sections"
 msgstr ""
 
@@ -532,7 +532,7 @@ msgid "Less"
 msgstr ""
 
 #: common/menu.php:20
-#: functions.php:565
+#: functions.php:566
 msgid "Light"
 msgstr ""
 
@@ -541,15 +541,15 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: functions.php:571
+#: functions.php:572
 msgid "Logo"
 msgstr ""
 
-#: functions.php:573
+#: functions.php:574
 msgid "Logo on dark"
 msgstr ""
 
-#: functions.php:559
+#: functions.php:560
 msgid "Look"
 msgstr ""
 
@@ -619,7 +619,7 @@ msgstr ""
 msgid "Older orders"
 msgstr ""
 
-#: functions.php:578
+#: functions.php:579
 msgid "One short line above the header. Leave empty to hide the bar."
 msgstr ""
 
@@ -645,7 +645,7 @@ msgstr ""
 msgid "Open the admin"
 msgstr ""
 
-#: functions.php:573
+#: functions.php:574
 msgid "Optional. Used when the dark scheme is on."
 msgstr ""
 
@@ -843,6 +843,10 @@ msgstr ""
 msgid "See all courses"
 msgstr ""
 
+#: common/product/teacher.php:50
+msgid "See all of %s’s courses"
+msgstr ""
+
 #: common/menu.php:16
 msgid "See all results for “%s”"
 msgstr ""
@@ -873,7 +877,7 @@ msgstr ""
 msgid "Show popular topics under the search"
 msgstr ""
 
-#: functions.php:571
+#: functions.php:572
 msgid "Shown in the header and footer. Without it the school name is used."
 msgstr ""
 
@@ -962,8 +966,9 @@ msgstr ""
 msgid "Taking you to payment…"
 msgstr ""
 
+#: common/card.php:59
 #: common/product/head.php:98
-msgid "Taught by"
+msgid "Taught by %s"
 msgstr ""
 
 #: cart/checkout.php:105
@@ -1049,7 +1054,7 @@ msgstr ""
 msgid "The newest courses"
 msgstr ""
 
-#: functions.php:622
+#: functions.php:623
 msgid "The page uses the whole width of the content area."
 msgstr ""
 
@@ -1057,7 +1062,7 @@ msgstr ""
 msgid "The price of %1$s changed from %2$s to %3$s."
 msgstr ""
 
-#: functions.php:541
+#: functions.php:542
 msgid "The sections of the home page, top to bottom."
 msgstr ""
 
@@ -1138,7 +1143,7 @@ msgstr ""
 msgid "Updated %s"
 msgstr ""
 
-#: functions.php:568
+#: functions.php:569
 msgid "Visitors can still switch it with the button in the header."
 msgstr ""
 
@@ -1290,6 +1295,6 @@ msgstr ""
 msgid "Your review"
 msgstr ""
 
-#: common/product/teacher.php:26
+#: common/product/teacher.php:36
 msgid "Your teacher"
 msgstr ""

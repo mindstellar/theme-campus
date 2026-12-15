@@ -3,8 +3,12 @@
 ## 1.0.0-beta4
 
 ### New
+- Styles for the LMS Earnings page, with a receipt icon in the account menu (needs LMS with teacher earnings).
 - Campus styles the teacher lesson and quiz editors, review notices and live edit confirmations.
 - Styles for the LMS teacher area: Teaching, Courses I teach, course details and lessons order, with a Teaching group in the account menu.
+- Styles for the LMS Students page, a student's progress, lesson files and the headline card on Teaching.
+- Public teacher page at `learn/teacher/{username}`, styled as a band with the teacher's courses.
+- A course card with a teacher page has two links: the title and the teacher. The product page's "Taught by" and "Your teacher" link to the teacher page, with the teacher's headline, text and photo.
 - Guest checkout on Shopclass 7.2 and later, using core's guest fields and order page in Campus's look.
 - Ask to return on the order card, with the return's status and window, on Shopclass 7.2 and later.
 
