@@ -336,6 +336,7 @@ $checks = [
     'a product without variants prints no picker' => !str_contains($paid, 'data-option='),
     'no variant at all disables the buttons'      => preg_match_all('/<button[^>]*data-add(?![\w-])[^>]*>/', $nonePage, $m3) > 0 && !array_filter($m3[0], static fn ($b) => !str_contains($b, 'disabled')),
     'related courses are listed'                  => str_contains($paid, 'Other course'),
+    'only course purchases limit quantity'        => str_contains($lmsPaid, 'data-single-seat') && !str_contains($paid, 'data-single-seat'),
     'a paid course keeps Add to cart and Buy now' => str_contains($lmsPaid, 'data-buy-now') && str_contains($lmsPaid, 'Access starts as soon as your payment'),
     'a free course, signed in: Enrol for free'    => str_contains($lmsFree, 'Enrol for free') && !str_contains($lmsFree, 'data-add') && !str_contains($lmsFree, 'data-buy-now'),
     'the enrol form is a POST'                    => preg_match('/<form class="enrol-form" method="post"/', $lmsFree) === 1 && str_contains($lmsFree, 'name="course" value="7"'),

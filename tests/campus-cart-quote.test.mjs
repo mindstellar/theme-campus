@@ -85,4 +85,18 @@ const quotes = (calls) => calls.filter((c) => c.url.includes('cart/quote'));
   const { cart } = boot({ user: '', store });
   assert.deepEqual(Array.from(cart.lines()), [], 'signing out clears the cart');
 }
+{
+  const { cart, store } = boot();
+  const seat = { open: false, single: true };
+  cart.add(5, 1, seat);
+  cart.add(5, 1, seat);
+  assert.equal(cart.lines()[0].q, 1, 'Buy now after Add to cart keeps one seat');
+  const next = boot({ store }).cart;
+  next.set(5, 3);
+  assert.equal(next.lines()[0].q, 1, 'the drawer keeps one seat after navigation');
+  next.add(6, 1, { open: false });
+  next.add(6, 1, { open: false });
+  assert.equal(next.lines()[0].q, 2, 'ordinary products can still be bought twice');
+}
+
 console.log('campus-cart-quote ok');

@@ -118,13 +118,13 @@
     if (!addBtn && !nowBtn) return;
     if (!cur || !cur.in_stock) return;
     if (!window.campusCart) { toast(text.failed || ''); return; }
+    if (!window.campusCart.add(cur.id, 1, { open: !nowBtn, single: box.hasAttribute('data-single-seat') })) return;
     if (nowBtn) {
-      if (!window.campusCart.add(cur.id, 1, { open: false })) return;
       var drawer = document.querySelector('[data-cart-drawer]');
       location.href = (drawer && drawer.dataset.checkout) || box.dataset.checkout || '/';
       return;
     }
-    if (window.campusCart.add(cur.id, 1)) added(addBtn);
+    added(addBtn);
   });
 
   /* The phone bar shows once the buy box has scrolled out of view. */

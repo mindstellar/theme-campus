@@ -40,7 +40,7 @@
       var q = toInt(l.q);
       if (v > 0 && q > 0 && !seen[v]) {
         seen[v] = true;
-        out.push({ v: v, q: Math.min(MAXQTY, q) });
+        out.push(l.single === true ? { v: v, q: 1, single: true } : { v: v, q: Math.min(MAXQTY, q) });
       }
     });
     return out;
@@ -63,7 +63,7 @@
     return mem;
   }
 
-  function lines() { return (mem || load()).map(function (l) { return { v: l.v, q: l.q }; }); }
+  function lines() { return (mem || load()).map(function (l) { return Object.assign({}, l); }); }
 
   function save(list) {
     mem = clean(list);
@@ -229,6 +229,9 @@
       var base = readBase();
       var local = lines();
       var merged = base !== null && same(local, base.lines) ? got.lines : merge(got.lines, local, base ? base.lines : null);
+      /* The account cart carries only variant and quantity. Keep seat limits seen on this device. */
+      var seats = new Set(local.filter(function (l) { return l.single; }).map(function (l) { return l.v; }));
+      merged = merged.map(function (l) { return seats.has(l.v) ? { v: l.v, q: 1, single: true } : l; });
       applied(merged);
       write(UKEY, user);
       if (same(merged, got.lines)) {
@@ -552,7 +555,7 @@
 
     if (soldOut) {
       mid.appendChild(el('div', 'v sold', T.sold));
-    } else {
+    } else if (!local.single) {
       var qty = el('div', 'qty');
       qty.setAttribute('role', 'group');
       qty.appendChild(stepButton('data-dec', T.less, 'minus'));
@@ -758,9 +761,13 @@
     if (!(v > 0)) return false;
     var list = lines();
     var hit = list.filter(function (l) { return l.v === v; })[0];
-    if (hit) hit.q = Math.min(MAXQTY, hit.q + q);
-    else if (list.length >= MAXLINES) { toast(T.failed); return false; }
-    else list.unshift({ v: v, q: Math.min(MAXQTY, q) });
+    if (!hit) {
+      if (list.length >= MAXLINES) { toast(T.failed); return false; }
+      hit = { v: v, q: 0 };
+      list.unshift(hit);
+    }
+    if (opts && opts.single) hit.single = true;
+    hit.q += q;
     save(list);
     fresh = v;
     bump();
@@ -774,7 +781,7 @@
     var v = toInt(variant);
     var q = toInt(qty);
     if (q <= 0) return remove(v);
-    save(lines().map(function (l) { return l.v === v ? { v: v, q: Math.min(MAXQTY, q) } : l; }));
+    save(lines().map(function (l) { return l.v === v && !l.single ? { v: v, q: q } : l; }));
     changed(true);
     return true;
   }

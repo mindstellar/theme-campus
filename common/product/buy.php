@@ -62,6 +62,7 @@ if ($campus_note === '') {
 <div class="buybox-wrap">
     <aside class="buybox" aria-label="<?php echo osc_esc_html(__('Enrol', 'campus')); ?>" data-buybox data-listing="<?php echo (int) ($campus_listing['id'] ?? 0); ?>"<?php
     if ($campus_mode === 'cart') {
+        echo $campus_lms !== null ? ' data-single-seat' : '';
         echo ' data-checkout="' . osc_esc_html($campus_checkout) . '" data-i18n="' . osc_esc_html((string) json_encode($campus_i18n, $campus_jsonf)) . '"';
         echo $campus_state['rows'] !== [] ? ' data-variants="' . osc_esc_html((string) json_encode($campus_state['rows'], $campus_jsonf)) . '"' : '';
     }
