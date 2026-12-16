@@ -12,12 +12,12 @@
 Theme Name: Campus
 Theme URI: https://github.com/mindstellar/theme-campus
 Description: Campus, the Shopclass theme for online courses. A clean course catalogue, a clear buy box and a focused lesson view. Works with the LMS plugin.
-Version: 1.0.0-beta3
+Version: 1.0.0-beta4
 Author: Mindstellar
 Author URI: https://mindstellar.com
 Widgets: footer
 Theme update URI: campus
-Requires Shopclass: 7.2.0
+Requires Shopclass: 7.2.0.beta2
 Requires PHP: 8.2
 Modes: shop
 */

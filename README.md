@@ -6,7 +6,7 @@ A Shopclass theme for selling online courses. Clean page, a dark green band for 
 
 ## Requirements
 
-- Shopclass 7.2.0 or later, in shop mode
+- Shopclass 7.2.0.beta2 or later, in shop mode
 - PHP 8.2 or later
 - Recommended plugins: `lms` 1.0.0-beta3 or later, `digital-goods` 2.5.0 or later
 

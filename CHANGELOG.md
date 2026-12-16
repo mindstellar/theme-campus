@@ -2,20 +2,29 @@
 
 ## 1.0.0-beta4
 
-### New
-- Styles for the LMS Earnings page, with a receipt icon in the account menu (needs LMS with teacher earnings).
-- Campus styles the teacher lesson and quiz editors, review notices and live edit confirmations.
-- Styles for the LMS teacher area: Teaching, Courses I teach, course details and lessons order, with a Teaching group in the account menu.
-- Styles for the LMS Students page, a student's progress, lesson files and the headline card on Teaching.
-- Public teacher page at `learn/teacher/{username}`, styled as a band with the teacher's courses.
-- A course card with a teacher page has two links: the title and the teacher. The product page's "Taught by" and "Your teacher" link to the teacher page, with the teacher's headline, text and photo.
-- Guest checkout on Shopclass 7.2 and later, using core's guest fields and order page in Campus's look.
-- Ask to return on the order card, with the return's status and window, on Shopclass 7.2 and later.
-
 ### Changed
-- Needs Shopclass 7.2 or later.
-- Account pages print core's grouped account menu, styled by Campus; the theme's tab list is gone.
-- Recommends LMS 1.0.0-beta3 or later.
+- Links and forms keep the visitor's language on Shopclass 7.3 and later.
+- Requires Shopclass 7.2.0.beta2 and recommends LMS 1.0.0-beta3 or later.
+- Account pages share the grouped menu, with a Menu row on phones.
+- Role requests open across the full row and hide the Ask button while open.
+- Teacher names and the words “Taught by” translate together.
+- Formatted course descriptions keep the spacing between paragraphs and lists.
+
+### New
+- Teachers can manage courses and arrange lessons from the Teaching menu.
+- Lesson and quiz editors show review notices and ask before changing a live course.
+- Teachers can attach lesson files and see each student's progress.
+- Course cards and course pages link to the teacher's photo, profile and courses.
+- Teachers can open Earnings from the account menu.
+- Guests can check out and open their order by link. Courses require sign-in.
+- Order cards show the return window, request button and status.
+
+### Fixed
+- Course forms fit beside the account menu.
+- Lesson and quiz buttons stay together on phones.
+- Earnings totals line up with course cards on phones.
+- Guest order pages show one check mark per account benefit.
+- Pay and cancel actions use the shop's order controls.
 
 ## 1.0.0-beta3
 
