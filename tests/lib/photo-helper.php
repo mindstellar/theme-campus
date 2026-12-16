@@ -21,6 +21,8 @@ if ($from === false || $to === false) {
     fwrite(STDERR, "core has no osc_resource_image(); set SHOPCLASS_CORE\n");
     exit(1);
 }
+// The helpers size REST photos with core's PhotoSizes class.
+require_once $core . '/oc-includes/vendor/autoload.php';
 // Cut at the docblock that starts the next function.
 $body = substr($src, $from, $to - $from);
 $body = substr($body, 0, (int) strrpos($body, '/**'));
