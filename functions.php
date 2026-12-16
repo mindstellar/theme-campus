@@ -443,15 +443,16 @@ function campus_logo(): string
 {
     $site = (string) osc_page_title();
     $home = osc_esc_html(campus_home_url());
+    $label = osc_esc_html($site);
     $img  = campus_image_url('logo');
     if ($img === '') {
         $mark = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M5 24 12.5 12l4.5 7 3-4.5L27 24Z" fill="var(--on-brand)"/><circle cx="22.5" cy="9.5" r="3.2" fill="var(--mark)"/></svg>';
 
-        return '<a class="logo" href="' . $home . '">' . $mark . '<span>' . osc_esc_html($site) . '</span></a>';
+        return '<a class="logo" href="' . $home . '" aria-label="' . $label . '">' . $mark . '<span>' . $label . '</span></a>';
     }
     $dark = campus_image_url('logo_dark');
-    $html = '<a class="logo' . ($dark !== '' ? ' has-dark' : '') . '" href="' . $home . '">'
-        . '<img class="logo-light" src="' . osc_esc_html($img) . '" height="32" alt="' . osc_esc_html($site) . '">';
+    $html = '<a class="logo' . ($dark !== '' ? ' has-dark' : '') . '" href="' . $home . '" aria-label="' . $label . '">'
+        . '<img class="logo-light" src="' . osc_esc_html($img) . '" height="32" alt="' . $label . '">';
     if ($dark !== '') {
         $html .= '<img class="logo-dark" src="' . osc_esc_html($dark) . '" height="32" alt="">';
     }
