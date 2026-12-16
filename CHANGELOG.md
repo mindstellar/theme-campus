@@ -13,7 +13,8 @@
 - Ask to return on the order card, with the return's status and window, on Shopclass 7.2 and later.
 
 ### Changed
-- Needs Shopclass 7.2 or later.
+- Needs Shopclass 7.3 or later.
+- Course photos print every size the site keeps, so cards and the buy box load a sharp image on large and 2x screens; suggests 16:9 photo sizes.
 - Account pages print core's grouped account menu, styled by Campus; the theme's tab list is gone.
 - Recommends LMS 1.0.0-beta3 or later.
 

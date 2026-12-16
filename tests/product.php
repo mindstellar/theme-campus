@@ -23,6 +23,7 @@ $GLOBALS['hookOut']  = ['item_detail' => '<!--HOOK-->'];
 $GLOBALS['teachers'] = [];
 $GLOBALS['avatar']   = 'http://shop.test/up/ana.jpg?a=1&b=2';
 require_once __DIR__ . '/lib/stubs.php';
+require_once __DIR__ . '/lib/photo-helper.php';
 require_once CAMPUS_DIR . '/inc/course.php';
 
 function osc_sanitize_html($value)
@@ -156,7 +157,11 @@ $base = [
     'description' => '<p>Learn <b>formulas</b>.</p><script>alert(2)</script><img src=x onerror="alert(3)">',
     'price'       => ['amount' => '39', 'currency' => 'USD', 'formatted' => '$39'],
     'category'    => ['name' => 'Data', 'slug' => 'data', 'path' => []],
-    'photos'      => [['id' => 1, 'preview' => '/p/a_preview.jpg', 'thumbnail' => '/p/a_thumb.jpg', 'normal' => '/p/a.jpg']],
+    'photos'      => [['id' => 1, 'preview' => '/p/a_preview.jpg', 'thumbnail' => '/p/a_thumb.jpg', 'normal' => '/p/a.jpg', 'sizes' => [
+        ['name' => 'thumbnail', 'url' => '/p/a_thumb.jpg', 'width' => 480, 'height' => 270],
+        ['name' => 'preview', 'url' => '/p/a_preview.jpg', 'width' => 960, 'height' => 540],
+        ['name' => 'normal', 'url' => '/p/a.jpg', 'width' => 1600, 'height' => 900],
+    ]]],
     'rating'      => ['average' => 4.7, 'count' => 212, 'distribution' => ['5' => 160, '4' => 40, '3' => 8, '2' => 2, '1' => 2]],
     'updated_at'  => '2026-10-05T10:00:00Z',
     'seller'      => ['id' => 7, 'name' => 'Priya <i>Raman</i>', 'url' => '/u/priya'],
@@ -275,6 +280,7 @@ $revAt  = strpos($paid, 'id="reviews"');
 
 $checks = [
     'includes: lessons, time, quizzes, certificate, in the buy box' => str_contains($box($full), 'This course includes') && str_contains($box($full), '21 lessons') && str_contains($box($full), '3 h 40 min of video and reading') && str_contains($box($full), '<span class="inc inc-file" aria-hidden="true"></span>6 practice files') && str_contains($box($full), '3 short quizzes') && str_contains($box($full), 'Certificate when you finish'),
+    'buy box photo: real widths, sized to the 360px column, loaded first' => preg_match('/<div class="buybox-media"><img src="\/p\/a_preview.jpg" srcset="\/p\/a_thumb.jpg 480w, \/p\/a_preview.jpg 960w, \/p\/a.jpg 1600w" sizes="\(min-width: 961px\) 360px, 100vw" width="960" height="540" alt="" loading="eager" decoding="async" fetchpriority="high">/', $full) === 1,
     'includes: printed once'                      => $count($full, 'This course includes') === 1,
     'includes: absent when the course has no fact' => !str_contains($bare, 'This course includes') && !str_contains($bare, 'class="includes"'),
     'includes: absent on a plain product'         => !str_contains($paid, 'class="includes"'),

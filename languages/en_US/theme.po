@@ -16,7 +16,7 @@ msgstr "(%d)"
 msgid "%1$d h %2$d min"
 msgstr "%1$d h %2$d min"
 
-#: common/product/buy.php:182
+#: common/product/buy.php:188
 msgid "%1$d of %2$d"
 msgstr "%1$d of %2$d"
 
@@ -80,7 +80,7 @@ msgid_plural "%s students"
 msgstr[0] "%s student"
 msgstr[1] "%s students"
 
-#: common/product/buy.php:119
+#: common/product/buy.php:125
 #: common/product/buy.php:23
 msgid "%s, sold out"
 msgstr "%s, sold out"
@@ -97,7 +97,7 @@ msgstr "A big heading, a short text, the course search and a photo."
 msgid "A grid of the courses you want seen first."
 msgstr "A grid of the courses you want seen first."
 
-#: functions.php:583
+#: functions.php:585
 msgid "A short line about the school, under the logo."
 msgstr "A short line about the school, under the logo."
 
@@ -110,7 +110,7 @@ msgstr "A student"
 msgid "About this course"
 msgstr "About this course"
 
-#: common/product/buy.php:59
+#: common/product/buy.php:65
 msgid "Access starts as soon as your payment is confirmed."
 msgstr "Access starts as soon as your payment is confirmed."
 
@@ -123,13 +123,13 @@ msgstr "Account"
 msgid "Add %s more for free delivery"
 msgstr "Add %s more for free delivery"
 
-#: common/product/buy.php:59
+#: common/product/buy.php:65
 msgid "Add it to your cart and check out. No payment needed."
 msgstr "Add it to your cart and check out. No payment needed."
 
 #: cart/module.php:91
-#: common/product/buy.php:155
-#: common/product/buy.php:200
+#: common/product/buy.php:161
+#: common/product/buy.php:206
 msgid "Add to cart"
 msgstr "Add to cart"
 
@@ -164,7 +164,7 @@ msgstr "All prices"
 msgid "All your orders"
 msgstr "All your orders"
 
-#: functions.php:578
+#: functions.php:580
 msgid "Announcement bar"
 msgstr "Announcement bar"
 
@@ -198,7 +198,7 @@ msgstr "Back to all courses"
 msgid "Back to the shop"
 msgstr "Back to the shop"
 
-#: functions.php:538
+#: functions.php:540
 msgid "Below the footer links."
 msgstr "Below the footer links."
 
@@ -216,11 +216,11 @@ msgstr "Browse courses"
 msgid "Buy again"
 msgstr "Buy again"
 
-#: common/product/buy.php:156
+#: common/product/buy.php:162
 msgid "Buy now"
 msgstr "Buy now"
 
-#: functions.php:558
+#: functions.php:560
 msgid "Campus"
 msgstr "Campus"
 
@@ -270,12 +270,12 @@ msgstr "Close cart"
 #: common/footer.php:70
 #: common/header.php:53
 #: common/menu.php:18
-#: functions.php:563
+#: functions.php:565
 msgid "Colour scheme"
 msgstr "Colour scheme"
 
-#: common/product/buy.php:137
-#: common/product/buy.php:178
+#: common/product/buy.php:143
+#: common/product/buy.php:184
 msgid "Completed"
 msgstr "Completed"
 
@@ -289,11 +289,11 @@ msgstr "Contact"
 msgid "Contact us"
 msgstr "Contact us"
 
-#: common/product/buy.php:187
+#: common/product/buy.php:193
 msgid "Continue"
 msgstr "Continue"
 
-#: common/product/buy.php:145
+#: common/product/buy.php:151
 msgid "Continue learning"
 msgstr "Continue learning"
 
@@ -349,7 +349,7 @@ msgid "Credit note %1$s, %2$s"
 msgstr "Credit note %1$s, %2$s"
 
 #: common/menu.php:21
-#: functions.php:567
+#: functions.php:569
 msgid "Dark"
 msgstr "Dark"
 
@@ -374,7 +374,7 @@ msgstr "Digital download"
 msgid "Discount"
 msgstr "Discount"
 
-#: common/product/buy.php:183
+#: common/product/buy.php:189
 msgid "done"
 msgstr "done"
 
@@ -386,17 +386,17 @@ msgstr "Download"
 msgid "Email"
 msgstr "Email"
 
-#: common/product/buy.php:175
-#: common/product/buy.php:63
+#: common/product/buy.php:181
+#: common/product/buy.php:69
 msgid "Enrol"
 msgstr "Enrol"
 
-#: common/product/buy.php:149
-#: common/product/buy.php:193
+#: common/product/buy.php:155
+#: common/product/buy.php:199
 msgid "Enrol for free"
 msgstr "Enrol for free"
 
-#: common/product/buy.php:185
+#: common/product/buy.php:191
 msgid "Enrolled"
 msgstr "Enrolled"
 
@@ -408,7 +408,7 @@ msgstr "Enter a valid coupon code."
 msgid "Explore"
 msgstr "Explore"
 
-#: functions.php:45
+#: functions.php:47
 msgid "Explore menu"
 msgstr "Explore menu"
 
@@ -424,26 +424,26 @@ msgstr "Fee"
 msgid "File"
 msgstr "File"
 
-#: functions.php:565
+#: functions.php:567
 msgid "Follow the visitor's device"
 msgstr "Follow the visitor's device"
 
-#: functions.php:537
-#: functions.php:582
+#: functions.php:539
+#: functions.php:584
 msgid "Footer"
 msgstr "Footer"
 
-#: functions.php:583
+#: functions.php:585
 msgid "Footer note"
 msgstr "Footer note"
 
 #: cart/checkout.php:71
-#: common/card.php:73
+#: common/card.php:78
 #: common/filters.php:18
-#: common/product/buy.php:189
-#: common/product/buy.php:199
+#: common/product/buy.php:195
+#: common/product/buy.php:205
 #: common/product/buy.php:24
-#: common/product/buy.php:76
+#: common/product/buy.php:82
 msgid "Free"
 msgstr "Free"
 
@@ -451,7 +451,7 @@ msgstr "Free"
 msgid "Full name"
 msgstr "Full name"
 
-#: functions.php:622
+#: functions.php:624
 msgid "Full width"
 msgstr "Full width"
 
@@ -486,7 +486,7 @@ msgstr "Home"
 msgid "Home page"
 msgstr "Home page"
 
-#: functions.php:541
+#: functions.php:543
 msgid "Home page sections"
 msgstr "Home page sections"
 
@@ -534,7 +534,7 @@ msgid "Less"
 msgstr "Less"
 
 #: common/menu.php:20
-#: functions.php:566
+#: functions.php:568
 msgid "Light"
 msgstr "Light"
 
@@ -543,15 +543,15 @@ msgstr "Light"
 msgid "Log in"
 msgstr "Log in"
 
-#: functions.php:572
+#: functions.php:574
 msgid "Logo"
 msgstr "Logo"
 
-#: functions.php:574
+#: functions.php:576
 msgid "Logo on dark"
 msgstr "Logo on dark"
 
-#: functions.php:560
+#: functions.php:562
 msgid "Look"
 msgstr "Look"
 
@@ -596,8 +596,8 @@ msgstr "No courses match “%s”. Try a shorter word."
 msgid "No courses match."
 msgstr "No courses match."
 
-#: common/product/buy.php:189
-#: common/product/buy.php:199
+#: common/product/buy.php:195
+#: common/product/buy.php:205
 msgid "No payment"
 msgstr "No payment"
 
@@ -621,7 +621,7 @@ msgstr "OK"
 msgid "Older orders"
 msgstr "Older orders"
 
-#: functions.php:579
+#: functions.php:581
 msgid "One short line above the header. Leave empty to hide the bar."
 msgstr "One short line above the header. Leave empty to hide the bar."
 
@@ -651,7 +651,7 @@ msgstr ""
 msgid "Open the admin"
 msgstr "Open the admin"
 
-#: functions.php:574
+#: functions.php:576
 msgid "Optional. Used when the dark scheme is on."
 msgstr "Optional. Used when the dark scheme is on."
 
@@ -675,7 +675,7 @@ msgstr "Order not found"
 msgid "Order summary"
 msgstr "Order summary"
 
-#: common/product/buy.php:154
+#: common/product/buy.php:160
 #: common/product/buy.php:21
 msgid "Out of stock"
 msgstr "Out of stock"
@@ -710,7 +710,7 @@ msgstr "Pay now"
 msgid "Pay on delivery"
 msgstr "Pay on delivery"
 
-#: common/product/buy.php:199
+#: common/product/buy.php:205
 msgid "Pay once"
 msgstr "Pay once"
 
@@ -832,11 +832,11 @@ msgstr "Return asked"
 msgid "Returns for this order closed on %s."
 msgstr "Returns for this order closed on %s."
 
-#: common/product/buy.php:187
+#: common/product/buy.php:193
 msgid "Review"
 msgstr "Review"
 
-#: common/product/buy.php:145
+#: common/product/buy.php:151
 msgid "Review lessons"
 msgstr "Review lessons"
 
@@ -885,7 +885,7 @@ msgstr "Show more"
 msgid "Show popular topics under the search"
 msgstr "Show popular topics under the search"
 
-#: functions.php:572
+#: functions.php:574
 msgid "Shown in the header and footer. Without it the school name is used."
 msgstr "Shown in the header and footer. Without it the school name is used."
 
@@ -894,8 +894,8 @@ msgstr "Shown in the header and footer. Without it the school name is used."
 msgid "Sign in"
 msgstr "Sign in"
 
-#: common/product/buy.php:152
-#: common/product/buy.php:196
+#: common/product/buy.php:158
+#: common/product/buy.php:202
 msgid "Sign in to enrol"
 msgstr "Sign in to enrol"
 
@@ -907,7 +907,7 @@ msgstr "Sign in to place your order. Your cart stays as it is."
 msgid "Sign in to see your order."
 msgstr "Sign in to see your order."
 
-#: common/product/buy.php:189
+#: common/product/buy.php:195
 msgid "Sign in to start"
 msgstr "Sign in to start"
 
@@ -915,7 +915,7 @@ msgstr "Sign in to start"
 msgid "Sign in to write a review"
 msgstr "Sign in to write a review"
 
-#: common/product/buy.php:52
+#: common/product/buy.php:58
 msgid "Sign in, then start straight away. No payment needed."
 msgstr "Sign in, then start straight away. No payment needed."
 
@@ -949,7 +949,7 @@ msgstr "Something went wrong. Please try again in a moment."
 msgid "Sort"
 msgstr "Sort"
 
-#: common/product/buy.php:51
+#: common/product/buy.php:57
 msgid "Start straight away. No payment needed."
 msgstr "Start straight away. No payment needed."
 
@@ -974,7 +974,7 @@ msgstr "System"
 msgid "Taking you to payment…"
 msgstr "Taking you to payment…"
 
-#: common/card.php:59
+#: common/card.php:64
 #: common/product/head.php:98
 msgid "Taught by %s"
 msgstr "Taught by %s"
@@ -1064,7 +1064,7 @@ msgstr ""
 msgid "The newest courses"
 msgstr "The newest courses"
 
-#: functions.php:623
+#: functions.php:625
 msgid "The page uses the whole width of the content area."
 msgstr "The page uses the whole width of the content area."
 
@@ -1072,7 +1072,7 @@ msgstr "The page uses the whole width of the content area."
 msgid "The price of %1$s changed from %2$s to %3$s."
 msgstr "The price of %1$s changed from %2$s to %3$s."
 
-#: functions.php:542
+#: functions.php:544
 msgid "The sections of the home page, top to bottom."
 msgstr "The sections of the home page, top to bottom."
 
@@ -1088,7 +1088,7 @@ msgstr ""
 "The site is slow to answer. Nothing is lost and your cart is safe. Try "
 "again in a moment."
 
-#: common/product/buy.php:164
+#: common/product/buy.php:170
 msgid "This course includes"
 msgstr "This course includes"
 
@@ -1155,12 +1155,12 @@ msgstr "Up to six teachers with a round photo, a name and one line."
 msgid "Updated %s"
 msgstr "Updated %s"
 
-#: functions.php:569
+#: functions.php:571
 msgid "Visitors can still switch it with the button in the header."
 msgstr "Visitors can still switch it with the button in the header."
 
-#: common/product/buy.php:160
-#: common/product/buy.php:70
+#: common/product/buy.php:166
+#: common/product/buy.php:76
 msgid "Watch a free lesson"
 msgstr "Watch a free lesson"
 
@@ -1225,11 +1225,11 @@ msgstr "Yes, cancel the order"
 msgid "You already reviewed this"
 msgstr "You already reviewed this"
 
-#: common/product/buy.php:142
+#: common/product/buy.php:148
 msgid "You are enrolled"
 msgstr "You are enrolled"
 
-#: common/product/buy.php:140
+#: common/product/buy.php:146
 msgid "You are enrolled · %1$d of %2$d done"
 msgstr "You are enrolled · %1$d of %2$d done"
 
@@ -1271,12 +1271,12 @@ msgstr "Your cart"
 msgid "Your cart is empty."
 msgstr "Your cart is empty."
 
-#: common/product/buy.php:178
-#: common/product/buy.php:185
+#: common/product/buy.php:184
+#: common/product/buy.php:191
 msgid "Your lessons are open"
 msgstr "Your lessons are open"
 
-#: common/product/buy.php:50
+#: common/product/buy.php:56
 msgid "Your lessons are open. Come back any time."
 msgstr "Your lessons are open. Come back any time."
 
