@@ -31,7 +31,7 @@ $campus_free   = $campus_row !== null ? $campus_row['free'] : $campus_amount ===
 $campus_shown  = $campus_row !== null ? $campus_row['price'] : (string) ($campus_price['formatted'] ?? '');
 $campus_photo  = is_array($campus_listing['photos'][0] ?? null) ? $campus_listing['photos'][0] : [];
 $campus_image  = (string) ($campus_photo['preview'] ?? $campus_photo['normal'] ?? $campus_photo['thumbnail'] ?? '');
-$campus_checkout = function_exists('campus_checkout_url') ? campus_checkout_url() : osc_home_url();
+$campus_checkout = function_exists('campus_checkout_url') ? campus_checkout_url() : campus_home_url();
 $campus_lms    = is_array($campus_lms) && !empty($campus_lms['is_course']) ? $campus_lms : null;
 $campus_mode   = 'cart';
 if ($campus_lms !== null) {
@@ -145,7 +145,7 @@ if ($campus_note === '') {
                 <a class="btn btn-lg btn-block" href="<?php echo osc_esc_html((string) $campus_lms['url']); ?>"><?php echo osc_esc_html($campus_over ? __('Review lessons', 'campus') : __('Continue learning', 'campus')); ?></a>
             <?php } elseif ($campus_mode === 'enrol') { ?>
                 <form class="enrol-form" method="post" action="<?php echo osc_esc_html((string) $campus_lms['enrol_url']); ?>">
-                    <?php echo osc_language_field(); ?>
+                    <?php echo campus_language_field(); ?>
                     <input type="hidden" name="course" value="<?php echo (int) ($campus_listing['id'] ?? 0); ?>">
                     <button class="btn btn-lg btn-block" type="submit"><?php _e('Enrol for free', 'campus'); ?></button>
                 </form>
@@ -190,7 +190,7 @@ if ($campus_note === '') {
         <div class="buy-bar-price"><b><?php _e('Free', 'campus'); ?></b><small><?php echo osc_esc_html($campus_mode === 'enrol' ? __('No payment', 'campus') : __('Sign in to start', 'campus')); ?></small></div>
         <?php if ($campus_mode === 'enrol') { ?>
             <form class="enrol-form" method="post" action="<?php echo osc_esc_html((string) $campus_lms['enrol_url']); ?>">
-                <?php echo osc_language_field(); ?>
+                <?php echo campus_language_field(); ?>
                 <input type="hidden" name="course" value="<?php echo (int) ($campus_listing['id'] ?? 0); ?>">
                 <button class="btn" type="submit"><?php _e('Enrol for free', 'campus'); ?></button>
             </form>

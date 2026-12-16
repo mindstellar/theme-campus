@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 define('ABS_PATH', '/');
 define('CAMPUS_DIR', dirname(__DIR__));
+require_once CAMPUS_DIR . '/inc/url.php';
 require_once __DIR__ . '/lib/stubs.php';
 
 $GLOBALS['settings'] = [];

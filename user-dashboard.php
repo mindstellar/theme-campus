@@ -44,7 +44,7 @@ $campus_extras = campus_order_extras($campus_orders);
             <?php if ($campus_orders === [] && $campus_body !== null && campus_api_failed()) {
                 echo campus_api_error();
             } elseif ($campus_orders === []) { ?>
-                <p class="acct-empty"><?php _e('You have no orders yet.', 'campus'); ?> <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Keep browsing', 'campus'); ?></a></p>
+                <p class="acct-empty"><?php _e('You have no orders yet.', 'campus'); ?> <a href="<?php echo osc_esc_html(campus_home_url()); ?>"><?php _e('Keep browsing', 'campus'); ?></a></p>
             <?php } else { ?>
                 <p><a class="btn btn-ghost" href="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>"><?php _e('See all your orders', 'campus'); ?></a></p>
             <?php } ?>

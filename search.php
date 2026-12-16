@@ -82,7 +82,7 @@ $campus_sorts = [
 ?>
 <div class="wrap catalogue">
     <nav class="crumbs" aria-label="<?php echo osc_esc_html(__('Breadcrumb', 'campus')); ?>">
-        <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Home', 'campus'); ?></a>
+        <a href="<?php echo osc_esc_html(campus_home_url()); ?>"><?php _e('Home', 'campus'); ?></a>
         <?php foreach ($campus_trail as $campus_t) { ?>
             <span aria-hidden="true">/</span><a href="<?php echo osc_esc_html(osc_search_url(['sCategory' => (string) $campus_t['slug']])); ?>"><?php echo osc_esc_html((string) $campus_t['name']); ?></a>
         <?php } ?>

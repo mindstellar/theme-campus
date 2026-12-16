@@ -42,7 +42,7 @@ $campus_note    = campus_text_setting('announcement');
             </div>
         <?php } ?>
         <form class="header-search nocsrf" id="campus-search" role="search" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get" data-search>
-            <?php echo osc_language_field(); ?>
+            <?php echo campus_language_field(); ?>
             <input type="hidden" name="page" value="search">
             <?php echo campus_icon('search'); ?>
             <label class="visually-hidden" for="campus-q"><?php _e('Search courses', 'campus'); ?></label>

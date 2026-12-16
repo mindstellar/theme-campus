@@ -32,7 +32,7 @@ osc_current_web_theme_path('common/header.php');
 <div class="wrap">
     <article class="page">
         <nav class="crumbs" aria-label="<?php echo osc_esc_html(__('Breadcrumb', 'campus')); ?>">
-            <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Home', 'campus'); ?></a>
+            <a href="<?php echo osc_esc_html(campus_home_url()); ?>"><?php _e('Home', 'campus'); ?></a>
             <span aria-hidden="true">/</span>
             <span aria-current="page"><?php echo osc_esc_html((string) $campus_page['title']); ?></span>
         </nav>

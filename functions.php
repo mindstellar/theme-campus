@@ -442,7 +442,7 @@ function campus_image_url(string $key, string $variant = 'preview'): string
 function campus_logo(): string
 {
     $site = (string) osc_page_title();
-    $home = osc_esc_html(osc_home_url());
+    $home = osc_esc_html(campus_home_url());
     $img  = campus_image_url('logo');
     if ($img === '') {
         $mark = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M5 24 12.5 12l4.5 7 3-4.5L27 24Z" fill="var(--on-brand)"/><circle cx="22.5" cy="9.5" r="3.2" fill="var(--mark)"/></svg>';

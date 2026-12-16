@@ -17,6 +17,7 @@
 
 define('CAMPUS_DIR', dirname(__DIR__));
 define('ABS_PATH', __DIR__);
+require_once CAMPUS_DIR . '/inc/url.php';
 const CAMPUS_CARD_FIELDS = 'id,title,url,price,category,photos,product,rating';
 $GLOBALS['listing'] = [];
 $GLOBALS['hookOut']  = ['item_detail' => '<!--HOOK-->'];
@@ -67,11 +68,6 @@ function osc_search_url(array $q = []): string
 function campus_teacher(string $name): ?array
 {
     return $GLOBALS['teachers'][mb_strtolower(trim($name))] ?? null;
-}
-/** Web addresses only; the real one also turns a site path into a full address. */
-function campus_safe_url(string $url): string
-{
-    return preg_match('#^https?://[^\s"<>]+$#i', trim($url)) === 1 ? trim($url) : '';
 }
 function campus_asset(string $f): string
 {
@@ -237,6 +233,10 @@ $facts = [
 $full    = $course($facts);
 $box     = static fn (string $html): string => (string) substr($html, (int) strpos($html, '<aside class="buybox"'), (int) strpos($html, '</aside>') - (int) strpos($html, '<aside class="buybox"'));
 $bare    = $course(['free' => false]);
+$noLink = $base;
+$noLink['ext'] = ['lms' => ['course' => ['is_course' => true, 'free' => false]]];
+unset($noLink['seller']['url']);
+$unlinked = campus_page($noLink);
 $thin    = $course(['lessons' => 1, 'quizzes' => 0, 'seconds' => 0, 'certificate' => false, 'students' => 1, 'learn' => 'x']);
 $odd     = $course(['lessons' => '<i>9</i>', 'quizzes' => -2, 'seconds' => '60', 'certificate' => 'yes', 'students' => '<i>5</i>', 'teacher' => ['x'], 'learn' => [['x']]]);
 $away    = $course(['preview_url' => 'https://evil.test/learn/lesson/3']);
@@ -290,7 +290,8 @@ $checks = [
     'free lesson: a text link when there is no image' => !str_contains($noPhoto, 'buybox-media') && preg_match('/<a class="buybox-play-link" href="[^"]+">/', $noPhoto) === 1,
     'teacher: the course teacher, escaped, links to the block' => str_contains($full, 'Taught by <a href="#teacher">Priya &lt;b&gt;&quot;R&quot;&lt;/b&gt;</a>') && !str_contains($full, '<b>"R"</b>'),
     'teacher: the course teacher wins over the seller' => !str_contains($full, 'Raman'),
-    'teacher: falls back to the seller'           => str_contains($bare, 'Taught by <b>Priya &lt;i&gt;Raman&lt;/i&gt;</b>') && !str_contains($bare, 'id="teacher"'),
+    'teacher: falls back to the seller'           => str_contains($bare, 'Taught by <a href="http://shop.test/u/priya">Priya &lt;i&gt;Raman&lt;/i&gt;</a>') && !str_contains($bare, 'id="teacher"'),
+    'teacher: a seller without a link appears as text' => str_contains($unlinked, 'Taught by <b>Priya &lt;i&gt;Raman&lt;/i&gt;</b>'),
     'teacher block: name only without an entry'   => str_contains($full, 'id="teacher"') && str_contains($teacherAt($full), '<h3>Priya &lt;b&gt;&quot;R&quot;&lt;/b&gt;</h3>') && !str_contains($teacherAt($full), '<img') && !str_contains($teacherAt($full), 'class="role"'),
     'teacher block: photo, line and text of the entry, escaped' => str_contains($teacherAt($known), '<img src="http://shop.test/up/t.jpg?a=1&amp;b=&quot;2&quot;" alt="" width="120" height="120" loading="lazy"') && str_contains($teacherAt($known), '<p class="role">Finance &lt;i&gt;analyst&lt;/i&gt;</p>') && str_contains($teacherAt($known), 'One idea &lt;u&gt;at a time&lt;/u&gt;.') && !str_contains($known, '<u>at a time</u>'),
     'teacher block: absent on a plain product'    => !str_contains($paid, 'id="teacher"') && !str_contains($paid, 'Your teacher'),

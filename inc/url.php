@@ -70,3 +70,13 @@ function campus_safe_image(string $url): string
 
     return preg_match('#^(https?://|/(?![/\\\\]))#i', $url) === 1 && !preg_match('/[\x00-\x20"<>\\\\]/', $url) ? campus_absolute_url($url) : '';
 }
+
+function campus_home_url(): string
+{
+    return function_exists('osc_home_url') ? osc_home_url() : osc_base_url();
+}
+
+function campus_language_field(): string
+{
+    return function_exists('osc_language_field') ? osc_language_field() : '';
+}

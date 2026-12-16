@@ -24,14 +24,14 @@ $campus_cats = array_slice(campus_explore(), 0, 7);
             <p><?php _e('The site is slow to answer. Nothing is lost and your cart is safe. Try again in a moment.', 'campus'); ?></p>
             <div class="actions">
                 <a class="btn" href=""><?php _e('Try again', 'campus'); ?></a>
-                <a class="btn btn-secondary" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to all courses', 'campus'); ?></a>
+                <a class="btn btn-secondary" href="<?php echo osc_esc_html(campus_home_url()); ?>"><?php _e('Back to all courses', 'campus'); ?></a>
             </div>
         <?php } else { ?>
             <span class="code num" aria-hidden="true">404</span>
             <h1><?php _e('This page could not be found.', 'campus'); ?></h1>
             <p><?php _e('The course may have moved, or the link may be mistyped. Try a search or pick a topic.', 'campus'); ?></p>
             <div class="actions">
-                <a class="btn" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to all courses', 'campus'); ?></a>
+                <a class="btn" href="<?php echo osc_esc_html(campus_home_url()); ?>"><?php _e('Back to all courses', 'campus'); ?></a>
                 <a class="btn btn-secondary" href="<?php echo osc_esc_html(osc_contact_url()); ?>"><?php _e('Contact us', 'campus'); ?></a>
             </div>
         <?php } ?>

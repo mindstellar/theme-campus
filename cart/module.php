@@ -114,7 +114,7 @@ function campus_cart_drawer(): void
     $attr = static fn (string $key, string $text): string => ' data-' . $key . '="' . osc_esc_html($text) . '"';
     ?>
 <div class="cart-scrim" data-cart-scrim></div>
-<aside class="drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="campus-cart-title" aria-hidden="true" inert data-checkout="<?php echo osc_esc_html(campus_checkout_url()); ?>" data-shop="<?php echo osc_esc_html(osc_home_url()); ?>"<?php
+<aside class="drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="campus-cart-title" aria-hidden="true" inert data-checkout="<?php echo osc_esc_html(campus_checkout_url()); ?>" data-shop="<?php echo osc_esc_html(campus_home_url()); ?>"<?php
     echo $attr('empty', __('Your cart is empty.', 'campus')), $attr('empty-cta', __('Browse courses', 'campus')), $attr('subtotal', __('Subtotal', 'campus')), $attr('note', __('Tax is worked out at checkout.', 'campus')), $attr('keep', __('Keep browsing', 'campus')), $attr('retry', __('Try again', 'campus')); ?>>
     <div class="dr-head">
         <h2 id="campus-cart-title"><?php _e('Your cart', 'campus'); ?> <span class="num" data-cart-heading-count></span></h2>
