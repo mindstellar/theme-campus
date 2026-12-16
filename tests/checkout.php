@@ -122,6 +122,8 @@ preg_match('#<form class="co"[^>]*>#', $guestOn, $guestForm);
 preg_match('#<input[^>]*name="email"[^>]*>#', $guestOn, $guestEmail);
 $parts = static fn (string $page): array => preg_match_all('#data-part="(\w+)"#', $page, $m) ? $m[1] : [];
 $checks = [
+    'checkout keeps the language'     => substr_count($html, 'name="lang"') === 1,
+    'continue shopping stays in Spanish' => str_contains($form[0] ?? '', 'data-shop="/es/"'),
     'the checkout form posts'        => isset($form[0]) && str_contains($form[0], 'method="post"'),
     'Place order starts disabled'    => isset($place[0]) && preg_match('#\sdisabled[\s>]#', $place[0]) === 1,
     'the payment step has its own line for an order that costs nothing' => preg_match('#data-step="payment".*<p[^>]*data-free-pay role="status"></p>#s', $html) === 1,

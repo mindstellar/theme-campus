@@ -16,6 +16,14 @@
 $GLOBALS['hooks']   ??= [];
 $GLOBALS['hookOut'] ??= [];
 
+function osc_home_url(): string
+{
+    return '/es/';
+}
+function osc_language_field(): string
+{
+    return '<input type="hidden" name="lang" value="es">';
+}
 function osc_esc_html($text = ''): string
 {
     // As core's: an entity that is there already stays.

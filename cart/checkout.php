@@ -108,7 +108,8 @@ $campus_co_i18n   = [
 ?>
 <link rel="stylesheet" href="<?php echo osc_esc_html($campus_co_css); ?>">
 <div class="wrap">
-    <form class="co" method="post" data-checkout<?php echo $campus_guest ? ' data-guest' : ''; ?> data-order-url="<?php echo osc_esc_html($campus_order_url); ?>" data-orders-url="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>" data-shop="<?php echo osc_esc_html(osc_base_url()); ?>" novalidate>
+    <form class="co" method="post" data-checkout<?php echo $campus_guest ? ' data-guest' : ''; ?> data-order-url="<?php echo osc_esc_html($campus_order_url); ?>" data-orders-url="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>" data-shop="<?php echo osc_esc_html(osc_home_url()); ?>" novalidate>
+        <?php echo osc_language_field(); ?>
         <div class="co-steps">
             <h1><?php _e('Checkout', 'campus'); ?></h1>
             <?php osc_billing_guest_checkout_fields(['part' => 'signin', 'return' => campus_checkout_url()]); ?>

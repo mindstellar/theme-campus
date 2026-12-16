@@ -106,6 +106,7 @@ if (!function_exists('campus_review_item')) {
     <div class="rvform" id="write-review">
         <?php if ($campus_rin) { ?>
             <form data-review-form novalidate>
+                <?php echo osc_language_field(); ?>
                 <h3><?php _e('Write a review', 'campus'); ?></h3>
                 <?php if ($campus_stars) { ?>
                     <fieldset class="rate">

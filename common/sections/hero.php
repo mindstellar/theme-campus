@@ -38,6 +38,7 @@ campus_hero_photo($campus_photo);
             <h1<?php echo campus_field_attr('title', $campus_title_default); ?>><?php echo campus_hero_title_html($campus_title !== '' ? $campus_title : $campus_title_default); ?></h1>
             <p class="hero-lead"<?php echo campus_field_attr('text', $campus_text_default); ?>><?php echo osc_esc_html($campus_text !== '' ? $campus_text : $campus_text_default); ?></p>
             <form class="big-search nocsrf" role="search" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get">
+                <?php echo osc_language_field(); ?>
                 <input type="hidden" name="page" value="search">
                 <label for="campus-hero-q"><?php echo campus_icon('search'); ?><span class="visually-hidden"><?php _e('What do you want to learn?', 'campus'); ?></span>
                     <input id="campus-hero-q" type="search" name="sPattern" placeholder="<?php echo osc_esc_html(__('What do you want to learn?', 'campus')); ?>" autocomplete="off"></label>
