@@ -57,7 +57,7 @@ foreach ($campus_orders as $campus_order) {
             <?php if ($campus_orders === [] && campus_api_failed()) {
                 echo campus_api_error();
             } elseif ($campus_orders === []) { ?>
-                <p class="acct-empty"><?php _e('You have no orders yet.', 'campus'); ?> <a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Keep browsing', 'campus'); ?></a></p>
+                <p class="acct-empty"><?php _e('You have no orders yet.', 'campus'); ?> <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Keep browsing', 'campus'); ?></a></p>
             <?php } ?>
             <?php if ($campus_next !== '') { ?>
                 <p><a class="btn btn-ghost" href="<?php echo osc_esc_html($campus_next); ?>"><?php _e('Older orders', 'campus'); ?></a></p>

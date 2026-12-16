@@ -130,6 +130,7 @@ $plain = campus_header('  Enrolment closes on Friday. ');
 $none  = campus_header('   ');
 
 $checks = [
+    'the search carries the current language once' => substr_count($plain, 'name="lang" value="es"') === 1,
     'the line prints above the header, as text'   => str_contains($evil, '<div class="announce"><div class="wrap">&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;x&quot;</div></div>') && !str_contains($evil, '<script>alert'),
     'it sits before the site header'              => strpos($plain, 'class="announce"') < strpos($plain, '<header class="site-header"'),
     'outer spaces are dropped'                    => str_contains($plain, '<div class="wrap">Enrolment closes on Friday.</div>'),
