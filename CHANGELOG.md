@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta5
+
+### Fixed
+- Adding the same course twice keeps one seat in the cart.
+- The lesson player’s home link has an accessible name on phones.
+- Course pages show the teacher’s profile photo in shop mode.
+
 ## 1.0.0-beta4
 
 ### Changed
