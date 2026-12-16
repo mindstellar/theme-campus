@@ -21,10 +21,11 @@ $campus_page = campus_course_teacher_url($campus_lms);
 if ($campus_page !== '') {
     $campus_line  = campus_course_teacher_text($campus_lms, 'teacher_headline');
     $campus_about = campus_course_teacher_text($campus_lms, 'teacher_about');
-    $campus_photo = '';
+    // Shop mode has no public user profiles. Use the same photo as the public teacher page.
     $campus_id    = is_array($campus_listing['seller'] ?? null) ? (int) ($campus_listing['seller']['id'] ?? 0) : 0;
-    $campus_user  = $campus_id > 0 ? campus_api('users/' . $campus_id, ['fields' => 'avatar']) : null;
-    $campus_photo = is_array($campus_user['data'] ?? null) ? campus_safe_url((string) ($campus_user['data']['avatar'] ?? '')) : '';
+    $campus_photo = $campus_id > 0 && osc_has_user_avatar($campus_id)
+        ? campus_safe_url(osc_user_avatar_url($campus_id, 'normal'))
+        : '';
 } else {
     $campus_entry = campus_teacher($campus_name);
     $campus_photo = (string) ($campus_entry['photo'] ?? '');

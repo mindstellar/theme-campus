@@ -100,14 +100,19 @@ function campus_card(array $l, array $o = []): string
 {
     return '<a class="card" href="' . osc_esc_html($l['url'] ?? '#') . '">' . osc_esc_html($l['title'] ?? '') . '</a>';
 }
+function osc_has_user_avatar(int $id): bool
+{
+    return $id === 7 && $GLOBALS['avatar'] !== null;
+}
+function osc_user_avatar_url(int $id, string $size): string
+{
+    return $id === 7 && $size === 'normal' ? $GLOBALS['avatar'] : '';
+}
 function campus_api(string $path, array $q = []): ?array
 {
     $l = $GLOBALS['listing'];
     if ($path === 'listings/' . ($l['id'] ?? 0)) {
         return ['data' => $l];
-    }
-    if ($path === 'users/7') {
-        return $GLOBALS['avatar'] === null ? null : ['data' => ['avatar' => $GLOBALS['avatar']]];
     }
     if (str_ends_with($path, '/comments')) {
         return ['data' => [['rating' => 5, 'title' => '<b>Great</b>', 'body' => 'Loved it', 'author' => ['name' => 'Ann'], 'published_at' => '2026-10-01T10:00:00Z']], 'links' => ['next' => null]];
