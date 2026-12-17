@@ -54,7 +54,7 @@ echo campus_inline_styles((string) ob_get_clean());
 // Who is signed in, for the cart script. The id only; no cookie reads in JS.
 echo '<meta name="campus-user" content="' . ((int) osc_logged_user_id() > 0 ? (int) osc_logged_user_id() : '') . '">' . PHP_EOL;
 
-// Title, description, canonical and social tags come from head-seo.php.
+// Title, description, canonical and hreflang come from head-seo.php; core prints the share tags and JSON-LD.
 osc_current_web_theme_path('common/head-seo.php');
 ?>
 <script type="application/json" id="campus-page"><?php echo json_encode(campus_page_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR); ?></script>
