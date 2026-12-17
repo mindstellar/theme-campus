@@ -40,7 +40,7 @@ osc_add_theme_support('chrome', [
     'footer'  => 'common/footer.php',
     'account' => true,
 ]);
-osc_add_theme_support('head', ['title' => false, 'description' => false, 'canonical' => false]);
+osc_add_theme_support('head', ['title' => false, 'description' => false, 'canonical' => false, 'hreflang' => false]);
 // Until the owner builds the main menu it is empty here, so Explore lists the topics that hold a course instead of every category.
 osc_add_theme_support('menus', ['main' => ['label' => __('Explore menu', 'campus'), 'depth' => 1, 'default' => []]]);
 // This theme places core's guest checkout fields on its checkout page.
