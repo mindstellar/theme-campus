@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+### Changed
+- First stable release.
+- No second set of language links on Shopclass 7.3.
+
 ## 1.0.0-beta5
 
 ### Fixed

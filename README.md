@@ -8,7 +8,7 @@ A Shopclass theme for selling online courses. Clean page, a dark green band for 
 
 - Shopclass 7.2.0.beta2 or later, in shop mode
 - PHP 8.2 or later
-- Recommended plugins: `lms` 1.0.0-beta3 or later, `digital-goods` 2.5.0 or later
+- Recommended plugins: `lms` 1.0.0 or later, `digital-goods` 2.5.0 or later
 
 ## Install
 
@@ -61,7 +61,7 @@ Without the LMS plugin the same pages work as a plain shop.
 
 ## Teacher area
 
-With Shopclass 7.2 and LMS 1.0.0-beta3 or later, a user with the Teacher role gets a **Teaching** group in the account menu: **Teaching**, **Courses I teach**, **Students** and **Earnings**. Campus styles the dashboard and its teacher page card, course list, details, outline, lesson and quiz editors (with the lesson files card), the students page, the earnings page and review notices. Their stylesheet, `css/teach.css`, loads only on those pages. The public teacher page at `learn/teacher/{username}` has its own, `css/teacher.css`.
+With Shopclass 7.2 and LMS 1.0.0 or later, a user with the Teacher role gets a **Teaching** group in the account menu: **Teaching**, **Courses I teach**, **Students** and **Earnings**. Campus styles the dashboard and its teacher page card, course list, details, outline, lesson and quiz editors (with the lesson files card), the students page, the earnings page and review notices. Their stylesheet, `css/teach.css`, loads only on those pages. The public teacher page at `learn/teacher/{username}` has its own, `css/teacher.css`.
 
 This is not the **Teacher row** on the home page, which lists teachers you type in yourself.
 
