@@ -34,7 +34,7 @@ jobs:
             --exclude 'docs' --exclude 'tests' --exclude 'DESIGN.md' --exclude 'PRODUCT.md' \
             --exclude 'CLAUDE.md' --exclude '.claude' --exclude '.impeccable' --exclude 'runs' \
             ./ dist/campus/
-          ( cd dist && zip -qr "campus_${VERSION}.zip" campus )
+          ( cd dist && zip -qr "campus_${VERSION}.zip" campus && sha256sum "campus_${VERSION}.zip" > "campus_${VERSION}.zip.sha256" )
 
       - name: Release notes from the changelog
         run: |
@@ -50,5 +50,7 @@ jobs:
         with:
           body_path: notes.md
           prerelease: ${{ contains(github.ref_name, '-') }}
-          files: dist/campus_*.zip
+          files: |
+            dist/campus_*.zip
+            dist/campus_*.zip.sha256
           name: Campus ${{ github.ref_name }}
