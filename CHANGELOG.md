@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Share tags and JSON-LD come from Shopclass 7.3; the theme no longer prints its own. Requires Shopclass 7.3.0.
+
 ## 1.0.0
 
 ### Changed
@@ -7,9 +12,6 @@
 - No second set of language links on Shopclass 7.3.
 
 ## 1.0.0-beta5
-
-### Changed
-- Share tags and JSON-LD come from Shopclass 7.3; the theme no longer prints its own. Requires Shopclass 7.3.0.
 
 ### Fixed
 - Adding the same course twice keeps one seat in the cart.
