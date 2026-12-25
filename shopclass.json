@@ -7,7 +7,7 @@
     "plugins": {
         "required": {},
         "recommended": {
-            "lms": "^1.0.0-beta3",
+            "lms": "^1.0.0",
             "digital-goods": "^2.5.0"
         }
     }
