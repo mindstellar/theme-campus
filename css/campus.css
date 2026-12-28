@@ -272,6 +272,21 @@ img { max-inline-size: 100%; block-size: auto; }
 .site-footer .logo { color: var(--band-ink); }
 .site-footer p { color: var(--band-muted); margin-block-start: 10px; max-inline-size: 34ch; }
 .footer-widgets { margin-block-start: 24px; }
+
+/* Shop emails newsletter widget */
+.shop-emails-widget { max-inline-size: 36rem; }
+.shop-emails-title { font-size: 1.125rem; }
+.shop-emails-widget form { align-items: end; display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 10px; }
+.shop-emails-widget label { display: grid; flex: 1 1 14rem; font-size: .9375rem; font-weight: 600; gap: 6px; }
+.shop-emails-widget input[type="email"] { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius-sm); color: var(--ink); inline-size: 100%; min-block-size: 44px; padding: .6rem .8rem; }
+.shop-emails-widget input[type="email"]:focus { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); outline: none; }
+.shop-emails-widget button { background: var(--brand); border: 1px solid transparent; border-radius: var(--radius-sm); color: var(--on-brand); cursor: pointer; font-weight: 700; min-block-size: 44px; padding: .65rem 1.15rem; }
+.shop-emails-widget button:hover { background: var(--brand-hover); }
+.site-footer .shop-emails-title { color: var(--band-ink); }
+.site-footer .shop-emails-widget button { background: var(--mark); color: var(--on-mark); }
+.site-footer .shop-emails-widget button:hover { background: var(--mark-hover); }
+@media (max-width: 480px) { .shop-emails-widget button { inline-size: 100%; } }
+
 .footer-base {
   align-items: center; border-block-start: 1px solid color-mix(in srgb, var(--band-ink) 16%, transparent); color: var(--band-muted); display: flex; flex-wrap: wrap;
   font-size: .8125rem; gap: 12px; justify-content: space-between; margin-block-start: 36px; padding-block-start: 18px;

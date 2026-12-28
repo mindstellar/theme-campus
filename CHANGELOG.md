@@ -4,6 +4,7 @@
 
 ### Changed
 - Share tags and JSON-LD come from Shopclass 7.3; the theme no longer prints its own. Requires Shopclass 7.3.0.
+- The newsletter form of the Shop emails plugin has the theme’s look.
 
 ## 1.0.0
 
