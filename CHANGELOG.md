@@ -4,6 +4,7 @@
 
 ### Changed
 - Share tags and JSON-LD come from Shopclass 7.3; the theme no longer prints its own. Requires Shopclass 7.3.0.
+- `common/jsonld.php` is gone. A child theme with its own `common/head-seo.php` must stop loading it.
 - The newsletter form of the Shop emails plugin has the theme’s look.
 - Cards and the buy box load the photo size that fits the screen. The theme suggests 16:9 photo sizes.
 

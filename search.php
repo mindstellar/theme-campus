@@ -30,8 +30,6 @@ $campus_res   = campus_api('listings', $campus_query);
 if ($campus_state['price'] === 'free' && $campus_res !== null) {
     $campus_res = campus_catalogue_free($campus_res, $campus_state['page']);
 }
-// The head reuses this list for its ItemList when it asks for the same page.
-$GLOBALS['campus_catalogue'] = [$campus_query, $campus_res];
 $campus_items   = array_values(array_filter((array) ($campus_res['data'] ?? []), 'is_array'));
 $campus_total   = (int) ($campus_res['meta']['total'] ?? count($campus_items));
 $campus_pages   = max(1, (int) ($campus_res['meta']['pages'] ?? (int) ceil($campus_total / campus_per_page())));
