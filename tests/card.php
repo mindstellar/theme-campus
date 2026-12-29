@@ -18,6 +18,7 @@
 define('CAMPUS_DIR', dirname(__DIR__));
 $GLOBALS['ratings_on'] = true;
 require_once __DIR__ . '/lib/stubs.php';
+require_once __DIR__ . '/lib/photo-helper.php';
 
 function campus_ratings_on(): bool
 {
@@ -43,7 +44,12 @@ $paid  = campus_card(['title' => 'Excel', 'url' => '/excel', 'price' => ['amount
 $free  = campus_card(['title' => 'Spanish', 'url' => '/spanish', 'price' => ['amount' => '0', 'formatted' => '€0']]);
 $evil  = campus_card(['title' => '<script>alert(1)</script> & "x"', 'url' => '/x']);
 $bare  = campus_card(['title' => 'No photo', 'url' => '/n']);
-$photo = campus_card(['title' => 'Mug', 'url' => '/mug', 'photos' => [['preview' => '/p/m_preview.jpg', 'thumbnail' => '/p/m_thumbnail.jpg']]], ['eager' => true]);
+$photo = campus_card(['title' => 'Mug', 'url' => '/mug', 'photos' => [['preview' => '/p/m_preview.jpg', 'thumbnail' => '/p/m_thumbnail.jpg', 'sizes' => [
+    ['name' => 'thumbnail', 'url' => '/p/m_thumbnail.jpg', 'width' => 480, 'height' => 270],
+    ['name' => 'preview', 'url' => '/p/m_preview.jpg', 'width' => 960, 'height' => 540],
+]]]], ['eager' => true]);
+$lazy = campus_card(['title' => 'Mug', 'url' => '/mug', 'photos' => [['sizes' => [['name' => 'thumbnail', 'url' => '/p/"x".jpg', 'width' => 480, 'height' => 270]]]]]);
+$old  = campus_card(['title' => 'Old', 'url' => '/o', 'photos' => [['preview' => '/p/o_preview.jpg', 'thumbnail' => '/p/o_thumbnail.jpg']]]);
 $GLOBALS['ratings_on'] = false;
 $off = campus_card(['title' => 'Excel', 'url' => '/excel'] + $rated);
 $GLOBALS['ratings_on'] = true;
@@ -91,7 +97,10 @@ $checks = [
     'no reviews yet: no rating block'             => !str_contains($none, 'class="rating"'),
     'no photo prints the placeholder'             => str_contains($bare, 'card-none') && !str_contains($bare, '<img'),
     'a photo prints no placeholder'               => !str_contains($photo, 'card-none') && str_contains($photo, '<img'),
-    'the photo offers thumbnail and preview'      => str_contains($photo, '/p/m_thumbnail.jpg 240w, /p/m_preview.jpg 800w'),
+    'the photo lists its real widths'             => str_contains($photo, 'srcset="/p/m_thumbnail.jpg 480w, /p/m_preview.jpg 960w"') && str_contains($photo, 'width="960" height="540"'),
+    'the first cards load eagerly, the rest lazily' => str_contains($photo, 'loading="eager"') && str_contains($lazy, 'loading="lazy"'),
+    'a photo URL is escaped in the markup'        => !str_contains($lazy, '"x"') && str_contains($lazy, '&quot;x&quot;'),
+    'a photo with no sizes prints the placeholder' => str_contains($old, 'card-none') && !str_contains($old, '<img'),
     'a teacher course card has two separate links' => str_starts_with($split, '<article class="card card-split">') && substr_count($split, '<a ') === 2 && substr_count($split, '</a>') === 2 && !$nested($split),
     'the title link goes to the course, the name to the teacher page' => str_contains($split, '<h3><a href="/excel">Excel</a></h3>') && str_contains($split, 'Taught by <a href="http://shop.test/learn/teacher/ana">Ana &lt;b&gt;López&lt;/b&gt;</a>') && !str_contains($split, '<b>López'),
     'a teacher course card keeps rating, lessons and price' => str_contains($split, 'class="rating"') && str_contains($split, '<span class="meta">20 lessons · 6 h</span>') && str_contains($split, '€39'),

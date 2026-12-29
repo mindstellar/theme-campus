@@ -41,6 +41,8 @@ osc_add_theme_support('chrome', [
     'account' => true,
 ]);
 osc_add_theme_support('head', ['title' => false, 'description' => false, 'canonical' => false, 'hreflang' => false, 'social' => true, 'jsonld' => true]);
+// Course photos are 16:9, so these sizes keep that shape for core's srcset.
+osc_add_theme_support('image-sizes', ['thumbnail' => '480x270', 'preview' => '960x540', 'normal' => '1600x900']);
 // Until the owner builds the main menu it is empty here, so Explore lists the topics that hold a course instead of every category.
 osc_add_theme_support('menus', ['main' => ['label' => __('Explore menu', 'campus'), 'depth' => 1, 'default' => []]]);
 // This theme places core's guest checkout fields on its checkout page.

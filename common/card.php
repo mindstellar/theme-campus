@@ -27,8 +27,6 @@ if (!function_exists('campus_card')) {
         $url   = (string) ($listing['url'] ?? '#');
         $price = is_array($listing['price'] ?? null) ? $listing['price'] : null;
         $photo = $listing['photos'][0] ?? null;
-        $big   = is_array($photo) ? (string) ($photo['preview'] ?? $photo['thumbnail'] ?? '') : '';
-        $small = is_array($photo) ? (string) ($photo['thumbnail'] ?? '') : '';
         $free  = $price !== null && is_numeric($price['amount'] ?? null) && (float) $price['amount'] === 0.0;
 
         $rating = is_array($listing['rating'] ?? null) ? $listing['rating'] : [];
@@ -44,12 +42,19 @@ if (!function_exists('campus_card')) {
         static $eagerLeft = 4;
         $eager            = !empty($opts['eager']) && $eagerLeft-- > 0;
 
+        $img = is_array($photo) ? osc_resource_image([
+            'photo'   => $photo,
+            'alt'     => '',
+            'loading' => $eager ? 'eager' : 'lazy',
+            'sizes'   => '(min-width: 1181px) 290px, (min-width: 721px) 31vw, 46vw',
+        ]) : '';
+
         ob_start();
         ?>
 <<?php echo $by !== '' ? 'article class="card card-split"' : 'a class="card" href="' . osc_esc_html($url) . '"'; ?>>
     <span class="card-media">
-        <?php if ($big !== '') { ?>
-            <img src="<?php echo osc_esc_html($big); ?>"<?php if ($small !== '' && $small !== $big) { ?> srcset="<?php echo osc_esc_html($small); ?> 240w, <?php echo osc_esc_html($big); ?> 800w" sizes="(min-width: 1181px) 290px, (min-width: 721px) 31vw, 46vw"<?php } ?> alt="" width="800" height="450" loading="<?php echo $eager ? 'eager' : 'lazy'; ?>" decoding="async">
+        <?php if ($img !== '') { ?>
+            <?php echo $img; ?>
         <?php } else { ?>
             <span class="card-none" aria-hidden="true"></span>
         <?php } ?>

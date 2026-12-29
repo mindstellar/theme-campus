@@ -30,7 +30,13 @@ $campus_amount = $campus_price !== null && is_numeric($campus_price['amount'] ??
 $campus_free   = $campus_row !== null ? $campus_row['free'] : $campus_amount === 0.0;
 $campus_shown  = $campus_row !== null ? $campus_row['price'] : (string) ($campus_price['formatted'] ?? '');
 $campus_photo  = is_array($campus_listing['photos'][0] ?? null) ? $campus_listing['photos'][0] : [];
-$campus_image  = (string) ($campus_photo['preview'] ?? $campus_photo['normal'] ?? $campus_photo['thumbnail'] ?? '');
+$campus_image  = $campus_photo !== [] ? osc_resource_image([
+    'photo'         => $campus_photo,
+    'alt'           => '',
+    'loading'       => 'eager',
+    'fetchpriority' => 'high',
+    'sizes'         => '(min-width: 961px) 360px, 100vw',
+]) : '';
 $campus_checkout = function_exists('campus_checkout_url') ? campus_checkout_url() : campus_home_url();
 $campus_lms    = is_array($campus_lms) && !empty($campus_lms['is_course']) ? $campus_lms : null;
 $campus_mode   = 'cart';
@@ -68,7 +74,7 @@ if ($campus_note === '') {
     }
     ?>>
         <?php if ($campus_image !== '') { ?>
-            <div class="buybox-media"><img src="<?php echo osc_esc_html($campus_image); ?>" alt="" width="1200" height="675" decoding="async" fetchpriority="high"><?php if ($campus_preview !== '') { ?><a class="buybox-play" href="<?php echo osc_esc_html($campus_preview); ?>"><span class="play" aria-hidden="true"></span><?php echo osc_esc_html(__('Watch a free lesson', 'campus')); ?></a><?php } ?></div>
+            <div class="buybox-media"><?php echo $campus_image; ?><?php if ($campus_preview !== '') { ?><a class="buybox-play" href="<?php echo osc_esc_html($campus_preview); ?>"><span class="play" aria-hidden="true"></span><?php echo osc_esc_html(__('Watch a free lesson', 'campus')); ?></a><?php } ?></div>
         <?php } ?>
         <div class="buybox-body">
             <?php if ($campus_shown !== '' || $campus_free) { ?>
